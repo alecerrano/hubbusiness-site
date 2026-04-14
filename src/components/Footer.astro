@@ -1,0 +1,326 @@
+---
+/**
+ * Footer.astro
+ * 4 colunas + bottom strip
+ * HUB BUSINESS · Sprint 4
+ */
+
+import { WA_LINK as WA_BASE } from "@config/links";
+
+const WA_LINK = `${WA_BASE}?text=Quero%20minha%20vaga%20na%20pr%C3%B3xima%20turma%20do%20HUB%20BUSINESS`;
+
+const columns = [
+  {
+    heading: "HUB BUSINESS",
+    links: [
+      { label: "Sobre",    href: "/sobre" },
+      { label: "Método",   href: "/metodo" },
+      { label: "Mentores", href: "/mentores" },
+      { label: "Cases",    href: "/cases" },
+      { label: "Hub Shark",href: "/hub-shark" },
+      { label: "Contato",  href: "/contato" },
+    ],
+  },
+  {
+    heading: "PRODUTOS",
+    links: [
+      { label: "Gestão Financeira PRO",  href: "/produtos/gestao-financeira-pro" },
+      { label: "Imersão Hub Business",   href: "/produtos/imersao" },
+      { label: "Café Precificação",      href: "/produtos/cafe-da-manha" },
+      { label: "Coletânea (Hotmart)",    href: "/produtos/coletanea" },
+      { label: "Precifica Pro",          href: "/produtos/precifica-pro" },
+      { label: "Consultoria Individual", href: "/produtos/consultoria-individual" },
+    ],
+  },
+  {
+    heading: "CONTEÚDO",
+    links: [
+      { label: "Hub Talkshow",     href: "/radio" },
+      { label: "Hub Shark",        href: "/hub-shark" },
+      { label: "Cases",            href: "/cases" },
+      { label: "Pelo Centro-Oeste",href: "/sobre#territorio" },
+    ],
+  },
+  {
+    heading: "LEGAL",
+    links: [
+      { label: "Privacidade", href: "/privacidade" },
+      { label: "Termos",      href: "/termos" },
+    ],
+    info: [
+      "CNPJ 54.781.304/0001-62",
+      "T & A Marketing Digital Ltda",
+    ],
+  },
+];
+---
+
+<footer class="site-footer" role="contentinfo">
+
+  <!-- Filete superior -->
+  <div class="site-footer__filete" aria-hidden="true">
+    <span class="site-footer__filete-line"></span>
+    <span class="site-footer__filete-diamond"></span>
+    <span class="site-footer__filete-line"></span>
+  </div>
+
+  <!-- Colunas -->
+  <div class="site-footer__columns container">
+    {columns.map((col) => (
+      <div class="site-footer__col">
+        <h3 class="site-footer__col-heading">{col.heading}</h3>
+        <ul class="site-footer__col-list" role="list">
+          {col.links.map((link) => (
+            <li>
+              <a href={link.href} class="site-footer__col-link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+        {col.info && (
+          <div class="site-footer__col-info">
+            {col.info.map((line) => (
+              <p class="site-footer__col-info-line">{line}</p>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <!-- Bottom strip -->
+  <div class="site-footer__bottom">
+    <div class="site-footer__bottom-inner container">
+
+      <!-- Esquerda: logo + endereço -->
+      <div class="site-footer__bottom-brand">
+        <span class="site-footer__bottom-wordmark">HUB BUSINESS</span>
+        <p class="site-footer__bottom-address">
+          Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107<br />
+          Jardim Goiás · Goiânia/GO · CEP 74810-100
+        </p>
+      </div>
+
+      <!-- Centro: assinatura territorial -->
+      <p class="site-footer__territorial pelo-centro-oeste" aria-label="HUB BUSINESS · Pelo Centro-Oeste">
+        PELO CENTRO-OESTE
+      </p>
+
+      <!-- Direita: redes sociais -->
+      <nav class="site-footer__social" aria-label="Redes sociais">
+        <a
+          href={WA_LINK}
+          class="site-footer__social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp HUB BUSINESS"
+        >
+          WA
+        </a>
+        <a
+          href="https://www.instagram.com/hubbusinessgyn"
+          class="site-footer__social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram HUB BUSINESS"
+        >
+          IG
+        </a>
+        <a
+          href="https://www.linkedin.com/company/hubbusiness"
+          class="site-footer__social-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn HUB BUSINESS"
+        >
+          LI
+        </a>
+      </nav>
+
+    </div>
+
+    <!-- Copyright -->
+    <p class="site-footer__copyright">
+      © 2026 HUB BUSINESS · PELO CENTRO-OESTE · T & A Marketing Digital Ltda · CNPJ 54.781.304/0001-62
+    </p>
+  </div>
+
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background-color: #030817;
+    padding-top: var(--space-16);
+    z-index: var(--z-base);
+  }
+
+  /* Filete */
+  .site-footer__filete {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-px);
+    margin-bottom: var(--space-16);
+  }
+
+  .site-footer__filete-line {
+    flex: 1;
+    height: 1px;
+    background: var(--color-border-gold);
+  }
+
+  .site-footer__filete-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--color-gold-burnt);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* Colunas */
+  .site-footer__columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+    padding-bottom: var(--space-16);
+  }
+
+  .site-footer__col-heading {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-burnt);
+    margin-bottom: var(--space-6);
+    line-height: 1;
+  }
+
+  .site-footer__col-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .site-footer__col-link {
+    font-family: var(--font-serif);
+    font-size: var(--text-caption);
+    color: var(--color-steel);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .site-footer__col-link:hover {
+    color: var(--color-ivory-warm);
+  }
+
+  .site-footer__col-info {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-footer__col-info-line {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    color: var(--color-steel-dim);
+  }
+
+  /* Bottom strip */
+  .site-footer__bottom {
+    border-top: 1px solid var(--color-border-gold);
+    padding-block: var(--space-8);
+  }
+
+  .site-footer__bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .site-footer__bottom-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-footer__bottom-wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-wordmark);
+    color: var(--color-ivory-warm);
+    text-transform: uppercase;
+  }
+
+  .site-footer__bottom-address {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-caption);
+    color: var(--color-steel);
+  }
+
+  .site-footer__territorial {
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .site-footer__social {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .site-footer__social-link {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-mono);
+    color: var(--color-steel-dim);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .site-footer__social-link:hover {
+    color: var(--color-gold);
+  }
+
+  .site-footer__copyright {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-steel-dim);
+    text-align: center;
+    padding-top: var(--space-6);
+    opacity: 0.6;
+  }
+
+  /* Responsive */
+  @media (max-width: 1023px) {
+    .site-footer__columns {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .site-footer__columns {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    .site-footer__bottom-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .site-footer__territorial {
+      order: -1;
+    }
+  }
+</style>

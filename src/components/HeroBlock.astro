@@ -1,0 +1,224 @@
+---
+/**
+ * HeroBlock.astro
+ * Hero reutilizável: eyebrow · mirror · h1 · dash · sub · bullets · CTA
+ * Replica fiel do proto_hero.html v2.3 Navy Deep Ink
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  eyebrow?: string;
+  mirror?: string;
+  heading: string;        /* suporta <em> para dourado */
+  headingId?: string;
+  dash?: string;
+  sub?: string;
+  bullets?: string[];
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaTarget?: "_self" | "_blank"; /* default _self — regra: 1 CTA WhatsApp direto sem nova aba */
+  ctaMeta?: string;       /* ex: "PRÓXIMA TURMA · <strong>12 DE MAIO</strong>" */
+  footNote?: string;
+  heraldic?: boolean;
+  mapBg?: boolean;
+}
+
+const {
+  eyebrow = "— HUB BUSINESS · PELO CENTRO-OESTE · ESTABELECIDA EM 2019 —",
+  mirror,
+  heading,
+  headingId = "hero-heading",
+  dash,
+  sub,
+  bullets = [],
+  ctaLabel = "QUERO MINHA VAGA ↗",
+  ctaHref = "https://wa.me/556296557262?text=Quero%20minha%20vaga%20na%20pr%C3%B3xima%20turma%20do%20HUB%20BUSINESS",
+  ctaTarget = "_self",
+  ctaMeta,
+  footNote,
+  heraldic = true,
+  mapBg = false,
+} = Astro.props;
+---
+
+<section
+  class:list={["hero-block", { "hero-block--heraldic": heraldic, "map-bg": mapBg }]}
+  aria-labelledby={headingId}
+>
+
+  {eyebrow && (
+    <p class="eyebrow hero-block__eyebrow">{eyebrow}</p>
+  )}
+
+  {mirror && (
+    <p class="mirror hero-block__mirror" set:html={mirror} />
+  )}
+
+  <h1 id={headingId} class="hero-block__heading" set:html={heading} />
+
+  {dash && (
+    <p class="dash hero-block__dash">{dash}</p>
+  )}
+
+  {sub && (
+    <p class="hero-block__sub" set:html={sub} />
+  )}
+
+  {bullets.length > 0 && (
+    <ul class="bullet-list hero-block__bullets" aria-label="Entregáveis">
+      {bullets.map((item) => (
+        <li set:html={item} />
+      ))}
+    </ul>
+  )}
+
+  <div class="hero-block__cta-wrap">
+    <a
+      class="btn btn--primary"
+      href={ctaHref}
+      target={ctaTarget}
+      rel={ctaTarget === "_blank" ? "noopener noreferrer" : undefined}
+      aria-label={`${ctaLabel} · conversar com a equipe do HUB BUSINESS via WhatsApp`}
+    >
+      {ctaLabel}
+    </a>
+
+    {ctaMeta && (
+      <p class="cta-meta" set:html={ctaMeta} />
+    )}
+  </div>
+
+  {footNote && (
+    <p class="hero-block__footnote" set:html={footNote} />
+  )}
+
+</section>
+
+<style>
+  .hero-block {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    padding-inline: var(--container-px);
+    position: relative;
+    background: var(--gradient-hero);
+    overflow: hidden;
+  }
+
+  .hero-block > * {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  /* Moldura heráldica */
+  .hero-block--heraldic::before,
+  .hero-block--heraldic::after {
+    content: "";
+    position: absolute;
+    width: var(--heraldic-size);
+    height: var(--heraldic-size);
+    border: 1px solid var(--color-gold-dark);
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .hero-block--heraldic::before {
+    top: var(--heraldic-offset);
+    left: var(--heraldic-offset);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .hero-block--heraldic::after {
+    bottom: var(--heraldic-offset);
+    right: var(--heraldic-offset);
+    border-left: none;
+    border-top: none;
+  }
+
+  /* Children spacing */
+  .hero-block__eyebrow {
+    margin-bottom: var(--space-10);
+  }
+
+  .hero-block__mirror {
+    margin-bottom: var(--space-9);
+    margin-inline: auto;
+  }
+
+  .hero-block__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-hero);
+    line-height: var(--lh-hero);
+    letter-spacing: 0.008em;
+    color: var(--color-ivory-bright);
+    max-width: 20ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .hero-block__heading :global(em) {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .hero-block__dash {
+    margin: var(--space-5) 0 var(--space-10);
+  }
+
+  .hero-block__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 52ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-8);
+    text-wrap: pretty;
+  }
+
+  .hero-block__bullets {
+    margin-inline: auto;
+    margin-bottom: var(--space-12);
+    max-width: 28rem;
+    text-align: left;
+  }
+
+  .hero-block__cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .hero-block__footnote {
+    margin-top: var(--space-16);
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--color-border-gold);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-caption);
+    letter-spacing: var(--ls-body);
+    color: var(--color-steel);
+    max-width: 48ch;
+    margin-inline: auto;
+    line-height: var(--lh-relaxed);
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .hero-block--heraldic::before,
+    .hero-block--heraldic::after {
+      width: 36px;
+      height: 36px;
+      --heraldic-offset: 20px;
+    }
+  }
+</style>

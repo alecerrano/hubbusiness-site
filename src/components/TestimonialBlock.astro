@@ -1,0 +1,144 @@
+---
+/**
+ * TestimonialBlock.astro
+ * Depoimento com YouTube iframe inline (nunca target=_blank)
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  quote: string;
+  authorName: string;
+  authorRole?: string;
+  authorCompany?: string;
+  youtubeId?: string;     /* ID do vídeo: ex "dQw4w9WgXcQ" */
+  youtubeTitle?: string;  /* título acessível do vídeo */
+}
+
+const {
+  quote,
+  authorName,
+  authorRole,
+  authorCompany,
+  youtubeId,
+  youtubeTitle = `Depoimento de ${authorName} · HUB BUSINESS`,
+} = Astro.props;
+---
+
+<article class="testimonial" aria-label={`Depoimento de ${authorName}`}>
+
+  <!-- Aspas decorativas -->
+  <span class="testimonial__open-quote" aria-hidden="true">"</span>
+
+  {youtubeId ? (
+    <!-- Vídeo em destaque -->
+    <div class="testimonial__video-wrap">
+      <div class="video-wrap">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+          title={youtubeTitle}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+    <blockquote class="testimonial__quote testimonial__quote--below">
+      <p set:html={quote} />
+    </blockquote>
+  ) : (
+    <blockquote class="testimonial__quote">
+      <p set:html={quote} />
+    </blockquote>
+  )}
+
+  <footer class="testimonial__footer">
+    <cite class="testimonial__author">
+      <span class="testimonial__author-name">{authorName}</span>
+      {(authorRole || authorCompany) && (
+        <span class="testimonial__author-meta">
+          {authorRole}{authorRole && authorCompany ? " · " : ""}{authorCompany}
+        </span>
+      )}
+    </cite>
+  </footer>
+
+</article>
+
+<style>
+  .testimonial {
+    position: relative;
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .testimonial__open-quote {
+    position: absolute;
+    top: -0.4em;
+    left: var(--space-6);
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--color-gold-burnt);
+    line-height: 1;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .testimonial__video-wrap {
+    margin-top: var(--space-4);
+  }
+
+  .testimonial__quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .testimonial__quote--below {
+    font-size: var(--text-body);
+  }
+
+  .testimonial__quote p {
+    font-family: inherit;
+    font-style: inherit;
+    font-size: inherit;
+    color: inherit;
+    line-height: inherit;
+  }
+
+  .testimonial__footer {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-gold);
+  }
+
+  .testimonial__author {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .testimonial__author-name {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
+
+  .testimonial__author-meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: var(--ls-meta);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+/**
+ * consultoria-individual.astro
+ * Produto: Consultoria Individual · Mentoria 1:1
+ * Acesso exclusivo via Hub Shark — sem venda direta
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import BulletList from "@components/BulletList.astro";
+
+const SEO = {
+  title: "Consultoria Individual · Mentoria 1:1 | HUB BUSINESS",
+  description:
+    "A consultoria 1:1 com Thalles Sampaio não tem botão de compra. Acesso exclusivo via Hub Shark durante a Imersão Hub Business. Instalação completa na sua empresa.",
+};
+
+const quandoFazSentidoItems = [
+  "Já tem operação rodando — faturamento entre R$ 300 mil e R$ 2 milhões por mês",
+  "Precisa de instalação completa: DRE gerencial, fluxo de caixa projetado, precificação correta, Curva ABC e governança financeira — tudo dentro do seu negócio",
+  "Quer o mentor operador presente, não um relatório enviado por e-mail",
+  "Entende que o investimento é alto e exige comprometimento real das duas partes",
+];
+
+const comoFuncionaItems = [
+  "<strong>Início:</strong> diagnóstico completo + separação PF/PJ na primeira semana",
+  "<strong>Duração:</strong> definida por escopo, não por número de horas fixas",
+  "<strong>Frequência:</strong> presença regular dentro da empresa durante o período de instalação",
+  "<strong>Entregáveis:</strong> sistema funcionando — não apostila, não gravação, não 'agora você aplica'",
+];
+
+const WA_HREF =
+  "https://wa.me/556296557262?text=Quero+entender+como+acessar+a+consultoria+individual+HUB+BUSINESS";
+---
+
+<BaseLayout title={SEO.title} description={SEO.description}>
+
+  <HeroBlock
+    eyebrow="— HUB BUSINESS · CONSULTORIA INDIVIDUAL —"
+    heading='"Eu cobro R$ 38 mil pra ir numa empresa e fazer exatamente esse trabalho."'
+    dash="— ✦ —"
+    sub="A consultoria 1:1 com Thalles Sampaio não tem botão de compra. Tem critério de entrada."
+    ctaLabel="QUERO ENTENDER COMO ACESSAR ↗"
+    ctaHref={WA_HREF}
+    ctaMeta="Acesso exclusivo via <strong>Hub Shark</strong> · sem venda direta"
+    footNote="Não é para qualquer empresário. Não está disponível no site. Não tem formulário de inscrição."
+    heraldic={true}
+  />
+
+  <Section bg="navy-raised" ariaLabel="Quando a consultoria individual faz sentido">
+    <h2 class="section-title">Quando faz sentido</h2>
+    <p class="section-lead">
+      A consultoria 1:1 existe para o empresário que:
+    </p>
+    <BulletList items={quandoFazSentidoItems} ariaLabel="Critérios para a consultoria individual" />
+    <p class="section-note">
+      Se você fatura menos de R$ 100 mil por mês, o caminho correto começa pela Imersão Hub Business.
+    </p>
+  </Section>
+
+  <Section bg="navy" ariaLabel="Como funciona a consultoria" heraldic={true} narrow={true}>
+    <h2 class="section-title">Como funciona</h2>
+    <p class="section-lead">
+      Thalles vai à sua empresa. Mapeia a operação financeira real. Instala o sistema junto com você —
+      ERP, DRE, fluxo de caixa, plano de contas gerencial, POPs do setor financeiro.
+    </p>
+    <BulletList items={comoFuncionaItems} ariaLabel="Etapas e entregáveis da consultoria individual" />
+    <p class="section-note">
+      Há garantia contratual de devolução se o resultado não for entregue. A TSM acredita no que faz.
+    </p>
+  </Section>
+
+  <Section bg="dark" ariaLabel="Como acessar a consultoria individual" narrow={true}>
+    <h2 class="section-title">Como acessar</h2>
+    <p class="section-body">
+      A consultoria individual com Thalles e os mentores HUB é vendida exclusivamente via
+      <strong>Hub Shark</strong>, durante a Imersão Hub Business. Não há venda direta no site.
+    </p>
+    <p class="section-path">
+      Imersão Hub Business → Hub Shark → qualificação → proposta individual
+    </p>
+    <p class="section-body">
+      O Hub Shark é o momento dentro da Imersão onde os empresários qualificados apresentam o negócio
+      e recebem a proposta do ecossistema HUB. É ali que a consultoria individual acontece — não antes.
+    </p>
+    <div class="cta-block">
+      <a
+        class="btn btn--primary btn--lg"
+        href={WA_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Entender como acessar a consultoria individual via WhatsApp"
+      >
+        QUERO ENTENDER COMO ACESSAR ↗
+      </a>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    color: var(--color-gold);
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-dim);
+    max-width: 56ch;
+    margin-bottom: var(--space-8);
+    line-height: var(--lh-body);
+  }
+
+  .section-body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-dim);
+    max-width: 60ch;
+    margin-bottom: var(--space-6);
+    line-height: var(--lh-body);
+  }
+
+  .section-path {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    color: var(--color-gold);
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+    margin-bottom: var(--space-8);
+    padding: var(--space-5) var(--space-8);
+    border: 1px solid var(--color-gold-dark);
+    display: inline-block;
+  }
+
+  .section-note {
+    margin-top: var(--space-10);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    border-left: 2px solid var(--color-gold-dark);
+    padding-left: var(--space-6);
+    line-height: var(--lh-relaxed);
+  }
+
+  .cta-block {
+    margin-top: var(--space-12);
+  }
+</style>

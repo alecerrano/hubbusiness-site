@@ -1,0 +1,148 @@
+---
+/**
+ * MapaCentroOeste.astro
+ * SVG inline do mapa do Centro-Oeste
+ * Estados: MT · MS · GO · TO · DF
+ * Goiânia marcada com ponto dourado (sem halo — removido na V2.2)
+ * Stroke 0.6-1.2 · Opacity 22-38% conforme especificado no DNA Heráldico
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  opacity?: number;      /* 0-1 · default 0.08 (8% como background) */
+  showLabels?: boolean;
+  class?: string;
+  width?: string | number;
+  height?: string | number;
+  ariaHidden?: boolean;
+}
+
+const {
+  opacity = 0.08,
+  showLabels = true,
+  class: extraClass = "",
+  width = "100%",
+  height = "auto",
+  ariaHidden = true,
+} = Astro.props;
+---
+
+<!--
+  Mapa esquemático do Centro-Oeste brasileiro
+  Coordenadas simplificadas para representação editorial
+  Baseado em: MT · MS · GO · TO · DF
+-->
+<svg
+  class:list={["mapa-centro-oeste", extraClass]}
+  viewBox="0 0 400 360"
+  xmlns="http://www.w3.org/2000/svg"
+  style={`opacity: ${opacity}; width: ${typeof width === "number" ? `${width}px` : width}; height: ${typeof height === "number" ? `${height}px` : height};`}
+  aria-hidden={ariaHidden ? "true" : undefined}
+  role={ariaHidden ? "presentation" : "img"}
+  aria-label={!ariaHidden ? "Mapa do Centro-Oeste brasileiro" : undefined}
+>
+  <defs>
+    <style>
+      .estado {
+        fill: none;
+        stroke: #C4A973;
+        stroke-width: 0.8;
+      }
+      .estado-df {
+        fill: none;
+        stroke: #C4A973;
+        stroke-width: 0.6;
+      }
+      .label-estado {
+        font-family: "Geist Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        fill: #C4A973;
+        text-anchor: middle;
+      }
+      .goiania-dot {
+        fill: #C4A973;
+      }
+      .divisa {
+        stroke: #C4A973;
+        stroke-width: 0.4;
+        stroke-dasharray: 2,3;
+        fill: none;
+        opacity: 0.6;
+      }
+    </style>
+  </defs>
+
+  <!-- Mato Grosso (MT) · noroeste -->
+  <path
+    class="estado"
+    d="M 30 30 L 200 30 L 210 40 L 215 80 L 220 110
+       L 210 130 L 200 155 L 180 160 L 155 165
+       L 120 168 L 95 160 L 70 150 L 40 145
+       L 25 130 L 20 100 L 20 65 Z"
+    id="mt"
+  />
+
+  <!-- Mato Grosso do Sul (MS) · sudoeste -->
+  <path
+    class="estado"
+    d="M 20 155 L 70 150 L 120 168 L 155 165
+       L 170 175 L 175 200 L 170 230 L 155 255
+       L 130 275 L 100 285 L 70 280 L 40 265
+       L 20 240 L 15 210 L 15 175 Z"
+    id="ms"
+  />
+
+  <!-- Goiás (GO) · centro -->
+  <path
+    class="estado"
+    d="M 155 165 L 200 155 L 220 160 L 240 170
+       L 260 185 L 265 210 L 260 240 L 248 265
+       L 225 278 L 200 283 L 175 278 L 155 265
+       L 148 240 L 145 210 L 148 185 Z"
+    id="go"
+  />
+
+  <!-- Tocantins (TO) · norte -->
+  <path
+    class="estado"
+    d="M 200 30 L 300 30 L 315 50 L 320 80
+       L 318 110 L 310 135 L 295 155
+       L 275 165 L 260 170 L 240 170
+       L 220 160 L 200 155 L 215 110
+       L 210 80 L 205 40 Z"
+    id="to"
+  />
+
+  <!-- Distrito Federal (DF) · pequeno polígono central -->
+  <path
+    class="estado-df"
+    d="M 210 215 L 225 212 L 232 222 L 228 235
+       L 215 238 L 207 230 Z"
+    id="df"
+  />
+
+  <!-- Labels dos estados -->
+  {showLabels && (
+    <>
+      <text class="label-estado" x="108" y="95">MT</text>
+      <text class="label-estado" x="95" y="220">MS</text>
+      <text class="label-estado" x="200" y="222">GO</text>
+      <text class="label-estado" x="258" y="95">TO</text>
+      <text class="label-estado" x="218" y="230" style="font-size:7px">DF</text>
+    </>
+  )}
+
+  <!-- Goiânia · ponto dourado (sem halo — removido na V2.2) -->
+  <circle
+    class="goiania-dot"
+    cx="199"
+    cy="240"
+    r="3"
+    id="goiania"
+  />
+
+  <!-- Linhas de estado (divisas) decorativas -->
+  <line class="divisa" x1="155" y1="165" x2="155" y2="265" />
+  <line class="divisa" x1="200" y1="155" x2="200" y2="30" />
+</svg>

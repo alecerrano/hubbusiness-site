@@ -1,0 +1,557 @@
+---
+/**
+ * sobre.astro · SOBRE · HUB BUSINESS
+ * Estrutura: HUB Business · Thalles Sampaio · Pelo Centro-Oeste (5 fatos territoriais) · CTA
+ * Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import QuoteBlock from "@components/QuoteBlock.astro";
+import MapaCentroOeste from "@components/MapaCentroOeste.astro";
+import Filete from "@components/Filete.astro";
+
+const title = "Sobre · HUB BUSINESS · Thalles Sampaio · Goiânia";
+const description = "Conheça Thalles Sampaio e o HUB BUSINESS: ecossistema de mentoria presencial no Centro-Oeste, com dezenas de empresas implementadas em Goiânia.";
+
+const whatsappSobre = "https://wa.me/556296557262?text=Ol%C3%A1%2C%20quero%20entender%20qual%20produto%20do%20HUB%20BUSINESS%20faz%20sentido%20para%20o%20meu%20momento";
+
+const fatosTerritoriais = [
+  {
+    num: "01",
+    titulo: "JBS nasceu num açougue em Anápolis, Goiás, em 1953.",
+    corpo: "Hoje fatura R$ 363,82 bilhões — maior empresa de alimentos do mundo. O empreendedor goiano sempre soube escalar. Faltava gestão para sustentar o que construiu.",
+  },
+  {
+    num: "02",
+    titulo: "Goiás cresceu 20,1% no agronegócio em 2025 — o dobro da média nacional.",
+    corpo: "O empresário que gera essa riqueza precisa de mentoria na mesma escala. Não de São Paulo explicando como funciona o Cerrado.",
+  },
+  {
+    num: "03",
+    titulo: "R$ 4,1 bilhões movimentados no mercado imobiliário de Goiânia só no 1º semestre de 2025.",
+    corpo: "A cidade cresceu mais rápido que São Paulo e Rio em venda de apartamentos. Capital que se expande exige empresa que se consolida.",
+  },
+  {
+    num: "04",
+    titulo: "A maior boutique Chanel do Brasil não fica em São Paulo.",
+    corpo: "Fica no Flamboyant Shopping, em Goiânia — a 10 minutos do Edifício Metropolitan Torre Tokyo. O padrão premium que antes vinha de fora começa aqui.",
+  },
+  {
+    num: "05",
+    titulo: "O Centro-Oeste concentra 15% dos jatos executivos do Brasil.",
+    corpo: "O empresário do Cerrado não espera decisão vir de outra capital. O HUB também não.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  currentPath="/sobre"
+>
+
+  <!-- ════════════════════════════════════════════
+       HERO — HUB BUSINESS
+  ════════════════════════════════════════════ -->
+  <HeroBlock
+    eyebrow="Goiânia · 2026 · Edifício Metropolitan Torre Tokyo"
+    heading="Não é escola.<br><em>É ecossistema.</em>"
+    sub="O HUB BUSINESS nasceu de uma constatação direta: o modelo educacional disponível para o empresário brasileiro não foi construído para o empresário. A resposta foi criar outra coisa."
+    ctaLabel="→ Conversa no WhatsApp"
+    ctaHref={whatsappSobre}
+    heraldic={true}
+  />
+
+  <!-- ════════════════════════════════════════════
+       SUB-SEÇÃO 1 — HUB BUSINESS
+  ════════════════════════════════════════════ -->
+  <Section
+    id="hub-business"
+    bg="navy-raised"
+    ariaLabel="O que é o HUB BUSINESS"
+  >
+    <div class="about-grid">
+      <div class="about-content">
+        <p class="eyebrow">Goiânia · 2026 · Edifício Metropolitan Torre Tokyo</p>
+        <h2 class="about-heading">Não é escola. É ecossistema.</h2>
+
+        <p class="about-body">
+          O HUB BUSINESS nasceu de uma constatação direta: o modelo educacional disponível para o empresário brasileiro não foi construído para o empresário. Foi construído para quem tem tempo de sentar numa sala de aula, assistir vídeo e aplicar o que aprendeu sozinho. O dono de PME não tem esse tempo — e mesmo quando tem, a implementação falha porque ninguém está lá para instalar.
+        </p>
+        <p class="about-body">
+          A resposta foi criar outra coisa.
+        </p>
+        <p class="about-body">
+          O HUB é um ecossistema de mentores com resultado comprovado: empresários que ensinam o que fizeram, não o que estudaram. Cada mentor no ecossistema carrega CNPJ próprio, operação real e cicatriz de mercado. Aqui não entra ninguém com três diplomas e nenhuma empresa.
+        </p>
+
+        <div class="hub-stats">
+          <div class="hub-stat">
+            <span class="hub-stat__number">60+</span>
+            <span class="hub-stat__label">Empresas implementadas</span>
+          </div>
+          <div class="hub-stat">
+            <span class="hub-stat__number">4</span>
+            <span class="hub-stat__label">Estados atendidos</span>
+          </div>
+          <div class="hub-stat">
+            <span class="hub-stat__number">7+</span>
+            <span class="hub-stat__label">Mentores no ecossistema</span>
+          </div>
+        </div>
+
+        <address class="hub-address">
+          Avenida Jamel Cecilio nº 2690<br />
+          Edifício Metropolitan Torre Tokyo · Sala 1107<br />
+          Jardim Goiás · Goiânia/GO · CEP 74810-100<br />
+          T &amp; A Marketing Digital Ltda · CNPJ 54.781.304/0001-62
+        </address>
+      </div>
+
+      <div class="about-map" aria-hidden="true">
+        <MapaCentroOeste opacity={0.28} showLabels={true} ariaHidden={true} />
+      </div>
+    </div>
+  </Section>
+
+  <Filete label="Fundador" />
+
+  <!-- ════════════════════════════════════════════
+       SUB-SEÇÃO 2 — THALLES SAMPAIO
+  ════════════════════════════════════════════ -->
+  <Section
+    id="thalles-sampaio"
+    bg="navy"
+    narrow={true}
+    ariaLabel="História e perfil de Thalles Sampaio"
+  >
+    <p class="eyebrow">Quem está do outro lado da mesa</p>
+    <h2 class="about-heading">Thalles Sampaio.</h2>
+    <p class="about-sub thalles-sub">
+      Quinze anos construindo. Quatro quebras. Seis negócios.
+    </p>
+
+    <figure class="thalles-portrait">
+      <img
+        src="/images/thalles/thalles-oficial.png"
+        alt="Thalles Sampaio · Fundador do HUB BUSINESS"
+        width="1000"
+        height="667"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="thalles-bio">
+      <p class="about-body">
+        Thalles Sampaio formou em Direito em 2010 com uma certeza: nunca usaria gravata dentro de um tribunal. Enquanto os colegas buscavam concursos, ele foi para São Paulo com 21 anos, convenceu um fornecedor chamado Wilson a produzir meias com sua marca e voltou para Goiânia inaugurar um negócio que a cidade ainda não conhecia. Em nove meses, quebrou. O dinheiro acabou antes do estoque.
+      </p>
+      <p class="about-body">
+        Veio o negócio de cuecas com a mãe cortando tecido. Depois a empresa de moda íntima que durou nove anos — e quebrou duas vezes no caminho. O padrão se repetia: produto funcionando, vendas acontecendo, dinheiro sumindo. Só depois da quarta quebra ele entendeu o diagnóstico correto. Não era o mercado, não era o produto. Era ausência de gestão. Sem número, sem processo, sem margem calculada — a empresa vendia e perdia ao mesmo tempo.
+      </p>
+      <p class="about-body">
+        A virada veio quando ele passou a estudar gestão e usar a própria empresa de moda íntima como laboratório: aprendia na pós-graduação na segunda-feira, aplicava na quarta. Quando o professor Eduardo Rossi visitou a operação, disse: "Thalles, isso aqui ninguém tem. Você precisa vender isso." Três consultorias gratuitas depois — validação do método — ele começou a cobrar. A agenda lotou.
+      </p>
+    </div>
+
+    <QuoteBlock
+      quote="Quando eu comecei a colocar gestão, número e processo dentro do meu negócio, parece que eu coloquei o foguete na base — o negócio começou a voar muito rápido."
+      author="Thalles Sampaio"
+      role="Fundador, HUB BUSINESS"
+      size="large"
+    />
+
+    <div class="thalles-bio" style="margin-top: var(--space-10)">
+      <p class="about-body">
+        A empresa de moda íntima foi vendida após a pandemia. O que ele amava fazer já estava claro: construir o sistema financeiro dentro do negócio de outros empresários — e sair de lá com o sistema rodando, não com apostila deixada na mesa.
+      </p>
+      <p class="about-body">
+        Há cinco anos à frente da TSM Gestão Empresarial e do HUB BUSINESS, Thalles carrega três diferenciais que o separam dos consultores de mercado: começo, meio e fim definidos (sem fidelidade forçada), garantia contratual de resultado, e método proprietário desenvolvido dentro dos próprios negócios — não copiado de ninguém.
+      </p>
+    </div>
+
+    <div class="thalles-meta">
+      <p class="meta-line"><span class="meta-label">Formação</span> Direito · Pós-graduação em Gestão Empresarial com Inteligência de Mercado</p>
+      <p class="meta-line"><span class="meta-label">Base</span> Goiânia/GO · casado com Chayane · pai de Davi e Maria</p>
+    </div>
+  </Section>
+
+  <Filete label="Território" />
+
+  <!-- ════════════════════════════════════════════
+       SUB-SEÇÃO 3 — PELO CENTRO-OESTE
+  ════════════════════════════════════════════ -->
+  <Section
+    id="pelo-centro-oeste"
+    bg="navy-raised"
+    mapBg={true}
+    ariaLabel="Contexto econômico do Centro-Oeste"
+  >
+    <div class="territorio-header">
+      <p class="eyebrow">Território · Fatos · 2025-2026</p>
+      <h2 class="about-heading">O dinheiro está aqui. A mentoria também.</h2>
+      <p class="about-sub">
+        O Centro-Oeste não é mais periferia econômica do Brasil. É epicentro.
+      </p>
+    </div>
+
+    <figure class="casa-figure">
+      <img
+        src="/images/metropolitan/predio-jamel-cecilio.jpeg"
+        alt="Edifício Metropolitan Torre Tokyo · Av. Jamel Cecilio, 2690 · Jardim Goiás · Goiânia/GO"
+        width="1200"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        Av. Jamel Cecilio, 2690 · Edifício Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO
+      </figcaption>
+    </figure>
+
+    <div class="fatos-label">
+      <Filete label="5 fatos que definem o território onde o HUB opera" spacing="sm" />
+    </div>
+
+    <div class="fatos-grid" role="list" aria-label="Fatos sobre o território Centro-Oeste">
+      {fatosTerritoriais.map((fato) => (
+        <article class="fato-card" role="listitem">
+          <span class="fato-card__num" aria-hidden="true">{fato.num}</span>
+          <div class="fato-card__body">
+            <h3 class="fato-card__titulo">{fato.titulo}</h3>
+            <p class="fato-card__corpo">{fato.corpo}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <Filete spacing="lg" />
+
+    <blockquote class="territorial-pullquote">
+      <p>
+        G4, Endeavor e Saint Paul ensinam de São Paulo para o Brasil todo. O <em>HUB BUSINESS</em> opera do <em>Centro-Oeste</em>, para o empresário do <em>Centro-Oeste</em>. Com quem conhece o mercado, a mentalidade e o ritmo desta região.
+      </p>
+    </blockquote>
+  </Section>
+
+  <!-- ════════════════════════════════════════════
+       CTA FINAL
+  ════════════════════════════════════════════ -->
+  <Section
+    id="cta-sobre"
+    bg="gold-lift"
+    heraldic={true}
+    narrow={true}
+    ariaLabel="Chamada para ação — falar com a equipe"
+  >
+    <div class="cta-wrap">
+      <h2 class="cta-heading">
+        Fale com a equipe e entenda qual produto da pirâmide faz sentido para o seu momento.
+      </h2>
+
+      <a
+        class="btn btn--primary btn--lg"
+        href={whatsappSobre}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Conversa no WhatsApp com a equipe HUB BUSINESS"
+      >
+        → Conversa no WhatsApp
+      </a>
+
+      <p class="cta-footnote">
+        T &amp; A Marketing Digital Ltda · CNPJ 54.781.304/0001-62 · Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100
+      </p>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ── Layout geral ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  @media (max-width: 767px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .about-map {
+      display: none;
+    }
+  }
+
+  .about-map {
+    flex-shrink: 0;
+    width: 200px;
+    opacity: 0.7;
+  }
+
+  /* ── Tipografia ── */
+  .about-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-subhead);
+    text-wrap: balance;
+    margin-bottom: var(--space-8);
+  }
+
+  .about-body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+    margin-bottom: var(--space-5);
+  }
+
+  .about-sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-steel);
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-10);
+  }
+
+  /* ── Estatísticas HUB ── */
+  .hub-stats {
+    display: flex;
+    gap: var(--space-8);
+    margin-block: var(--space-10);
+    flex-wrap: wrap;
+  }
+
+  .hub-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .hub-stat__number {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    color: var(--color-gold);
+    line-height: 1;
+  }
+
+  .hub-stat__label {
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  /* ── Endereço ── */
+  .hub-address {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    font-style: normal;
+    letter-spacing: var(--ls-meta);
+    color: var(--color-steel-dim);
+    line-height: var(--lh-relaxed);
+    border-top: 1px solid var(--color-border-gold);
+    padding-top: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  /* ── Thalles bio ── */
+  .thalles-bio {
+    margin-bottom: var(--space-10);
+  }
+
+  /* ── Meta dados Thalles ── */
+  .thalles-meta {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .meta-line {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: var(--ls-meta);
+    color: var(--color-steel);
+    text-transform: uppercase;
+  }
+
+  .meta-label {
+    color: var(--color-gold-burnt);
+    margin-right: var(--space-3);
+  }
+
+  /* ── Território ── */
+  .territorio-header {
+    margin-bottom: var(--space-6);
+  }
+
+  .fatos-label {
+    max-width: 48ch;
+    margin-inline: auto;
+  }
+
+  /* ── Fatos territoriais — grid de cards ── */
+  .fatos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-block: var(--space-10);
+    list-style: none;
+    padding: 0;
+  }
+
+  @media (min-width: 768px) {
+    .fatos-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .fato-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    border-left: 2px solid var(--color-gold-burnt);
+    background: rgba(212, 185, 136, 0.03);
+  }
+
+  .fato-card__num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-gold);
+    letter-spacing: 0.04em;
+  }
+
+  .fato-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .fato-card__titulo {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-subhead);
+    color: var(--color-ivory-bright);
+    margin: 0;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .fato-card__corpo {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-warm);
+    margin: 0;
+  }
+
+  /* ── Pull-quote territorial ── */
+  .territorial-pullquote {
+    margin: var(--space-10) auto;
+    padding: var(--space-10) var(--space-8);
+    max-width: 680px;
+    background: #03081a;
+    border-top: 1px solid var(--color-gold-burnt);
+    border-bottom: 1px solid var(--color-gold-burnt);
+    text-align: center;
+  }
+
+  .territorial-pullquote p {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    line-height: var(--lh-subhead);
+    color: var(--color-ivory-warm);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .territorial-pullquote em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  /* ── Foto Thalles destaque ── */
+  .thalles-portrait {
+    margin: 0 0 var(--space-10) 0;
+    max-width: 380px;
+    border-bottom: 2px solid var(--color-gold-burnt);
+    padding-bottom: var(--space-3);
+  }
+
+  .thalles-portrait img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Foto da casa (Metropolitan) ── */
+  .casa-figure {
+    margin: var(--space-10) auto;
+    max-width: 1080px;
+    border: 1px solid var(--color-border-gold);
+  }
+
+  .casa-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .casa-figure figcaption {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-steel);
+    text-align: center;
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--color-border-gold);
+  }
+
+  /* ── CTA ── */
+  .cta-wrap {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+    max-width: 48ch;
+    margin-inline: auto;
+  }
+
+  .cta-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-subhead);
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .cta-footnote {
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    letter-spacing: var(--ls-meta);
+    color: var(--color-steel);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .btn--lg {
+    padding-inline: var(--space-10);
+    padding-block: var(--space-5);
+    font-size: var(--text-body);
+  }
+</style>

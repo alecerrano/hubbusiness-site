@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "lang": "en",
+    "status": "placeholder",
+    "note": "English version coming soon · maio 2026",
+    "version": "0.1.0"
+  },
+  "site": {
+    "name": "HUB BUSINESS",
+    "tagline": "FOR CENTRAL BRAZIL",
+    "description": "Executive business mentorship in Goiânia, Brazil. Av. Jamel Cecilio, 2690 · Metropolitan Torre Tokyo Building · Suite 1107 · Jardim Goiás · ZIP 74810-100.",
+    "established": "ESTABLISHED IN 2019"
+  },
+  "placeholder": {
+    "heading": "Coming Soon",
+    "sub": "The English version of HUB BUSINESS is coming in May 2026.",
+    "back": "Back to Portuguese →",
+    "iata": "GYN · GOIÂNIA"
+  },
+  "nav": {
+    "cta": "GET MY SPOT →"
+  }
+}

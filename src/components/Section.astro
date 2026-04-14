@@ -1,0 +1,89 @@
+---
+/**
+ * Section.astro
+ * Wrapper de seção com bg variants + moldura heráldica opcional
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  id?: string;
+  bg?: "navy" | "navy-raised" | "dark" | "gold-lift" | "onix";
+  heraldic?: boolean;   /* renderiza cantos heráldicos */
+  mapBg?: boolean;      /* SVG Centro-Oeste como background */
+  padded?: boolean;     /* py-section (default true) */
+  narrow?: boolean;     /* container--narrow */
+  class?: string;
+  ariaLabel?: string;
+  ariaLabelledby?: string;
+}
+
+const {
+  id,
+  bg = "navy",
+  heraldic = false,
+  mapBg = false,
+  padded = true,
+  narrow = false,
+  class: extraClass = "",
+  ariaLabel,
+  ariaLabelledby,
+} = Astro.props;
+
+const sectionClasses = [
+  "section",
+  `section--${bg}`,
+  padded ? "py-section" : "",
+  mapBg ? "map-bg" : "",
+  heraldic ? "section--heraldic" : "",
+  extraClass,
+].filter(Boolean).join(" ");
+
+const containerClasses = [
+  "container",
+  narrow ? "container--narrow" : "",
+].filter(Boolean).join(" ");
+---
+
+<section
+  id={id}
+  class={sectionClasses}
+  aria-label={ariaLabel}
+  aria-labelledby={ariaLabelledby}
+>
+  {heraldic && (
+    <span class="section__corner section__corner--tl" aria-hidden="true"></span>
+    <span class="section__corner section__corner--br" aria-hidden="true"></span>
+  )}
+  <div class={containerClasses}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section--heraldic {
+    position: relative;
+  }
+
+  .section__corner {
+    position: absolute;
+    width: var(--heraldic-size);
+    height: var(--heraldic-size);
+    border: 1px solid var(--color-gold-dark);
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .section__corner--tl {
+    top: var(--heraldic-offset);
+    left: var(--heraldic-offset);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .section__corner--br {
+    bottom: var(--heraldic-offset);
+    right: var(--heraldic-offset);
+    border-left: none;
+    border-top: none;
+  }
+</style>

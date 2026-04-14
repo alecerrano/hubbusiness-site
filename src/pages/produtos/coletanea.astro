@@ -1,0 +1,114 @@
+---
+/**
+ * coletanea.astro
+ * Produto: Coletânea Gestão Financeira
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import BulletList from "@components/BulletList.astro";
+
+const SEO = {
+  title: "Coletânea Gestão Financeira | HUB BUSINESS",
+  description:
+    "O guia prático de gestão financeira para donos de PME que faturam bem e não sabem por que sobra pouco. Dois volumes. Acesso imediato na Hotmart.",
+};
+
+const conteudoItems = [
+  "<strong>Precificação estratégica</strong> — como calcular margem real, markup correto e ponto de equilíbrio sem depender de chute ou concorrente",
+  "<strong>Fluxo de caixa como ferramenta de decisão</strong> — pare de administrar pelo saldo do banco",
+  "<strong>Separação PF/PJ na prática</strong> — o primeiro corte que todo empresário precisa fazer antes de qualquer outra coisa",
+  "<strong>Curva ABC aplicada</strong> — identifique quais produtos ou clientes realmente sustentam sua operação",
+];
+
+const paraQuemItems = [
+  "Fatura entre R$ 50 mil e R$ 500 mil por mês e ainda toma decisão pelo saldo do banco",
+  "Quer entender como o HUB BUSINESS trabalha antes de investir em presencial",
+  "Precisa de um ponto de partida concreto — não de um curso de 40 horas",
+];
+
+const HOTMART_HREF = "https://hotmart.com/coletanea-hub";
+---
+
+<BaseLayout title={SEO.title} description={SEO.description}>
+
+  <HeroBlock
+    eyebrow="— HUB BUSINESS · COLETÂNEA GESTÃO FINANCEIRA —"
+    heading="Quem vende errado vende prejuízo disfarçado de volume."
+    dash="— ✦ —"
+    sub="O guia prático de gestão financeira para donos de PME que faturam bem e não sabem por que sobra pouco."
+    ctaLabel="VER NA HOTMART ↗"
+    ctaHref={HOTMART_HREF}
+    ctaMeta="E-book digital · dois volumes · <strong>acesso imediato</strong>"
+    footNote="Desenvolvido por Thalles Sampaio a partir de 15 anos operando negócios no Centro-Oeste."
+    heraldic={true}
+  />
+
+  <Section bg="navy-raised" ariaLabel="O que tem dentro da Coletânea">
+    <h2 class="section-title">O que tem dentro</h2>
+    <p class="section-lead">
+      Dois volumes com aplicação direta ao seu negócio. Conteúdo direto. Zero teoria sem aplicação.
+    </p>
+    <BulletList items={conteudoItems} ariaLabel="Conteúdo dos dois volumes da Coletânea" />
+  </Section>
+
+  <Section bg="navy" ariaLabel="Para quem é a Coletânea" heraldic={true} narrow={true}>
+    <h2 class="section-title">Para quem é</h2>
+    <p class="section-lead">O empresário que:</p>
+    <BulletList items={paraQuemItems} ariaLabel="Perfil do leitor ideal da Coletânea" />
+
+    <div class="cta-block">
+      <a
+        class="btn btn--primary btn--lg"
+        href={HOTMART_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Acessar a Coletânea Gestão Financeira na Hotmart"
+      >
+        VER NA HOTMART ↗
+      </a>
+      <p class="cta-note">
+        Plataforma Hotmart · acesso imediato após confirmação<br />
+        Sem prazo de expiração. Acesse quando precisar.
+      </p>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    color: var(--color-gold);
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-dim);
+    max-width: 56ch;
+    margin-bottom: var(--space-8);
+    line-height: var(--lh-body);
+  }
+
+  .cta-block {
+    margin-top: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .cta-note {
+    font-family: var(--font-serif);
+    font-size: var(--text-caption);
+    color: var(--color-steel);
+    line-height: var(--lh-relaxed);
+  }
+</style>

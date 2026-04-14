@@ -1,0 +1,183 @@
+/* ============================================================
+   utilities.css · Helpers de design system
+   HUB BUSINESS v2.3
+   ============================================================ */
+
+/* ── CORES · texto ───────────────────────────────────────── */
+.text-gold         { color: var(--color-gold) !important; }
+.text-gold-burnt   { color: var(--color-gold-burnt) !important; }
+.text-gold-dark    { color: var(--color-gold-dark) !important; }
+.text-ivory        { color: var(--color-ivory) !important; }
+.text-ivory-bright { color: var(--color-ivory-bright) !important; }
+.text-ivory-warm   { color: var(--color-ivory-warm) !important; }
+.text-ivory-dim    { color: var(--color-ivory-dim) !important; }
+.text-steel        { color: var(--color-steel) !important; }
+.text-steel-dim    { color: var(--color-steel-dim) !important; }
+.text-navy         { color: var(--color-navy) !important; }
+
+/* ── CORES · background ──────────────────────────────────── */
+.bg-navy    { background-color: var(--color-navy) !important; }
+.bg-onix    { background-color: var(--color-onix) !important; }
+.bg-gold    { background-color: var(--color-gold) !important; }
+.bg-terra   { background-color: var(--color-terra) !important; }
+
+/* ── TIPOGRAFIA · famílias ───────────────────────────────── */
+.font-display { font-family: var(--font-display) !important; }
+.font-serif   { font-family: var(--font-serif) !important; }
+.font-sans    { font-family: var(--font-sans) !important; }
+.font-mono    { font-family: var(--font-mono) !important; }
+
+/* ── TIPOGRAFIA · tamanhos ───────────────────────────────── */
+.text-hero    { font-size: var(--text-hero) !important; }
+.text-display { font-size: var(--text-display) !important; }
+.text-heading { font-size: var(--text-heading) !important; }
+.text-subhead { font-size: var(--text-subhead) !important; }
+.text-body-lg { font-size: var(--text-body-lg) !important; }
+.text-body    { font-size: var(--text-body) !important; }
+.text-sm      { font-size: var(--text-body-sm) !important; }
+.text-label   { font-size: var(--text-label) !important; }
+.text-eyebrow { font-size: var(--text-eyebrow) !important; }
+.text-cta     { font-size: var(--text-cta) !important; }
+.text-meta    { font-size: var(--text-meta) !important; }
+
+/* ── TIPOGRAFIA · peso ───────────────────────────────────── */
+.fw-200 { font-weight: 200 !important; }
+.fw-300 { font-weight: 300 !important; }
+.fw-400 { font-weight: 400 !important; }
+.fw-500 { font-weight: 500 !important; }
+.fw-600 { font-weight: 600 !important; }
+.fw-700 { font-weight: 700 !important; }
+
+/* ── TIPOGRAFIA · estilo ─────────────────────────────────── */
+.italic      { font-style: italic !important; }
+.not-italic  { font-style: normal !important; }
+.uppercase   { text-transform: uppercase !important; }
+.lowercase   { text-transform: lowercase !important; }
+.capitalize  { text-transform: capitalize !important; }
+
+/* ── LETTER-SPACING ──────────────────────────────────────── */
+.ls-tight    { letter-spacing: 0.008em !important; }
+.ls-wordmark { letter-spacing: var(--ls-wordmark) !important; }
+.ls-eyebrow  { letter-spacing: var(--ls-eyebrow) !important; }
+.ls-mono     { letter-spacing: var(--ls-mono) !important; }
+.ls-cta      { letter-spacing: var(--ls-cta) !important; }
+
+/* ── LINE-HEIGHT ─────────────────────────────────────────── */
+.lh-tight   { line-height: var(--lh-tight) !important; }
+.lh-heading { line-height: var(--lh-heading) !important; }
+.lh-body    { line-height: var(--lh-body) !important; }
+.lh-relaxed { line-height: var(--lh-relaxed) !important; }
+
+/* ── ALINHAMENTO ─────────────────────────────────────────── */
+.text-left    { text-align: left !important; }
+.text-center  { text-align: center !important; }
+.text-right   { text-align: right !important; }
+
+/* ── MAX-WIDTH ───────────────────────────────────────────── */
+.max-w-narrow { max-width: var(--container-narrow) !important; }
+.max-w-prose  { max-width: 65ch !important; }
+.max-w-text   { max-width: 52ch !important; }
+.max-w-tight  { max-width: 28ch !important; }
+.mx-auto      { margin-inline: auto !important; }
+
+/* ── FLEX HELPERS ────────────────────────────────────────── */
+.flex         { display: flex !important; }
+.flex-col     { flex-direction: column !important; }
+.items-center { align-items: center !important; }
+.items-start  { align-items: flex-start !important; }
+.justify-center    { justify-content: center !important; }
+.justify-between   { justify-content: space-between !important; }
+.gap-2  { gap: var(--space-2) !important; }
+.gap-4  { gap: var(--space-4) !important; }
+.gap-6  { gap: var(--space-6) !important; }
+.gap-8  { gap: var(--space-8) !important; }
+.gap-10 { gap: var(--space-10) !important; }
+
+/* ── ESPAÇAMENTO · margin/padding utilities ──────────────── */
+.mt-4  { margin-top: var(--space-4) !important; }
+.mt-6  { margin-top: var(--space-6) !important; }
+.mt-8  { margin-top: var(--space-8) !important; }
+.mt-10 { margin-top: var(--space-10) !important; }
+.mt-16 { margin-top: var(--space-16) !important; }
+.mb-4  { margin-bottom: var(--space-4) !important; }
+.mb-6  { margin-bottom: var(--space-6) !important; }
+.mb-8  { margin-bottom: var(--space-8) !important; }
+.mb-10 { margin-bottom: var(--space-10) !important; }
+.mb-16 { margin-bottom: var(--space-16) !important; }
+
+.pt-section    { padding-top: var(--space-section) !important; }
+.pb-section    { padding-bottom: var(--space-section) !important; }
+.py-section    { padding-block: var(--space-section) !important; }
+.py-section-sm { padding-block: var(--space-section-sm) !important; }
+
+/* ── BORDAS ──────────────────────────────────────────────── */
+.border-gold        { border: 1px solid var(--color-border-gold) !important; }
+.border-top-gold    { border-top: 1px solid var(--color-border-gold) !important; }
+.border-bottom-gold { border-bottom: 1px solid var(--color-border-gold) !important; }
+
+/* ── SOMBRAS ─────────────────────────────────────────────── */
+.shadow-gold-sm { box-shadow: var(--shadow-gold-sm) !important; }
+.shadow-gold-md { box-shadow: var(--shadow-gold-md) !important; }
+.shadow-gold-lg { box-shadow: var(--shadow-gold-lg) !important; }
+.shadow-text    { text-shadow: var(--shadow-text) !important; }
+
+/* ── VISIBILIDADE ────────────────────────────────────────── */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.hidden       { display: none !important; }
+.not-sr-only  { position: static !important; width: auto !important; height: auto !important; }
+
+/* Mostrar/esconder por breakpoint */
+@media (max-width: 767px) {
+  .hide-mobile  { display: none !important; }
+}
+
+@media (min-width: 768px) {
+  .hide-desktop { display: none !important; }
+  .show-mobile  { display: none !important; }
+}
+
+/* ── INTERATIVIDADE ──────────────────────────────────────── */
+.pointer { cursor: pointer !important; }
+
+/* ── POSICIONAMENTO ──────────────────────────────────────── */
+.relative { position: relative !important; }
+.absolute { position: absolute !important; }
+.z-raised  { z-index: var(--z-raised) !important; }
+.z-overlay { z-index: var(--z-overlay) !important; }
+
+/* ── OVERFLOW ────────────────────────────────────────────── */
+.overflow-hidden { overflow: hidden !important; }
+
+/* ── DECORATIVAS (mapa centro-oeste como background) ──────── */
+.map-bg {
+  position: relative;
+}
+
+.map-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/map-centro-oeste.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.map-bg > * {
+  position: relative;
+  z-index: 1;
+}

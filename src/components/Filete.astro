@@ -1,0 +1,80 @@
+---
+/**
+ * Filete.astro
+ * Divisor heráldico com losango dourado
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  label?: string;         /* texto opcional entre as linhas */
+  spacing?: "sm" | "md" | "lg";
+}
+
+const {
+  label,
+  spacing = "md",
+} = Astro.props;
+
+const spacingClass = {
+  sm: "filete--spacing-sm",
+  md: "",
+  lg: "filete--spacing-lg",
+}[spacing];
+---
+
+<div
+  class:list={["filete", spacingClass]}
+  role="separator"
+  aria-label={label ?? "Divisor"}
+>
+  <span class="filete__line" aria-hidden="true"></span>
+
+  {label ? (
+    <span class="filete__label">{label}</span>
+  ) : (
+    <span class="filete__diamond" aria-hidden="true"></span>
+  )}
+
+  <span class="filete__line" aria-hidden="true"></span>
+</div>
+
+<style>
+  .filete {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block: var(--space-10);
+  }
+
+  .filete--spacing-sm {
+    margin-block: var(--space-6);
+  }
+
+  .filete--spacing-lg {
+    margin-block: var(--space-16);
+  }
+
+  .filete__line {
+    flex: 1;
+    height: 1px;
+    background: var(--color-border-gold);
+  }
+
+  .filete__diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--color-gold-burnt);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .filete__label {
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-burnt);
+  }
+</style>

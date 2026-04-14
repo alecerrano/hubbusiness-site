@@ -1,0 +1,479 @@
+---
+/**
+ * hub-shark.astro
+ * Hub Shark — formato proprietário de encerramento da Imersão HUB BUSINESS
+ * CTA único: /produtos/imersao (link interno, sem _blank)
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import BulletList from "@components/BulletList.astro";
+
+const title = "Hub Shark · Formato Proprietário · HUB BUSINESS";
+const description =
+  "Formato proprietário do HUB BUSINESS em Goiânia. No fim da Imersão, empresários sobem ao palco, mentores fazem as perguntas certas, quem está pronto fecha.";
+
+const mentoresNoSharks = [
+  "<strong>Thalles Sampaio</strong> · Gestão financeira · TSM",
+  "<strong>Brenda Brandão</strong> · Vendas e funil comercial · <em>R$ 25.000 no mercado</em>",
+  "<strong>Ana Carvalho</strong> · Branding e posicionamento · <em>R$ 30.000 no mercado</em>",
+  "<strong>Jacque Gomes</strong> · Gestão e liderança · <em>R$ 25.000 no mercado</em>",
+  "<strong>Leandro Moura</strong> · Vendas consultivas · <em>R$ 25.000 no mercado</em>",
+  "<strong>Adriano Rätsel</strong> · Psicanálise aplicada ao empresário · <em>R$ 18.000 no mercado</em>",
+  "<strong>Allan Cardoso</strong> · Cultura e liderança · CEO Alba Soluções",
+  "<strong>Bruno Cunha</strong> <em>(convidado eventual)</em> · Oratória e comunicação · <em>R$ 20.000 no mercado</em>",
+];
+
+const etapasShark = [
+  {
+    numero: "01",
+    titulo: "O pitch.",
+    descricao:
+      "O empresário sobe ao palco e apresenta seu negócio em poucos minutos. Faturamento, desafio principal, o que já tentou, o que ainda não funciona.",
+  },
+  {
+    numero: "02",
+    titulo: "As perguntas.",
+    descricao:
+      "Os mentores fazem as perguntas que o empresário nunca faz pra si mesmo. Qual é sua margem real? Você sabe o que sobra ou só sabe o que entrou? Seu time roda sem você?",
+  },
+  {
+    numero: "03",
+    titulo: "A oferta.",
+    descricao:
+      "Thalles apresenta o que a Mentoria Anual entrega e o que custa. R$ 12.000 em até 12× ou 2× no Pix. Garantia integral de 7 dias.",
+  },
+  {
+    numero: "04",
+    titulo: "A decisão.",
+    descricao:
+      "Quem fecha, fecha ali. Sem processo de vendas arrastado. Sem follow-up de 30 dias. O Hub Shark é o único momento onde a Mentoria Anual é oferecida ao vivo com os mentores presentes.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== HERO ===== -->
+  <Section id="hero-hub-shark" bg="navy" heraldic ariaLabel="Hub Shark — formato proprietário HUB BUSINESS">
+    <div class="shark-hero">
+      <p class="eyebrow">— HUB BUSINESS · FORMATO PROPRIETÁRIO · IMERSÃO —</p>
+      <h1 class="shark-hero__heading">
+        Hub Shark.<br>
+        <em>O momento onde o empresário decide.</em>
+      </h1>
+      <div class="dash" aria-hidden="true">◆</div>
+      <p class="shark-hero__sub">
+        No final de cada Imersão HUB BUSINESS, os empresários sobem ao palco.
+        Os mentores fazem as perguntas. E quem está pronto fecha a Mentoria Anual
+        ali, na sala, diante de todos.
+      </p>
+      <p class="shark-hero__contrast">
+        Não é Shark Tank. É melhor — porque os "tubarões" já construíram negócio,
+        já quebraram e já reconstruíram. E o que eles oferecem não é capital.
+        É o sistema que faz o seu negócio lucrar de verdade.
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== O QUE É ===== -->
+  <Section id="o-que-e" bg="navy-raised" heraldic ariaLabel="O que é o Hub Shark">
+    <div class="oque-wrap">
+      <p class="eyebrow u-text-center">— FORMATO PROPRIETÁRIO —</p>
+      <h2 class="section-heading u-text-center">
+        O que é o<br>
+        <em>Hub Shark</em>
+      </h2>
+      <div class="oque-body">
+        <p>
+          O Hub Shark é um formato proprietário do HUB BUSINESS — criado por Thalles Sampaio
+          como o <strong>momento decisivo da Imersão</strong>.
+        </p>
+        <p>
+          Acontece no encerramento dos dois dias presenciais. A sala está cheia,
+          os mentores estão no palco e cada empresário que quer entrar na Mentoria Anual
+          tem a oportunidade de apresentar seu negócio, receber perguntas diretas
+          e tomar a decisão na hora.
+        </p>
+        <p>
+          Sem formulário. Sem "vou pensar". Sem e-mail de acompanhamento depois.
+          O Hub Shark é <strong>presença, pressão positiva e decisão real</strong>.
+        </p>
+        <div class="oque-formato">
+          <p class="eyebrow">FORMATO</p>
+          <BulletList
+            items={[
+              "<strong>Onde:</strong> Imersão HUB BUSINESS · presencial · Goiânia",
+              "<strong>Quando:</strong> Encerramento dos 2 dias · última sessão",
+              "<strong>Duração:</strong> Aproximadamente 2 horas de pitches + fechamentos",
+            ]}
+            ariaLabel="Detalhes de formato do Hub Shark"
+          />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ===== QUEM SENTA NO PALCO ===== -->
+  <Section id="mentores-palco" bg="navy" ariaLabel="Mentores que participam do Hub Shark">
+    <p class="eyebrow u-text-center u-mb-12">— QUEM SENTA NO PALCO —</p>
+    <h2 class="section-heading u-text-center u-mb-8">
+      Empresários que já operaram.<br>
+      <em>Não consultores de slide.</em>
+    </h2>
+    <p class="section-sub u-text-center u-mb-12">
+      Os mentores do ecossistema HUB BUSINESS — em alternância conforme a edição —
+      assumem o papel de avaliadores. São empresários que já construíram e já sabem
+      o que separa um negócio que cresce de um que sangra.
+    </p>
+    <div class="mentores-palco-content">
+      <BulletList
+        items={mentoresNoSharks}
+        ariaLabel="Mentores que participam do Hub Shark em alternância"
+      />
+      <p class="mentores-palco-soma" aria-label="Soma de mercado dos mentores no palco: mais de R$ 143.000">
+        Soma de mercado dos mentores no palco:
+        <strong>R$ 143.000+ em contratações individuais</strong>
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== O QUE ACONTECE ===== -->
+  <Section id="o-que-acontece" bg="navy-raised" heraldic ariaLabel="O que acontece no Hub Shark — as 4 etapas">
+    <p class="eyebrow u-text-center u-mb-12">— AS 4 ETAPAS —</p>
+    <h2 class="section-heading u-text-center u-mb-16">
+      O que acontece<br>
+      <em>no Hub Shark</em>
+    </h2>
+    <div class="etapas-grid">
+      {etapasShark.map((etapa) => (
+        <div class="etapa-card">
+          <span class="etapa-card__numero" aria-hidden="true">{etapa.numero}</span>
+          <h3 class="etapa-card__titulo">{etapa.titulo}</h3>
+          <p class="etapa-card__descricao">{etapa.descricao}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- ===== QUEM FECHOU NO HUB SHARK ===== -->
+  <Section id="fechamentos" bg="dark" ariaLabel="Empresários que fecharam no Hub Shark">
+    <p class="eyebrow u-text-center u-mb-8">— QUEM FECHOU NO HUB SHARK —</p>
+    <h2 class="section-heading u-text-center u-mb-10">
+      Empresários que decidiram<br>
+      <em>na sala.</em>
+    </h2>
+    <div class="fechamentos-placeholder">
+      <p class="fechamentos-placeholder__texto">
+        Os empresários que fecharam a Mentoria Anual no Hub Shark incluem nomes
+        de setores como moda, bebidas, clínicas de saúde e varejo no Centro-Oeste.
+        Os vídeos dos pitches e fechamentos estarão disponíveis aqui conforme
+        autorização de cada participante.
+      </p>
+      <p class="fechamentos-placeholder__meta">
+        Vídeos em produção · liberação conforme autorização dos participantes
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== COMO PARTICIPAR ===== -->
+  <Section id="como-participar" bg="navy" heraldic ariaLabel="Como participar do Hub Shark">
+    <div class="participar-block">
+      <p class="eyebrow u-text-center">— ÚNICO CAMINHO —</p>
+      <h2 class="section-heading u-text-center">
+        O Hub Shark acontece<br>
+        <em>somente na Imersão.</em>
+      </h2>
+      <div class="participar-corpo">
+        <p>
+          O Hub Shark acontece <strong>somente durante a Imersão HUB BUSINESS presencial</strong>.
+        </p>
+        <p>
+          Não é possível participar do Hub Shark sem estar na Imersão.
+          Não há transmissão, não há replay, não há lista de espera separada.
+        </p>
+        <p>
+          Se você quer sentar na sala onde a decisão acontece —
+          a Imersão é o único caminho.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ===== CTA ÚNICO: /produtos/imersao ===== -->
+  <Section id="cta-shark" bg="navy-raised" heraldic ariaLabel="Chamada para conhecer a Imersão HUB BUSINESS">
+    <div class="cta-block">
+      <p class="eyebrow u-text-center">— O PRÓXIMO PASSO —</p>
+      <h2 class="cta-block__heading">
+        O Hub Shark acontece na Imersão.<br>
+        <em>A Imersão é o próximo passo.</em>
+      </h2>
+      <a
+        class="btn btn--primary"
+        href="/produtos/imersao"
+        aria-label="Ver a Imersão HUB BUSINESS — único caminho para participar do Hub Shark"
+      >
+        VER A IMERSÃO HUB BUSINESS →
+      </a>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .shark-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    gap: var(--space-6);
+  }
+
+  .shark-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-hero);
+    line-height: var(--lh-hero);
+    color: var(--color-ivory-bright);
+    max-width: 22ch;
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .shark-hero__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .shark-hero__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+
+  .shark-hero__contrast {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-steel);
+    max-width: 52ch;
+    text-wrap: pretty;
+    font-style: italic;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-gold);
+  }
+
+  /* Section headings */
+  .section-heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+  }
+
+  .section-heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .section-sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 52ch;
+    margin-inline: auto;
+  }
+
+  /* O que é */
+  .oque-wrap {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .oque-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+  }
+
+  .oque-body p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory);
+  }
+
+  .oque-formato {
+    margin-top: var(--space-6);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  /* Mentores palco */
+  .mentores-palco-content {
+    max-width: 640px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .mentores-palco-soma {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border-gold);
+    text-align: center;
+  }
+
+  .mentores-palco-soma strong {
+    color: var(--color-gold);
+    font-weight: 600;
+  }
+
+  /* Etapas */
+  .etapas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .etapa-card {
+    border: 1px solid var(--color-border-gold);
+    padding: var(--space-7);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    position: relative;
+    transition:
+      border-color var(--duration-normal) var(--ease-out-expo),
+      box-shadow var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .etapa-card:hover {
+    border-color: var(--color-gold-burnt);
+    box-shadow: var(--shadow-gold-sm);
+  }
+
+  .etapa-card__numero {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-gold-burnt);
+    opacity: 0.35;
+    line-height: 1;
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-6);
+  }
+
+  .etapa-card__titulo {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-heading);
+  }
+
+  .etapa-card__descricao {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-ivory);
+  }
+
+  /* Fechamentos placeholder */
+  .fechamentos-placeholder {
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+    padding: var(--space-10);
+    border: 1px dashed var(--color-border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .fechamentos-placeholder__texto {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    font-style: italic;
+  }
+
+  .fechamentos-placeholder__meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: var(--ls-meta);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  /* Como participar */
+  .participar-block {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .participar-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-10);
+  }
+
+  .participar-corpo p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory);
+    text-align: center;
+  }
+
+  /* CTA */
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+  }
+
+  .cta-block__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+
+  .cta-block__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  /* Utilities */
+  .u-text-center { text-align: center; }
+  .u-mb-8  { margin-bottom: var(--space-8);  }
+  .u-mb-10 { margin-bottom: var(--space-10); }
+  .u-mb-12 { margin-bottom: var(--space-12); }
+  .u-mb-16 { margin-bottom: var(--space-16); }
+</style>

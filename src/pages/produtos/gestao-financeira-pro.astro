@@ -1,0 +1,538 @@
+---
+/**
+ * produtos/gestao-financeira-pro.astro
+ * Página de produto · Gestão Financeira PRO · R$ 12.000 · 16 semanas
+ * Hero preservado palavra por palavra do proto_hero.html v2.3
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import QuoteBlock from "@components/QuoteBlock.astro";
+import BulletList from "@components/BulletList.astro";
+import TestimonialBlock from "@components/TestimonialBlock.astro";
+
+const title =
+  "Gestão Financeira PRO · 16 Semanas Presenciais · Goiânia";
+const description =
+  "16 semanas presenciais em Goiânia: ERP configurado, DRE gerencial e 6 relatórios operacionais instalados no seu negócio. R$ 12.000 · 15 vagas.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="json-ld">
+    <script type="application/ld+json">{JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Gestão Financeira PRO",
+      "description": description,
+      "provider": {
+        "@type": "Organization",
+        "name": "HUB BUSINESS",
+        "url": "https://hubbusiness.com.br"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "12000",
+        "priceCurrency": "BRL",
+        "availability": "https://schema.org/LimitedAvailability",
+        "validFrom": "2026-01-01"
+      },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "onsite",
+        "duration": "P16W",
+        "location": {
+          "@type": "Place",
+          "name": "Edifício Metropolitan Torre Tokyo",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Av. Jamel Cecilio, 2690 - Ed. Metropolitan Torre Tokyo, Sala 1107",
+            "addressLocality": "Goiânia",
+            "addressRegion": "GO",
+            "postalCode": "74810-100",
+            "addressCountry": "BR"
+          }
+        }
+      }
+    })}</script>
+  </Fragment>
+
+  <!-- ===== SEÇÃO 1 · HERO (preservado exato do proto_hero.html v2.3) ===== -->
+  <HeroBlock
+    eyebrow="— HUB BUSINESS · PELO CENTRO-OESTE · ESTABELECIDA EM 2019 —"
+    mirror="Você fatura bem.<br>Mas não sabe quanto sobrou."
+    heading="Seu departamento financeiro<br><em>instalado</em> em 16 semanas."
+    headingId="gfp-hero-heading"
+    dash="— Não é curso. É obra. —"
+    sub="16 semanas presenciais no Edifício Metropolitan Torre Tokyo · Sala 1107. Você sai operando sozinho — com sistema rodando, não com apostila."
+    bullets={[
+      "ERP configurado no seu negócio",
+      "DRE gerencial rodando",
+      "Sistema que funciona sem você",
+    ]}
+    ctaLabel="QUERO MINHA VAGA ↗"
+    ctaHref="https://wa.me/556296557262?text=Quero%20minha%20vaga%20na%20pr%C3%B3xima%20turma%20do%20HUB%20BUSINESS"
+    ctaMeta="PRÓXIMA TURMA · <strong>12 DE MAIO</strong> · 9 DE 15 CONFIRMADAS"
+    footNote="Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100"
+    heraldic
+  />
+
+  <!-- ===== SEÇÃO 2 · DOR (espelho Rogério) ===== -->
+  <Section
+    id="dor"
+    bg="navy-raised"
+    ariaLabelledby="dor-heading"
+  >
+    <p class="eyebrow u-text-center u-mb-8">— O ESPELHO —</p>
+
+    <QuoteBlock
+      quote="Vendemos R$ 350 mil, mas a conta vive no vermelho."
+      size="large"
+    />
+
+    <div class="dor-body">
+      <p class="dor-body__p">
+        Rogério entra às 7h30 e sai depois das 20h.<br>
+        Aprova pagamento no celular sem conferir o saldo real.<br>
+        Tem vergonha de não saber responder quando alguém pergunta:
+        <em>"quanto você lucrou esse mês?"</em>
+      </p>
+      <p class="dor-body__p">
+        Ele não está sendo roubado.<br>
+        Ele está operando <strong>sem sistema.</strong><br>
+        E toda decisão financeira está sendo tomada pelo saldo do banco.
+      </p>
+      <p class="dor-body__destaque">
+        Você se viu aqui?<br>
+        <em>Isso não é falta de esforço. É falta de instalação.</em>
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== SEÇÃO 3 · MÉTODO (4 entregas operacionais) ===== -->
+  <Section
+    id="metodo"
+    bg="navy"
+    heraldic
+    ariaLabelledby="metodo-heading"
+  >
+    <header class="section-header">
+      <p class="eyebrow">— O QUE É INSTALADO —</p>
+      <h2 id="metodo-heading" class="section-header__heading">
+        16 semanas. 4 entregas operacionais.<br>
+        <em>Tudo rodando no seu ERP.</em>
+      </h2>
+      <p class="section-header__sub">
+        O HUB não entrega conteúdo pra você implementar depois.
+        A instalação acontece durante as 16 semanas — presencial, semanal, no Edifício Metropolitan Torre Tokyo · Sala 1107.
+      </p>
+    </header>
+
+    <ol class="metodo-list" aria-label="Entregas operacionais por semana">
+      <li class="metodo-list__item">
+        <span class="metodo-list__semana">SEMANA 1</span>
+        <p class="metodo-list__desc">
+          Diagnóstico + separação PF/PJ + inventário de dívidas.
+          O sangramento para antes do segundo encontro.
+        </p>
+      </li>
+      <li class="metodo-list__item">
+        <span class="metodo-list__semana">SEMANA 4</span>
+        <p class="metodo-list__desc">
+          Precificação revisada com margem real calculada no seu produto, no seu modelo.
+        </p>
+      </li>
+      <li class="metodo-list__item">
+        <span class="metodo-list__semana">SEMANA 8</span>
+        <p class="metodo-list__desc">
+          Fluxo de caixa de 13 semanas projetadas rodando no seu ERP
+          (Tiny · Conta Azul · Omie · Bling).
+        </p>
+      </li>
+      <li class="metodo-list__item">
+        <span class="metodo-list__semana">SEMANA 16</span>
+        <p class="metodo-list__desc">
+          DRE gerencial confiável gerado automaticamente + Curva ABC de produtos instalada.
+        </p>
+      </li>
+    </ol>
+
+    <p class="metodo-rodape eyebrow u-text-center">
+      Turmas de 15 empresários · Presencial · Goiânia, Centro-Oeste
+    </p>
+  </Section>
+
+  <!-- ===== SEÇÃO 4 · PROVA (3 depoimentos com YouTube inline) ===== -->
+  <Section
+    id="prova"
+    bg="navy-raised"
+    ariaLabelledby="prova-heading"
+  >
+    <header class="section-header">
+      <p class="eyebrow">— QUEM JÁ INSTALOU —</p>
+      <h2 id="prova-heading" class="section-header__heading">
+        Três empresas. Três momentos diferentes.<br>
+        <em>Um sistema que ficou.</em>
+      </h2>
+    </header>
+
+    <div class="testimoniais-grid">
+
+      <TestimonialBlock
+        quote="Existem duas Bella Isa — uma antes e outra depois do HUB Business."
+        authorName="Rodrigo Marinho"
+        authorRole="Sócio"
+        authorCompany="Bella Isa Moda Íntima"
+        youtubeId="w1my9VQpXd8"
+        youtubeTitle="Depoimento Rodrigo Marinho · Bella Isa Moda Íntima · HUB BUSINESS"
+      />
+
+      <TestimonialBlock
+        quote="Aprendi a ser gestor no HUB Business. Eu achava que sabia ser empresário."
+        authorName="Juliano"
+        authorRole="Aluno HUB Business"
+        youtubeId="boy2EpuKOSQ"
+        youtubeTitle="Depoimento Juliano · Aluno HUB Business"
+      />
+
+      <TestimonialBlock
+        quote="Mudou o patamar de tomada de decisão do nosso negócio."
+        authorName="Dr. Igor Marra"
+        authorRole="Sócio Proprietário"
+        authorCompany="Clínica Marra"
+        youtubeId="AzpGRZWTpiI"
+        youtubeTitle="Depoimento Dr. Igor Marra · Clínica Marra · HUB BUSINESS"
+      />
+
+    </div>
+
+    <div class="relatorios-wrap">
+      <p class="eyebrow u-text-center u-mb-6">— 6 RELATÓRIOS OPERACIONAIS ENTREGUES AO FINAL —</p>
+      <BulletList
+        ariaLabel="6 relatórios operacionais entregues ao final das 16 semanas"
+        items={[
+          "DRE Gerencial",
+          "Fluxo de Caixa Projetado (13 semanas)",
+          "Curva ABC de Produtos",
+          "Plano de Contas Gerencial",
+          "Ponto de Equilíbrio",
+          "Margem de Contribuição por produto",
+        ]}
+      />
+    </div>
+  </Section>
+
+  <!-- ===== SEÇÃO 5 · OFERTA ===== -->
+  <Section
+    id="oferta"
+    bg="onix"
+    heraldic
+    ariaLabelledby="oferta-heading"
+  >
+    <div class="oferta-wrap">
+
+      <header class="section-header">
+        <p class="eyebrow">— PRÓXIMA TURMA —</p>
+        <h2 id="oferta-heading" class="section-header__heading oferta-heading--price">
+          R$ 12.000.<br>
+          <em>15 vagas. 12 de maio.</em>
+        </h2>
+      </header>
+
+      <div class="oferta-investimento">
+        <p class="eyebrow u-mb-4">— FORMAS DE PAGAMENTO —</p>
+        <ul class="oferta-pagamento">
+          <li>R$ 12.000 à vista no Pix</li>
+          <li>12× R$ 1.000 no cartão</li>
+          <li>2× R$ 6.000 no Pix</li>
+        </ul>
+      </div>
+
+      <div class="oferta-garantia">
+        <p class="eyebrow u-mb-3">— GARANTIA —</p>
+        <p class="oferta-garantia__text">
+          Art. 49 do Código de Defesa do Consumidor.
+          7 dias corridos para desistência integral — sem burocracia, sem pergunta.
+        </p>
+      </div>
+
+      <div class="oferta-escassez">
+        <p class="oferta-escassez__text">
+          <strong>9 de 15 vagas confirmadas</strong> para a turma de maio.
+        </p>
+      </div>
+
+      <div class="oferta-incluso">
+        <p class="eyebrow u-mb-4">— O QUE ESTÁ INCLUSO —</p>
+        <BulletList
+          ariaLabel="O que está incluso no Gestão Financeira PRO"
+          items={[
+            "16 encontros presenciais semanais · Ed. Metropolitan Torre Tokyo · Sala 1107",
+            "Instalação do sistema financeiro no seu ERP",
+            "DRE gerencial + 5 relatórios operacionais funcionando",
+            "Turma de até 15 empresários",
+            "Mentor operador com 6 negócios próprios construídos",
+          ]}
+        />
+      </div>
+
+      <div class="oferta-cta-wrap">
+        <a
+          class="btn btn--primary btn--lg"
+          href="https://wa.me/556296557262?text=Quero%20minha%20vaga%20no%20Gest%C3%A3o%20Financeira%20PRO%20%E2%80%94%20turma%20de%20maio"
+          aria-label="Garantir vaga no Gestão Financeira PRO via WhatsApp"
+        >
+          QUERO MINHA VAGA ↗
+        </a>
+        <p class="oferta-cta-meta eyebrow">
+          PRÓXIMA TURMA · <strong>12 DE MAIO</strong> · 9 DE 15 CONFIRMADAS
+        </p>
+      </div>
+
+      <p class="oferta-rodape">
+        Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100<br>
+        <em>Pelo Centro-Oeste.</em>
+      </p>
+
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ===== Seção header padrão ===== */
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin-inline: auto;
+    margin-bottom: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .section-header__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-heading);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+  }
+
+  .section-header__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .section-header__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 56ch;
+    margin-inline: auto;
+    text-wrap: pretty;
+  }
+
+  /* ===== Seção DOR ===== */
+  .dor-body {
+    max-width: 540px;
+    margin-inline: auto;
+    margin-top: var(--space-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .dor-body__p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+  }
+
+  .dor-body__p em {
+    font-style: italic;
+    color: var(--color-ivory-warm);
+  }
+
+  .dor-body__p strong {
+    color: var(--color-ivory-bright);
+    font-weight: 600;
+  }
+
+  .dor-body__destaque {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    line-height: var(--lh-subhead);
+    color: var(--color-ivory-bright);
+    letter-spacing: 0.01em;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border-gold);
+  }
+
+  .dor-body__destaque em {
+    font-style: italic;
+    font-family: var(--font-serif);
+    color: var(--color-gold-dark);
+  }
+
+  /* ===== Seção MÉTODO ===== */
+  .metodo-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-6);
+    margin-block: var(--space-10);
+    padding: 0;
+  }
+
+  .metodo-list__item {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .metodo-list__semana {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .metodo-list__desc {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+  }
+
+  .metodo-rodape {
+    margin-top: var(--space-8);
+  }
+
+  /* ===== Seção PROVA ===== */
+  .testimoniais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  .relatorios-wrap {
+    max-width: 440px;
+    margin-inline: auto;
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-gold);
+  }
+
+  /* ===== Seção OFERTA ===== */
+  .oferta-wrap {
+    max-width: 640px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    text-align: center;
+    align-items: center;
+  }
+
+  .oferta-heading--price {
+    font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  }
+
+  .oferta-investimento,
+  .oferta-garantia,
+  .oferta-incluso {
+    width: 100%;
+    text-align: left;
+  }
+
+  .oferta-pagamento {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .oferta-pagamento li {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory);
+    line-height: var(--lh-body);
+    padding-left: var(--space-6);
+    position: relative;
+  }
+
+  .oferta-pagamento li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--color-gold);
+  }
+
+  .oferta-garantia__text {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+  }
+
+  .oferta-escassez {
+    padding: var(--space-5) var(--space-8);
+    border: 1px solid var(--color-gold-burnt);
+    background: rgba(212, 185, 136, 0.04);
+    width: 100%;
+  }
+
+  .oferta-escassez__text {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ivory-warm);
+    text-align: center;
+  }
+
+  .oferta-escassez__text strong {
+    color: var(--color-gold);
+  }
+
+  .oferta-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .oferta-cta-meta {
+    color: var(--color-steel);
+  }
+
+  .oferta-cta-meta strong {
+    color: var(--color-gold-dark);
+  }
+
+  .oferta-rodape {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-caption);
+    line-height: var(--lh-relaxed);
+    color: var(--color-steel);
+    text-align: center;
+  }
+
+  /* Utils locais */
+  .u-text-center { text-align: center; }
+  .u-mb-3  { margin-bottom: var(--space-3); }
+  .u-mb-4  { margin-bottom: var(--space-4); }
+  .u-mb-6  { margin-bottom: var(--space-6); }
+  .u-mb-8  { margin-bottom: var(--space-8); }
+  .u-mb-12 { margin-bottom: var(--space-12); }
+</style>

@@ -1,0 +1,216 @@
+/* ============================================================
+   tokens.css · HUB BUSINESS Design System v2.3
+   Paleta Navy Deep Ink · Aprovada 13/04/2026
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     CORES · Paleta v2.3 Travada
+     ---------------------------------------------------------- */
+
+  /* Bases (mutuamente exclusivas por peça) */
+  --color-navy:        #040A1C; /* Navy Deep Ink · BASE PRIMÁRIA  */
+  --color-onix:        #140E09; /* Ônix Quente   · BASE SECUNDÁRIA */
+
+  /* Acentos dourados */
+  --color-gold:        #D4B988; /* Dourado Brilhante · CTA · destaque H1 */
+  --color-gold-burnt:  #9E8556; /* Dourado Queimado  · wordmark · filetes */
+  --color-gold-dark:   #C4A973; /* Dourado heráldico · moldura · tags IATA */
+  --color-bronze:      #6E5A34; /* Bronze Aged       · bordas finas */
+  --color-terra:       #4A2E1F; /* Terra de Goiás    · raridade · especial  */
+
+  /* Marfins */
+  --color-ivory-bright: #FBF6E6; /* Marfim Claro · H1 sobre Navy */
+  --color-ivory:        #F5EFDF; /* Branco Marfim · body text default */
+  --color-ivory-warm:   #D6CCB0; /* Marfim Warm  · espelho emocional */
+  --color-ivory-muted:  #D6CCB0; /* alias de warm */
+  --color-ivory-dim:    #E2DAC2; /* subtexto · sub headlines */
+
+  /* Metálicos/frios */
+  --color-steel:       #A5AEBF; /* Steel Cool · footer italic · meta */
+  --color-steel-dim:   #8590A8; /* cta-meta text frio */
+
+  /* Funcionais derivados */
+  --color-gold-glow:   rgba(212, 185, 136, 0.32); /* halo CTA */
+  --color-gold-glow-lg: rgba(212, 185, 136, 0.12);
+  --color-border-gold: rgba(212, 185, 136, 0.24); /* bordas sutis */
+  --color-border-gold-strong: rgba(196, 169, 115, 1);
+  --color-overlay-navy: rgba(4, 10, 28, 0.92);   /* header blur */
+
+  /* ----------------------------------------------------------
+     TIPOGRAFIA · Famílias
+     ---------------------------------------------------------- */
+  --font-display:  "Cinzel", Georgia, serif;          /* wordmark · H1 · CTA */
+  --font-serif:    "Instrument Serif", Georgia, serif; /* sub-heads · footer · espelho */
+  --font-sans:     "Montserrat", system-ui, sans-serif; /* eyebrow · bullets · meta */
+  --font-mono:     "Geist Mono", "Courier New", monospace; /* IATA · dados */
+
+  /* ----------------------------------------------------------
+     TIPOGRAFIA · Escala fluida
+     ---------------------------------------------------------- */
+
+  /* Display / Hero */
+  --text-hero:     clamp(2.5rem, 5.5vw + 1rem, 4.75rem);   /* H1 principal */
+  --text-display:  clamp(2rem, 4vw + 0.5rem, 3.5rem);       /* H1 interno */
+  --text-heading:  clamp(1.5rem, 2.5vw + 0.5rem, 2.25rem);  /* H2 */
+  --text-subhead:  clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem); /* H3 */
+
+  /* Corpo */
+  --text-body-lg:  clamp(1.05rem, 0.5vw + 1rem, 1.375rem); /* sub · lead */
+  --text-body:     clamp(1rem, 0.3vw + 0.9rem, 1.125rem);  /* body padrão */
+  --text-body-sm:  0.9375rem;                                /* 15px */
+
+  /* Interface */
+  --text-eyebrow:  0.875rem;  /* 14px · sempre uppercase · raised from 0.75 */
+  --text-cta:      0.9375rem; /* 15px · botão · raised from 0.875 */
+  --text-label:    0.9375rem; /* 15px · bullets · raised from 0.8125 */
+  --text-meta:     0.875rem;  /* 14px · cta-meta · raised from 0.6875 */
+  --text-caption:  0.9375rem; /* 15px · footer italic · raised from 0.875 */
+
+  /* Espelho emocional */
+  --text-mirror:   clamp(1.25rem, 2vw + 0.5rem, 1.875rem);
+  --text-dash:     clamp(1.5rem, 3vw + 0.5rem, 2.5rem);
+
+  /* ----------------------------------------------------------
+     LETTER-SPACING (convenções heráldicas)
+     ---------------------------------------------------------- */
+  --ls-wordmark:   0.16em;
+  --ls-eyebrow:    0.42em;
+  --ls-subhead:    0.30em;
+  --ls-subhead-lg: 0.44em;
+  --ls-mono:       0.22em;
+  --ls-cta:        0.18em;
+  --ls-bullets:    0.14em;
+  --ls-meta:       0.22em;
+  --ls-body:       0.02em;
+
+  /* ----------------------------------------------------------
+     LINE-HEIGHT
+     ---------------------------------------------------------- */
+  --lh-tight:   1.02;
+  --lh-hero:    1.05;
+  --lh-heading: 1.2;
+  --lh-subhead: 1.28;
+  --lh-body:    1.55;
+  --lh-relaxed: 1.6;
+  --lh-mirror:  1.28;
+
+  /* ----------------------------------------------------------
+     ESPAÇAMENTO · escala 4px base
+     ---------------------------------------------------------- */
+  --space-1:   0.25rem;   /* 4px  */
+  --space-2:   0.5rem;    /* 8px  */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-7:   1.75rem;   /* 28px */
+  --space-8:   2rem;      /* 32px */
+  --space-9:   2.25rem;   /* 36px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-14:  3.5rem;    /* 56px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+  --space-32:  8rem;      /* 128px */
+
+  /* Espaçamento fluido de seção */
+  --space-section: clamp(4rem, 3rem + 5vw, 10rem);
+  --space-section-sm: clamp(2rem, 1.5rem + 3vw, 5rem);
+
+  /* ----------------------------------------------------------
+     GRID / LAYOUT
+     ---------------------------------------------------------- */
+  --container-max:    1320px;
+  --container-narrow: 780px;
+  --container-wide:   1560px;
+  --container-px:     clamp(1.25rem, 5vw, 5rem); /* padding lateral fluida */
+
+  /* Breakpoints (referência — usar em media queries) */
+  /* --bp-sm: 480px */
+  /* --bp-md: 768px */
+  /* --bp-lg: 1024px */
+  /* --bp-xl: 1440px */
+
+  /* ----------------------------------------------------------
+     BORDAS
+     ---------------------------------------------------------- */
+  --radius-none:  0;
+  --radius-sm:    2px;
+  --radius-md:    4px;
+  --radius-lg:    8px;
+  --radius-pill:  9999px;
+
+  /* Moldura heráldica */
+  --heraldic-size:      52px;
+  --heraldic-offset:    32px;
+  --heraldic-border:    1px solid var(--color-gold-dark);
+
+  /* ----------------------------------------------------------
+     SOMBRAS
+     ---------------------------------------------------------- */
+  --shadow-gold-sm:
+    0 0 20px rgba(212, 185, 136, 0.18),
+    0 0 60px rgba(212, 185, 136, 0.08);
+  --shadow-gold-md:
+    0 0 44px rgba(212, 185, 136, 0.32),
+    0 0 120px rgba(212, 185, 136, 0.12);
+  --shadow-gold-lg:
+    0 0 64px rgba(212, 185, 136, 0.52),
+    0 0 160px rgba(212, 185, 136, 0.18);
+  --shadow-card:
+    0 2px 24px rgba(0, 0, 0, 0.4),
+    0 1px 4px rgba(0, 0, 0, 0.2);
+  --shadow-text:
+    0 2px 40px rgba(212, 185, 136, 0.15);
+
+  /* ----------------------------------------------------------
+     TRANSIÇÕES
+     ---------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo:  cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-fast:   150ms;
+  --duration-normal: 280ms;
+  --duration-slow:   480ms;
+
+  --transition-default:
+    background var(--duration-normal) var(--ease-out-expo),
+    box-shadow var(--duration-normal) var(--ease-out-expo),
+    transform   var(--duration-normal) var(--ease-out-expo);
+
+  /* ----------------------------------------------------------
+     Z-INDEX
+     ---------------------------------------------------------- */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 20;
+  --z-modal:   30;
+  --z-header:  40;
+  --z-toast:   50;
+  --z-tooltip: 60;
+
+  /* ----------------------------------------------------------
+     GRADIENTES HERÁLDICOS
+     ---------------------------------------------------------- */
+  --gradient-hero:
+    radial-gradient(ellipse 55% 45% at 26% 28%, rgba(212, 185, 136, 0.14), transparent 65%),
+    radial-gradient(ellipse 75% 60% at 82% 92%, rgba(9, 20, 36, 0.9), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(16, 28, 52, 0.35), transparent 80%),
+    var(--color-navy);
+
+  --gradient-gold-radial:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(212, 185, 136, 0.10), transparent 70%);
+
+  --gradient-footer:
+    linear-gradient(to bottom, rgba(4, 10, 28, 0) 0%, rgba(4, 10, 28, 0.6) 100%);
+
+  /* ----------------------------------------------------------
+     NOISE TEXTURE (editorial dust)
+     ---------------------------------------------------------- */
+  --noise-url: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.82  0 0 0 0 0.72  0 0 0 0 0.48  0 0 0 0.8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --noise-opacity: 0.032;
+}

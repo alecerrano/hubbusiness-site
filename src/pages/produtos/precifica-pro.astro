@@ -1,0 +1,129 @@
+---
+/**
+ * precifica-pro.astro
+ * Produto: Precifica Pro 4.0
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import BulletList from "@components/BulletList.astro";
+
+const SEO = {
+  title: "Precifica Pro 4.0 — Software de Precificação com IA | HUB BUSINESS",
+  description:
+    "O único software de precificação desenvolvido com o método HUB BUSINESS integrado. IA que analisa seus preços e indica onde você está deixando margem na mesa.",
+};
+
+const funcionalidadesItems = [
+  "<strong>Calcula margem e markup corretamente</strong> — sem planilha, sem erro manual, sem copiar preço de concorrente",
+  "<strong>IA analisa seus preços</strong> e indica onde você está deixando margem na mesa ou vendendo abaixo do ponto de equilíbrio",
+  "<strong>Simula cenários tributários</strong> — incluindo impacto da reforma tributária na sua precificação por produto",
+  "<strong>Gera relatório de precificação</strong> pronto para decisão — sem jargão, sem enrolação",
+];
+
+const paraQuemItems = [
+  "Vendem produto físico, operam no varejo ou na distribuição",
+  "Sabem que estão precificando mal — mas não têm ferramenta para corrigir",
+  "Já tentaram planilha, fórmula genérica e olhar o concorrente — e o resultado sempre fica aquém",
+];
+
+const PRECIFICA_HREF = "https://hubprecificapro.com.br";
+---
+
+<BaseLayout title={SEO.title} description={SEO.description}>
+
+  <HeroBlock
+    eyebrow="— HUB BUSINESS · PRECIFICA PRO 4.0 —"
+    heading="Precificação estratégica com IA. Para quem não pode errar o preço."
+    dash="— ✦ —"
+    sub="O único software de precificação desenvolvido com o método HUB BUSINESS integrado."
+    ctaLabel="CONHECER PRECIFICA PRO ↗"
+    ctaHref={PRECIFICA_HREF}
+    ctaMeta="Versão 4.0 em produção · <strong>produto maduro, não beta</strong>"
+    footNote='"O único elemento da empresa que gera lucro é o preço. O resto tudo é custo." — Philip Kotler'
+    heraldic={true}
+  />
+
+  <Section bg="navy-raised" ariaLabel="O que o Precifica Pro faz">
+    <h2 class="section-title">O que faz</h2>
+    <BulletList items={funcionalidadesItems} ariaLabel="Funcionalidades do Precifica Pro 4.0" />
+  </Section>
+
+  <Section bg="navy" ariaLabel="Para quem é o Precifica Pro" narrow={true}>
+    <h2 class="section-title">Para quem é</h2>
+    <p class="section-lead">Donos de PME que:</p>
+    <BulletList items={paraQuemItems} ariaLabel="Perfil do usuário ideal do Precifica Pro" />
+    <p class="section-note">
+      Funciona para comércio, distribuição, indústria e serviços com precificação por hora ou por projeto.
+    </p>
+  </Section>
+
+  <Section bg="dark" ariaLabel="Diferencial do Precifica Pro" heraldic={true} narrow={true}>
+    <h2 class="section-title">Diferencial</h2>
+    <p class="section-body">
+      O Precifica Pro não é mais um calculador de markup.
+    </p>
+    <p class="section-body">
+      É a camada de IA construída sobre o método HUB BUSINESS — testado em distribuidoras, comércios
+      e clínicas goianas em operação real. A ferramenta já sabe o que os donos de PME do Centro-Oeste
+      precisam precificar. Você entra com seus dados. Ela entrega o diagnóstico.
+    </p>
+    <div class="cta-block">
+      <a
+        class="btn btn--primary btn--lg"
+        href={PRECIFICA_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Conhecer o Precifica Pro em hubprecificapro.com.br"
+      >
+        CONHECER PRECIFICA PRO ↗
+      </a>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    color: var(--color-gold);
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-dim);
+    max-width: 56ch;
+    margin-bottom: var(--space-8);
+    line-height: var(--lh-body);
+  }
+
+  .section-body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-dim);
+    max-width: 60ch;
+    margin-bottom: var(--space-6);
+    line-height: var(--lh-body);
+  }
+
+  .section-note {
+    margin-top: var(--space-10);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    border-left: 2px solid var(--color-gold-dark);
+    padding-left: var(--space-6);
+    line-height: var(--lh-relaxed);
+  }
+
+  .cta-block {
+    margin-top: var(--space-12);
+  }
+</style>

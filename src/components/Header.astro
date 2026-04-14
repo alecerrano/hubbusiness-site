@@ -1,0 +1,577 @@
+---
+/**
+ * Header.astro
+ * Nav sticky · backdrop blur · dropdown produtos · mobile hamburger
+ * HUB BUSINESS · Sprint 4
+ */
+
+import { WA_LINK as WA_BASE } from "@config/links";
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "" } = Astro.props;
+
+const navLinks = [
+  { label: "SOBRE",    href: "/sobre" },
+  { label: "MÉTODO",   href: "/metodo" },
+  {
+    label: "PRODUTOS",
+    href: "/produtos",
+    dropdown: [
+      { label: "Gestão Financeira PRO",  href: "/produtos/gestao-financeira-pro" },
+      { label: "Imersão Hub Business",   href: "/produtos/imersao" },
+      { label: "Café Precificação",      href: "/produtos/cafe-da-manha" },
+      { label: "Coletânea (Hotmart)",    href: "/produtos/coletanea" },
+      { label: "Precifica Pro",          href: "/produtos/precifica-pro" },
+      { label: "Consultoria Individual", href: "/produtos/consultoria-individual" },
+    ],
+  },
+  { label: "MENTORES", href: "/mentores" },
+  { label: "RÁDIO",    href: "/radio" },
+];
+
+const WA_LINK = `${WA_BASE}?text=Quero%20minha%20vaga%20na%20pr%C3%B3xima%20turma%20do%20HUB%20BUSINESS`;
+---
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner container">
+
+    <!-- Logo / Wordmark -->
+    <a href="/" class="site-header__brand" aria-label="HUB BUSINESS · Ir para a página inicial">
+      <span class="site-header__seal" aria-hidden="true">HB</span>
+      <span class="site-header__wordmark">HUB BUSINESS</span>
+    </a>
+
+    <!-- Nav principal (desktop) -->
+    <nav class="site-header__nav" aria-label="Navegação principal">
+      <ul class="site-header__nav-list" role="list">
+        {navLinks.map((link) => (
+          <li
+            class={`site-header__nav-item${link.dropdown ? " site-header__nav-item--dropdown" : ""}`}
+            role={link.dropdown ? "none" : undefined}
+          >
+            {link.dropdown ? (
+              <>
+                <button
+                  class="site-header__nav-link site-header__nav-link--dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls={`dropdown-${link.label.toLowerCase()}`}
+                >
+                  {link.label}
+                  <span class="site-header__nav-caret" aria-hidden="true">▾</span>
+                </button>
+                <ul
+                  id={`dropdown-${link.label.toLowerCase()}`}
+                  class="site-header__dropdown"
+                  role="list"
+                >
+                  {link.dropdown.map((sub) => (
+                    <li role="none">
+                      <a
+                        href={sub.href}
+                        class={`site-header__dropdown-link${currentPath.startsWith(sub.href) ? " is-active" : ""}`}
+                      >
+                        {sub.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a
+                href={link.href}
+                class={`site-header__nav-link${currentPath === link.href ? " is-active" : ""}`}
+                aria-current={currentPath === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Direita: IATA + CTA -->
+    <div class="site-header__actions">
+      <span class="site-header__iata iata-tag" aria-label="Goiânia, Goiás">GYN ·</span>
+      <a
+        href={WA_LINK}
+        class="btn btn--primary btn--sm site-header__cta"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Quero minha vaga · contato via WhatsApp"
+      >
+        QUERO MINHA VAGA →
+      </a>
+    </div>
+
+    <!-- Hamburger (mobile) -->
+    <button
+      class="site-header__hamburger"
+      aria-label="Abrir menu de navegação"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <span class="site-header__hamburger-line" aria-hidden="true"></span>
+      <span class="site-header__hamburger-line" aria-hidden="true"></span>
+      <span class="site-header__hamburger-line" aria-hidden="true"></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobile-drawer"
+  class="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu de navegação"
+  hidden
+>
+  <div class="mobile-drawer__overlay"></div>
+  <nav class="mobile-drawer__panel" aria-label="Navegação mobile">
+    <button
+      class="mobile-drawer__close"
+      aria-label="Fechar menu"
+    >✕</button>
+
+    <ul class="mobile-drawer__list" role="list">
+      {navLinks.map((link) => (
+        <li class="mobile-drawer__item">
+          {link.dropdown ? (
+            <>
+              <details class="mobile-drawer__details">
+                <summary class="mobile-drawer__summary">
+                  {link.label}
+                  <span aria-hidden="true">▾</span>
+                </summary>
+                <ul class="mobile-drawer__sub" role="list">
+                  {link.dropdown.map((sub) => (
+                    <li>
+                      <a href={sub.href} class="mobile-drawer__sub-link">{sub.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </>
+          ) : (
+            <a href={link.href} class="mobile-drawer__link">{link.label}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <div class="mobile-drawer__footer">
+      <a
+        href={WA_LINK}
+        class="btn btn--primary"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Quero minha vaga · WhatsApp"
+      >
+        QUERO MINHA VAGA →
+      </a>
+      <p class="iata-tag mt-4 text-center">GYN · GOIÂNIA</p>
+    </div>
+  </nav>
+</div>
+
+<style>
+  /* ── Header ──────────────────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-header);
+    background: var(--color-overlay-navy);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border-gold);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    height: 72px;
+  }
+
+  /* ── Brand ────────────────────────────────────────────────── */
+  .site-header__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .site-header__seal {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: 0.04em;
+    color: var(--color-gold);
+    border: 1px solid var(--color-gold-burnt);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .site-header__wordmark {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-wordmark);
+    text-transform: uppercase;
+    color: var(--color-ivory-bright);
+    white-space: nowrap;
+  }
+
+  /* ── Nav ─────────────────────────────────────────────────── */
+  .site-header__nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .site-header__nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .site-header__nav-item {
+    position: relative;
+  }
+
+  .site-header__nav-link {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-ivory-warm);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    transition: color var(--duration-fast) var(--ease-out-expo);
+    white-space: nowrap;
+  }
+
+  .site-header__nav-link:hover,
+  .site-header__nav-link.is-active {
+    color: var(--color-gold);
+  }
+
+  .site-header__nav-link.is-active {
+    border-bottom: 1px solid var(--color-gold-burnt);
+    padding-bottom: 0;
+  }
+
+  .site-header__nav-caret {
+    font-size: 0.6em;
+    opacity: 0.7;
+  }
+
+  /* ── Dropdown ────────────────────────────────────────────── */
+  .site-header__nav-item--dropdown:hover .site-header__dropdown,
+  .site-header__nav-item--dropdown:focus-within .site-header__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .site-header__dropdown {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    min-width: 220px;
+    background: rgba(4, 10, 28, 0.98);
+    border: 1px solid var(--color-border-gold);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: var(--space-3) 0;
+    z-index: var(--z-modal);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-fast) var(--ease-out-expo),
+      visibility var(--duration-fast) var(--ease-out-expo),
+      transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .site-header__dropdown-link {
+    display: block;
+    padding: var(--space-2) var(--space-5);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-ivory-warm);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo),
+                background var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .site-header__dropdown-link:hover,
+  .site-header__dropdown-link.is-active {
+    color: var(--color-gold);
+    background: rgba(212, 185, 136, 0.06);
+  }
+
+  /* ── Actions ─────────────────────────────────────────────── */
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    flex-shrink: 0;
+  }
+
+  .site-header__iata {
+    font-size: 0.875rem;
+  }
+
+  .site-header__cta {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.14em;
+  }
+
+  /* ── Hamburger ───────────────────────────────────────────── */
+  .site-header__hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .site-header__hamburger-line {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--color-gold-dark);
+    transition: transform var(--duration-fast) var(--ease-out-expo),
+                opacity var(--duration-fast) var(--ease-out-expo);
+  }
+
+  /* ── Mobile Drawer ───────────────────────────────────────── */
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-header) + 1);
+    display: flex;
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 10, 28, 0.8);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .mobile-drawer__panel {
+    position: relative;
+    width: min(85vw, 360px);
+    height: 100%;
+    background: #060D24;
+    border-right: 1px solid var(--color-border-gold);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 1;
+  }
+
+  .mobile-drawer__close {
+    align-self: flex-end;
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    color: var(--color-steel);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+    margin-bottom: var(--space-8);
+    line-height: 1;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .mobile-drawer__close:hover {
+    color: var(--color-gold);
+  }
+
+  .mobile-drawer__list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .mobile-drawer__link,
+  .mobile-drawer__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 0.9375rem;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-ivory-warm);
+    text-decoration: none;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-gold);
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .mobile-drawer__link:hover,
+  .mobile-drawer__summary:hover {
+    color: var(--color-gold);
+  }
+
+  .mobile-drawer__details[open] .mobile-drawer__summary {
+    color: var(--color-gold);
+  }
+
+  .mobile-drawer__sub {
+    padding: var(--space-2) 0 var(--space-2) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .mobile-drawer__sub-link {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+    text-decoration: none;
+    padding: var(--space-2) 0;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .mobile-drawer__sub-link:hover {
+    color: var(--color-gold);
+  }
+
+  .mobile-drawer__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border-gold);
+    margin-top: var(--space-8);
+  }
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width: 1023px) {
+    .site-header__nav,
+    .site-header__iata {
+      display: none;
+    }
+
+    .site-header__hamburger {
+      display: flex;
+    }
+
+    .site-header__cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .site-header__wordmark {
+      font-size: 0.875rem;
+    }
+  }
+</style>
+
+<script>
+  // ── Mobile drawer ──────────────────────────────────────────
+  const hamburger = document.querySelector<HTMLButtonElement>('.site-header__hamburger');
+  const drawer = document.querySelector<HTMLElement>('#mobile-drawer');
+  const closeBtn = drawer?.querySelector<HTMLButtonElement>('.mobile-drawer__close');
+  const overlay = drawer?.querySelector<HTMLElement>('.mobile-drawer__overlay');
+
+  function openDrawer() {
+    if (!drawer || !hamburger) return;
+    drawer.hidden = false;
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Fechar menu de navegação');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer || !hamburger) return;
+    drawer.hidden = true;
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Abrir menu de navegação');
+    document.body.style.overflow = '';
+    hamburger.focus();
+  }
+
+  hamburger?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  overlay?.addEventListener('click', closeDrawer);
+
+  // Fechar com Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !drawer?.hidden) closeDrawer();
+  });
+
+  // Fechar ao navegar (links internos)
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // ── Dropdown acessibilidade (teclado) ──────────────────────
+  document.querySelectorAll<HTMLButtonElement>('.site-header__nav-link--dropdown').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+    });
+    // Fechar ao perder foco do grupo
+    btn.closest('li')?.addEventListener('focusout', (e) => {
+      const li = btn.closest('li');
+      if (!li?.contains(e.relatedTarget as Node)) {
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>

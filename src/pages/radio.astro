@@ -1,0 +1,513 @@
+---
+/**
+ * radio.astro
+ * Hub Talkshow · Conexão Hub · Podvinn FM 87,9
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+
+const title = "Hub Talkshow · Conexão Hub · Podvinn FM 87,9 · HUB BUSINESS";
+const description =
+  "Onze empresários reais do Centro-Oeste. Thalles Sampaio conduz toda quarta, 19h, ao vivo na Podvinn FM 87,9. Sem palco, sem roteiro ensaiado — só o que funciona e o que quebrou.";
+
+const eixos = [
+  {
+    num: "I",
+    titulo: "Começo do zero",
+    subtitulo: "ORIGEM · RECOMEÇO",
+    corpo: "Todas as histórias partem de origem humilde ou de um recomeço. Porque quem nunca caiu ainda não sabe o que tem.",
+  },
+  {
+    num: "II",
+    titulo: "Autenticidade como estratégia",
+    subtitulo: "VOZ ORIGINAL",
+    corpo: "Ser genuíno antes de ser interessante. Cases que mostram por que a voz original vende mais que a voz polida.",
+  },
+  {
+    num: "III",
+    titulo: "Goiânia como polo nacional",
+    subtitulo: "CENTRO-OESTE",
+    corpo: "TXC. Players Club. Dr. Henrique Tavares. Lorena Tartuce. Todos daqui. O Centro-Oeste produz negócios de classe nacional.",
+  },
+  {
+    num: "IV",
+    titulo: "Gestão de pessoas como diferencial",
+    subtitulo: "EQUIPE · ATIVO",
+    corpo: "Equipe não é custo — é o principal ativo. Episódios que mostram o momento exato em que contratar certo mudou tudo.",
+  },
+  {
+    num: "V",
+    titulo: "Presença digital: risco e oportunidade",
+    subtitulo: "PLATAFORMA",
+    corpo: "Dependência de plataforma é risco real. Como crescer no digital sem ficar refém de algoritmo.",
+  },
+  {
+    num: "VI",
+    titulo: "Erros como currículo",
+    subtitulo: "FALHA · ROTA",
+    corpo: "Abertura radical sobre falhas e correções de rota. O que não funciona ensina mais rápido do que o que dá certo.",
+  },
+  {
+    num: "VII",
+    titulo: "Networking como ferramenta",
+    subtitulo: "REDE · HÁBITO",
+    corpo: "Não é evento pontual — é hábito diário. A metodologia de quem construiu rede antes de precisar dela.",
+  },
+];
+
+const episodios = [
+  { num: "01", convidado: "Dr. João Vitor Souza", empresa: "Tributarista", tema: "R$ 500M recuperados em impostos — o que o empresário não sabe sobre reforma tributária" },
+  { num: "02", convidado: "Lorena Tartuce", empresa: "Doceria · Feira", tema: "1M views num corte de torta · 26 anos de feira para o digital" },
+  { num: "03", convidado: "Danilo Guia", empresa: "Empreendedor serial", tema: "Faliu, reconstruiu, faliu de novo — e o que ficou depois da segunda queda" },
+  { num: "04", convidado: "Paulin Vai Nele", empresa: "Creator / Influencer", tema: "338 dias bloqueado por divulgar vagas — o perigo de construir em terreno alheio" },
+  { num: "05", convidado: "Rubens Inácio", empresa: "TXC Moda", tema: "1.800 peças vendidas em uma semana sem marketing digital em 2013" },
+  { num: "06", convidado: "Julio Cesar + Felipe Costa", empresa: "Players Club", tema: "Negócio familiar estruturado e poker como escola de decisão" },
+  { num: "07", convidado: "Bruno Andraschko", empresa: "Venda do Brunão", tema: "Conexão genuína como diferencial competitivo · humildade de cair e levantar" },
+  { num: "08", convidado: "Marcos Pinheiro", empresa: "Consultoria", tema: "60% das empresas fecham por erro de precificação — dado do Sebrae" },
+  { num: "09", convidado: "Dr. Henrique Tavares", empresa: "Odontologia", tema: "110 mil sorrisos e a virada que veio ao contratar complementar" },
+  { num: "10", convidado: "Zana Palmier", empresa: "RH / Gestão", tema: "Pirâmide de Maslow em benefícios · por que erro cultural não se resolve com bônus" },
+  { num: "11", convidado: "Raphaela Castro", empresa: "Networking", tema: "\"Network não é evento — é hábito\" · metodologia BNI: servir antes de vender" },
+];
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== HERO ===== -->
+  <section class="radio-hero" aria-labelledby="radio-hero-heading">
+    <div class="container">
+      <p class="eyebrow">— HUB BUSINESS · PELO CENTRO-OESTE · TEMPORADA 1 —</p>
+      <h1 id="radio-hero-heading" class="radio-hero__heading">
+        Conexão <em>Hub</em>
+      </h1>
+      <p class="radio-hero__meta">Toda quarta · 19h · Podvinn FM 87,9 · Gratuito</p>
+      <p class="radio-hero__lead">
+        Onze empresários reais. Onze histórias que partem do chão.<br>
+        Thalles Sampaio conduz cada episódio como quem senta à mesa — sem palco,
+        sem roteiro ensaiado, sem promessa mágica. Só o que funciona e o que quebrou.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== APRESENTAÇÃO ===== -->
+  <Section id="apresentacao" bg="navy-raised" ariaLabel="Apresentação do programa Conexão Hub">
+    <p class="eyebrow u-text-center u-mb-8">— O FORMATO —</p>
+    <div class="apresentacao-grid">
+      <div class="apresentacao-content">
+        <h2 class="section-heading">Uma hora. Um convidado. Um negócio real do Centro-Oeste.</h2>
+        <p class="body-text">
+          Toda quarta-feira às 19h, ao vivo na Podvinn FM 87,9, Thalles Sampaio recebe
+          um empresário ou especialista para conversar sobre o que ninguém posta no
+          Instagram: as decisões difíceis, os erros que custaram caro, e o que de fato
+          fez o negócio virar.
+        </p>
+        <p class="body-text">
+          Sem jargão. Sem coaching. Cada episódio entrega um insight acionável que o
+          ouvinte pode aplicar na semana seguinte.
+        </p>
+        <p class="temporada-badge">
+          <strong>Temporada 1 · 11 episódios já gravados</strong><br>
+          Disponíveis no YouTube e sob demanda.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ===== 7 EIXOS TEMÁTICOS ===== -->
+  <Section id="eixos" bg="navy" heraldic ariaLabel="Os 7 eixos temáticos do Conexão Hub">
+    <p class="eyebrow u-text-center u-mb-8">— OS 7 EIXOS TEMÁTICOS —</p>
+    <h2 class="section-heading u-text-center u-mb-12">
+      Cada episódio orbita um dos sete temas que definem a realidade do empresário no Centro-Oeste
+    </h2>
+    <div class="eixos-grid" role="list" aria-label="7 eixos temáticos do programa Conexão Hub">
+      {eixos.map((eixo) => (
+        <article class="eixo-card" role="listitem">
+          <span class="eixo-card__num" aria-hidden="true">{eixo.num}</span>
+          <div class="eixo-card__body">
+            <p class="eixo-card__subtitulo">{eixo.subtitulo}</p>
+            <h3 class="eixo-card__titulo">{eixo.titulo}</h3>
+            <p class="eixo-card__corpo">{eixo.corpo}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <!-- ===== 11 EPISÓDIOS ===== -->
+  <Section id="episodios" bg="onix" ariaLabel="Os 11 episódios da Temporada 1">
+    <p class="eyebrow u-text-center u-mb-8">— TEMPORADA 1 · 11 EPISÓDIOS —</p>
+    <h2 class="section-heading u-text-center u-mb-12">Os convidados</h2>
+
+    <div class="episodios-grid" role="list" aria-label="Lista de episódios">
+      {episodios.map((ep) => (
+        <article class="ep-card" role="listitem">
+          <span class="ep-card__num" aria-hidden="true">{ep.num}</span>
+          <div class="ep-card__body">
+            <p class="ep-card__convidado">{ep.convidado}</p>
+            <p class="ep-card__empresa">{ep.empresa}</p>
+            <p class="ep-card__tema">{ep.tema}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <!-- ===== COMO OUVIR ===== -->
+  <Section id="como-ouvir" bg="navy-raised" ariaLabel="Como ouvir o Conexão Hub">
+    <p class="eyebrow u-text-center u-mb-8">— COMO OUVIR —</p>
+    <h2 class="section-heading u-text-center u-mb-12">Gratuito em três canais</h2>
+
+    <div class="canais-grid">
+      <div class="canal-item">
+        <p class="canal-item__label">AO VIVO</p>
+        <p class="canal-item__desc">Podvinn FM 87,9 · toda quarta-feira · 19h · Goiânia/GO</p>
+      </div>
+      <div class="canal-item">
+        <p class="canal-item__label">SOB DEMANDA</p>
+        <p class="canal-item__desc">
+          YouTube — busque <strong>"Conexão Hub"</strong> ou acesse pelo canal HUB BUSINESS.<br>
+          {/* placeholder: link YouTube do canal */}
+          <span class="placeholder-tag">[Link YouTube — placeholder]</span>
+        </p>
+      </div>
+      <div class="canal-item">
+        <p class="canal-item__label">SPOTIFY</p>
+        <p class="canal-item__desc">
+          {/* placeholder — confirmar disponibilidade com Thalles */}
+          <span class="placeholder-tag">[Spotify — confirmar disponibilidade]</span>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <Section id="cta-radio" bg="navy" heraldic ariaLabel="Conheça os produtos do HUB BUSINESS">
+    <div class="cta-final">
+      <p class="eyebrow u-text-center u-mb-8">— VAI ALÉM DO RÁDIO —</p>
+      <h2 class="section-heading u-text-center">
+        Os episódios mostram o diagnóstico.<br>
+        <em>Nossos produtos instalam a solução.</em>
+      </h2>
+      <div class="cta-final__actions">
+        <a href="/produtos" class="btn btn--primary">
+          CONHEÇA NOSSOS PRODUTOS ↗
+        </a>
+      </div>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ── */
+  .radio-hero {
+    min-height: 80svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    padding-inline: var(--container-px);
+    background: var(--gradient-hero);
+    position: relative;
+  }
+
+  .radio-hero::before,
+  .radio-hero::after {
+    content: "";
+    position: absolute;
+    width: var(--heraldic-size);
+    height: var(--heraldic-size);
+    border: 1px solid var(--color-gold-dark);
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .radio-hero::before {
+    top: var(--heraldic-offset);
+    left: var(--heraldic-offset);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .radio-hero::after {
+    bottom: var(--heraldic-offset);
+    right: var(--heraldic-offset);
+    border-left: none;
+    border-top: none;
+  }
+
+  .radio-hero > .container {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  .radio-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-hero);
+    line-height: var(--lh-hero);
+    letter-spacing: 0.008em;
+    color: var(--color-ivory-bright);
+    max-width: 16ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .radio-hero__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .radio-hero__meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--space-6);
+  }
+
+  .radio-hero__lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    max-width: 54ch;
+    margin-inline: auto;
+  }
+
+  /* ── Apresentação ── */
+  .apresentacao-grid {
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-8);
+    text-wrap: balance;
+  }
+
+  .section-heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .body-text {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    margin-bottom: var(--space-6);
+  }
+
+  .temporada-badge {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    letter-spacing: var(--ls-body);
+    color: var(--color-gold);
+    border-left: 2px solid var(--color-gold-dark);
+    padding-left: var(--space-5);
+    margin-top: var(--space-8);
+    line-height: var(--lh-relaxed);
+  }
+
+  /* ── Eixos ── */
+  .u-text-center { text-align: center; }
+  .u-mb-8 { margin-bottom: var(--space-8); }
+  .u-mb-12 { margin-bottom: var(--space-12); }
+
+  .eixos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    max-width: var(--container-max);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 768px) {
+    .eixos-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .eixos-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .eixo-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-md);
+    background: rgba(212, 185, 136, 0.03);
+    transition: var(--transition-default);
+  }
+
+  .eixo-card:hover {
+    background: rgba(212, 185, 136, 0.07);
+    border-color: var(--color-gold-dark);
+    box-shadow: var(--shadow-gold-sm);
+  }
+
+  .eixo-card__num {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.5rem + 2vw, 3.5rem);
+    font-weight: 500;
+    line-height: 0.9;
+    color: var(--color-gold);
+    letter-spacing: 0.02em;
+    align-self: start;
+  }
+
+  .eixo-card__subtitulo {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+    margin-bottom: var(--space-2);
+  }
+
+  .eixo-card__titulo {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-heading);
+    font-weight: 400;
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-3);
+  }
+
+  .eixo-card__corpo {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+  }
+
+  /* ── Episódios ── */
+  .episodios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-6);
+  }
+
+  .ep-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background: rgba(212, 185, 136, 0.04);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-md);
+    transition: var(--transition-default);
+  }
+
+  .ep-card:hover {
+    background: rgba(212, 185, 136, 0.08);
+    border-color: var(--color-gold-dark);
+    box-shadow: var(--shadow-gold-sm);
+  }
+
+  .ep-card__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-mono);
+    color: var(--color-gold-dark);
+    padding-top: 2px;
+    min-width: 2ch;
+  }
+
+  .ep-card__convidado {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-1);
+    letter-spacing: 0.02em;
+  }
+
+  .ep-card__empresa {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--space-3);
+  }
+
+  .ep-card__tema {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-sm);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+  }
+
+  /* ── Canais ── */
+  .canais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-8);
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .canal-item {
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .canal-item__label {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--space-4);
+  }
+
+  .canal-item__desc {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-sm);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+  }
+
+  .placeholder-tag {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-mono);
+    color: var(--color-steel);
+    border: 1px dashed var(--color-bronze);
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+
+  /* ── CTA final ── */
+  .cta-final {
+    text-align: center;
+    padding-block: var(--space-12);
+  }
+
+  .cta-final__actions {
+    margin-top: var(--space-12);
+    display: flex;
+    justify-content: center;
+  }
+</style>

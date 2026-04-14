@@ -1,0 +1,268 @@
+---
+/**
+ * privacidade.astro
+ * Política de Privacidade LGPD
+ * T & A Marketing Digital Ltda · CNPJ 54.781.304/0001-62
+ * HUB BUSINESS · Sprint 4
+ *
+ * PENDÊNCIA: [DPO_EMAIL] — confirmar e-mail do encarregado com Thalles
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+
+const title = "Política de Privacidade · HUB BUSINESS";
+const description =
+  "Política de Privacidade da marca HUB BUSINESS, operada por T & A Marketing Digital Ltda (CNPJ 54.781.304/0001-62), em conformidade com a LGPD — Lei 13.709/2018.";
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== CABEÇALHO LEGAL ===== -->
+  <section class="legal-hero" aria-labelledby="privacidade-heading">
+    <div class="container">
+      <p class="eyebrow">— HUB BUSINESS · LEGAL —</p>
+      <h1 id="privacidade-heading" class="legal-hero__heading">
+        Política de Privacidade
+      </h1>
+      <p class="legal-hero__meta">Última atualização: abril de 2026</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTEÚDO ===== -->
+  <Section id="privacidade-conteudo" bg="navy-raised" narrow ariaLabel="Conteúdo da Política de Privacidade">
+    <article class="legal-content" aria-label="Política de Privacidade HUB BUSINESS">
+
+      <p class="legal-intro">
+        <strong>T &amp; A Marketing Digital Ltda</strong> (CNPJ 54.781.304/0001-62), operadora da marca
+        HUB BUSINESS, com sede em Goiânia/GO, é a controladora dos dados pessoais tratados neste site,
+        nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018 — LGPD).
+      </p>
+
+      <section aria-labelledby="priv-coleta">
+        <h2 id="priv-coleta" class="legal-h2">Quais dados coletamos</h2>
+        <p class="legal-p">
+          Coletamos nome, e-mail, telefone (opcional), nome da empresa, faturamento mensal e cidade
+          quando você preenche nosso formulário de contato. Coletamos também dados de navegação por
+          meio de cookies de análise (Google Analytics), que podem ser recusados nas configurações
+          do seu navegador.
+        </p>
+      </section>
+
+      <section aria-labelledby="priv-uso">
+        <h2 id="priv-uso" class="legal-h2">Para que usamos</h2>
+        <p class="legal-p">
+          Os dados coletados são utilizados exclusivamente para:
+        </p>
+        <ul class="legal-list">
+          <li>Responder ao seu contato;</li>
+          <li>Apresentar produtos e serviços do HUB BUSINESS adequados ao seu perfil;</li>
+          <li>Melhorar a experiência do site.</li>
+        </ul>
+        <p class="legal-p">
+          Não vendemos nem cedemos seus dados a terceiros para fins comerciais.
+        </p>
+      </section>
+
+      <section aria-labelledby="priv-base">
+        <h2 id="priv-base" class="legal-h2">Base legal</h2>
+        <p class="legal-p">
+          O tratamento é fundamentado no legítimo interesse (Art. 7º, IX, LGPD) e, quando aplicável,
+          no consentimento do titular (Art. 7º, I, LGPD).
+        </p>
+      </section>
+
+      <section aria-labelledby="priv-direitos">
+        <h2 id="priv-direitos" class="legal-h2">Seus direitos</h2>
+        <p class="legal-p">
+          Você pode, a qualquer tempo:
+        </p>
+        <ul class="legal-list">
+          <li>Confirmar a existência do tratamento;</li>
+          <li>Acessar seus dados;</li>
+          <li>Corrigir dados incompletos ou desatualizados;</li>
+          <li>Solicitar anonimização ou exclusão;</li>
+          <li>Revogar consentimento.</li>
+        </ul>
+        <p class="legal-p">
+          Envie solicitação para o e-mail de contato indicado neste site.
+        </p>
+      </section>
+
+      <section aria-labelledby="priv-retencao">
+        <h2 id="priv-retencao" class="legal-h2">Retenção</h2>
+        <p class="legal-p">
+          Dados de formulário são mantidos por até 24 meses ou até que você solicite a exclusão.
+        </p>
+      </section>
+
+      <section aria-labelledby="priv-seguranca">
+        <h2 id="priv-seguranca" class="legal-h2">Segurança</h2>
+        <p class="legal-p">
+          Adotamos medidas técnicas e organizacionais para proteger seus dados contra acesso
+          não autorizado, uso indevido ou perda.
+        </p>
+      </section>
+
+      <section aria-labelledby="priv-dpo">
+        <h2 id="priv-dpo" class="legal-h2">Contato do encarregado (DPO)</h2>
+        <p class="legal-p">
+          {/* PENDÊNCIA: confirmar e-mail do DPO com Thalles */}
+          <span class="placeholder-legal">[e-mail DPO — pendente confirmação com Thalles]</span>
+        </p>
+      </section>
+
+      <div class="legal-nav">
+        <a href="/termos" class="legal-nav__link">Ver Termos de Uso →</a>
+        <a href="/contato" class="legal-nav__link">Fale conosco →</a>
+      </div>
+
+    </article>
+  </Section>
+
+  <!-- ===== RODAPÉ RAZÃO SOCIAL ===== -->
+  <Section id="privacidade-rodape" bg="onix" narrow ariaLabel="Identificação da empresa">
+    <p class="razao-social">
+      T &amp; A Marketing Digital Ltda · CNPJ 54.781.304/0001-62 · Goiânia/GO<br>
+      HUB BUSINESS é marca operacional registrada.
+    </p>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero legal ── */
+  .legal-hero {
+    padding-block: clamp(4rem, 6vw, 8rem);
+    padding-inline: var(--container-px);
+    background: var(--gradient-hero);
+    text-align: center;
+  }
+
+  .legal-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-4);
+    letter-spacing: 0.01em;
+  }
+
+  .legal-hero__meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  /* ── Conteúdo legal ── */
+  .legal-content {
+    max-width: 64ch;
+    margin-inline: auto;
+  }
+
+  .legal-intro {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    padding: var(--space-6) var(--space-8);
+    border-left: 2px solid var(--color-gold-dark);
+    margin-bottom: var(--space-10);
+    background: rgba(212, 185, 136, 0.04);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .legal-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    font-weight: 700;
+    color: var(--color-ivory-bright);
+    letter-spacing: 0.02em;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-gold);
+  }
+
+  .legal-p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    margin-bottom: var(--space-5);
+  }
+
+  .legal-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .legal-list li {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    padding-left: var(--space-6);
+    position: relative;
+  }
+
+  .legal-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--color-gold-dark);
+    font-size: 0.85em;
+  }
+
+  .placeholder-legal {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: var(--ls-mono);
+    color: var(--color-steel);
+    border: 1px dashed var(--color-bronze);
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+
+  /* ── Navegação legal ── */
+  .legal-nav {
+    margin-top: var(--space-14);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border-gold);
+    display: flex;
+    gap: var(--space-8);
+    flex-wrap: wrap;
+  }
+
+  .legal-nav__link {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    letter-spacing: var(--ls-bullets);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .legal-nav__link:hover {
+    color: var(--color-gold);
+  }
+
+  /* ── Razão social ── */
+  .razao-social {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+    text-align: center;
+    line-height: var(--lh-relaxed);
+  }
+</style>

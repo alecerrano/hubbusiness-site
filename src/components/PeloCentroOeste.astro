@@ -1,0 +1,24 @@
+---
+/**
+ * PeloCentroOeste.astro
+ * Assinatura territorial proprietária · análoga ao "G4 pelo Brasil"
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  full?: boolean;    /* "HUB BUSINESS · PELO CENTRO-OESTE" vs só "PELO CENTRO-OESTE" */
+  class?: string;
+}
+
+const {
+  full = false,
+  class: extraClass = "",
+} = Astro.props;
+---
+
+<p
+  class:list={["pelo-centro-oeste", extraClass]}
+  aria-label={full ? "HUB BUSINESS · Pelo Centro-Oeste" : "Pelo Centro-Oeste"}
+>
+  {full ? "HUB BUSINESS · PELO CENTRO-OESTE" : "PELO CENTRO-OESTE"}
+</p>

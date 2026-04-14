@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Bloquear páginas de obrigado de indexação
+Disallow: /obrigado
+
+Sitemap: https://hubbusiness.com.br/sitemap-index.xml

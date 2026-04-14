@@ -1,0 +1,36 @@
+---
+/**
+ * BulletList.astro
+ * Lista com setas douradas → estilo heráldico
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  items: string[];
+  ariaLabel?: string;
+  align?: "left" | "center";
+}
+
+const {
+  items,
+  ariaLabel = "Lista de itens",
+  align = "left",
+} = Astro.props;
+---
+
+<ul
+  class:list={["bullet-list", align === "center" && "bullet-list--center"]}
+  aria-label={ariaLabel}
+  role="list"
+>
+  {items.map((item) => (
+    <li set:html={item} />
+  ))}
+</ul>
+
+<style>
+  .bullet-list--center {
+    margin-inline: auto;
+    align-items: center;
+  }
+</style>

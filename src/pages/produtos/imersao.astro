@@ -1,0 +1,505 @@
+---
+/**
+ * produtos/imersao.astro
+ * Página de produto · Imersão Hub Business · R$ 497–597 · 2 dias
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import BulletList from "@components/BulletList.astro";
+import TestimonialBlock from "@components/TestimonialBlock.astro";
+
+const title =
+  "Imersão HUB BUSINESS · 2 Dias Presenciais · Goiânia";
+const description =
+  "2 dias presenciais em Goiânia com 7+ mentores operadores: gestão, vendas, processos, liderança. No dia 2, Hub Shark ao vivo. 100 vagas.";
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== SEÇÃO 1 · HERO ===== -->
+  <HeroBlock
+    eyebrow="— HUB BUSINESS · GOIÂNIA · 100 VAGAS —"
+    heading="Dois dias para ver o seu negócio<br><em>de fora pela primeira vez.</em>"
+    headingId="imersao-hero-heading"
+    sub="Presencial. Edifício Metropolitan Torre Tokyo · Sala 1107. 7 mentores operadores em sala. No segundo dia, você vê ao vivo o que acontece quando um empresário para de apagar incêndio e começa a ter sistema."
+    ctaLabel="RESERVAR MINHA VAGA ↗"
+    ctaHref="https://wa.me/556296557262?text=Quero%20reservar%20minha%20vaga%20na%20Immers%C3%A3o%20Hub%20Business"
+    ctaMeta="PRÓXIMA EDIÇÃO · DATA A CONFIRMAR · <strong>R$ 497–597</strong> · 100 VAGAS"
+    footNote="Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100"
+    heraldic
+  />
+
+  <!-- ===== SEÇÃO 2 · CRONOGRAMA 2 DIAS ===== -->
+  <Section
+    id="cronograma"
+    bg="navy-raised"
+    ariaLabelledby="cronograma-heading"
+  >
+    <header class="section-header">
+      <p class="eyebrow">— CRONOGRAMA —</p>
+      <h2 id="cronograma-heading" class="section-header__heading">
+        Não é palestra. <em>É operação.</em>
+      </h2>
+    </header>
+
+    <div class="cronograma-grid">
+
+      <div class="cronograma-dia">
+        <p class="cronograma-dia__label eyebrow">DIA 1 — DIAGNÓSTICO E ESTRUTURA</p>
+        <ol class="cronograma-dia__lista" aria-label="Programação do dia 1">
+          <li class="cronograma-dia__item">
+            <span class="cronograma-dia__turno">MANHÃ</span>
+            <p class="cronograma-dia__desc">
+              Gestão financeira aplicada — como saber quanto você lucra de verdade
+              e por onde o dinheiro some antes de chegar no banco.
+            </p>
+          </li>
+          <li class="cronograma-dia__item">
+            <span class="cronograma-dia__turno">TARDE</span>
+            <p class="cronograma-dia__desc">
+              Precificação estratégica — por que você está vendendo errado sem saber,
+              e como calcular margem real no seu produto.
+            </p>
+          </li>
+          <li class="cronograma-dia__item">
+            <span class="cronograma-dia__turno">ENCERRAMENTO</span>
+            <p class="cronograma-dia__desc">
+              Funil, processos e cultura — o que separa o dono que trabalha 14h
+              do dono que tem empresa funcionando.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="cronograma-dia cronograma-dia--featured">
+        <p class="cronograma-dia__label eyebrow">DIA 2 — PRÁTICA E HUB SHARK</p>
+        <ol class="cronograma-dia__lista" aria-label="Programação do dia 2">
+          <li class="cronograma-dia__item">
+            <span class="cronograma-dia__turno">MANHÃ</span>
+            <p class="cronograma-dia__desc">
+              Liderança, time e tomada de decisão com dado — o que muda quando você
+              tem relatório e para de decidir pelo saldo.
+            </p>
+          </li>
+          <li class="cronograma-dia__item cronograma-dia__item--shark">
+            <span class="cronograma-dia__turno cronograma-dia__turno--shark">TARDE · HUB SHARK</span>
+            <p class="cronograma-dia__desc">
+              O momento principal do evento. Não é palestra. É pitch ao vivo.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- ===== SEÇÃO 3 · HUB SHARK EXPLICADO ===== -->
+  <Section
+    id="hub-shark"
+    bg="navy"
+    heraldic
+    ariaLabelledby="shark-heading"
+  >
+    <div class="shark-wrap">
+      <header class="section-header">
+        <p class="eyebrow">— O MOMENTO PRINCIPAL DO SEGUNDO DIA —</p>
+        <h2 id="shark-heading" class="section-header__heading">
+          <em>Hub Shark.</em><br>
+          O pitch que muda o negócio — ao vivo, em sala.
+        </h2>
+        <p class="section-header__sub">
+          Inspirado no Shark Tank — mas com empresários reais do Centro-Oeste,
+          não com investidores de capital de risco.
+        </p>
+        <p class="section-header__sub">
+          Empresários selecionados apresentam seu negócio para os 7 mentores do
+          ecossistema HUB. Os mentores avaliam, questionam e — quando faz sentido
+          — fazem a oferta da mentoria anual completa.
+        </p>
+      </header>
+
+      <div class="shark-cols">
+        <div class="shark-col">
+          <p class="eyebrow u-mb-4">— O QUE OS MENTORES ANALISAM —</p>
+          <BulletList
+            ariaLabel="O que os mentores analisam no Hub Shark"
+            items={[
+              "Faturamento e estrutura financeira atual",
+              "Gargalo principal do negócio",
+              "Potencial de instalação e resultado em 12 meses",
+            ]}
+          />
+        </div>
+
+        <div class="shark-col">
+          <p class="eyebrow u-mb-4">— O QUE O EMPRESÁRIO PODE RECEBER —</p>
+          <BulletList
+            ariaLabel="O que o empresário pode receber no Hub Shark"
+            items={[
+              "Acesso à mentoria anual com todos os 7 mentores",
+              "Thalles Sampaio dentro da empresa por 5 meses e meio",
+              "Jaque Gomes, Brenda Brandão, Ana Carvalho, Leandro Moura, Bruno Cunha, Prof. Adriano — cada um com horas dedicadas ao negócio",
+            ]}
+          />
+        </div>
+      </div>
+
+      <p class="shark-aviso eyebrow u-text-center">
+        Não é aberto pra todos. É selecionado durante a imersão.
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== SEÇÃO 4 · CASES DO HUB SHARK ===== -->
+  <Section
+    id="cases"
+    bg="navy-raised"
+    ariaLabelledby="cases-heading"
+  >
+    <header class="section-header">
+      <p class="eyebrow">— QUEM FECHOU NO HUB SHARK —</p>
+      <h2 id="cases-heading" class="section-header__heading">
+        Três minutos de pitch.<br>
+        <em>Doze meses com o sistema instalado.</em>
+      </h2>
+    </header>
+
+    <div class="cases-grid">
+
+      <TestimonialBlock
+        quote="Existem duas Bella Isa — uma antes e outra depois do HUB Business."
+        authorName="Rodrigo Marinho"
+        authorRole="Sócio"
+        authorCompany="Bella Isa Moda Íntima · fechou mentoria anual via Hub Shark"
+      />
+
+      <TestimonialBlock
+        quote="Aprendi a ser gestor no HUB Business. Eu achava que sabia ser empresário."
+        authorName="Juliano"
+        authorRole="Aluno HUB Business"
+      />
+
+      <TestimonialBlock
+        quote="Mudou o patamar de tomada de decisão do nosso negócio."
+        authorName="Dr. Igor Marra"
+        authorRole="Sócio Proprietário"
+        authorCompany="Clínica Marra"
+      />
+
+    </div>
+  </Section>
+
+  <!-- ===== SEÇÃO 5 · PRÓXIMA EDIÇÃO + CTA ===== -->
+  <Section
+    id="proxima-edicao"
+    bg="onix"
+    heraldic
+    ariaLabelledby="edicao-heading"
+  >
+    <div class="edicao-wrap">
+
+      <figure class="edicao-arte">
+        <img
+          src="/images/thalles/thalles-oficial.png"
+          alt="Thalles Sampaio · Fundador do HUB BUSINESS"
+          class="edicao-arte__img"
+          width="1000"
+          height="667"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <header class="section-header">
+        <p class="eyebrow">— PRÓXIMA EDIÇÃO —</p>
+        <h2 id="edicao-heading" class="section-header__heading">
+          100 vagas.<br>
+          <em>Uma data. Sem segunda chance na mesma turma.</em>
+        </h2>
+      </header>
+
+      <div class="edicao-info">
+        <dl class="edicao-dl">
+          <div class="edicao-dl__row">
+            <dt class="edicao-dl__term eyebrow">DATA</dt>
+            <dd class="edicao-dl__desc">A confirmar — fale com a equipe para a data da próxima edição.</dd>
+          </div>
+          <div class="edicao-dl__row">
+            <dt class="edicao-dl__term eyebrow">LOCAL</dt>
+            <dd class="edicao-dl__desc">Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100</dd>
+          </div>
+          <div class="edicao-dl__row">
+            <dt class="edicao-dl__term eyebrow">INVESTIMENTO</dt>
+            <dd class="edicao-dl__desc edicao-dl__desc--price">R$ 497–597</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="edicao-incluso">
+        <p class="eyebrow u-mb-4">— O QUE ESTÁ INCLUSO —</p>
+        <BulletList
+          ariaLabel="O que está incluso na Imersão Hub Business"
+          items={[
+            "2 dias presenciais com 7+ mentores operadores",
+            "Acesso ao Hub Shark no segundo dia",
+            "Material de diagnóstico financeiro aplicado",
+            "Possibilidade de ser selecionado para mentoria anual",
+          ]}
+        />
+      </div>
+
+      <div class="edicao-cta-wrap">
+        <a
+          class="btn btn--primary btn--lg"
+          href="https://wa.me/556296557262?text=Quero%20reservar%20minha%20vaga%20na%20Immers%C3%A3o%20Hub%20Business"
+          aria-label="Reservar vaga na Imersão Hub Business via WhatsApp"
+        >
+          RESERVAR MINHA VAGA NO WHATSAPP ↗
+        </a>
+        <p class="edicao-rodape">
+          Turmas de 100 vagas · Presencial · Goiânia<br>
+          <em>Pelo Centro-Oeste.</em>
+        </p>
+      </div>
+
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ===== Header padrão ===== */
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin-inline: auto;
+    margin-bottom: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .section-header__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-heading);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+  }
+
+  .section-header__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .section-header__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 56ch;
+    margin-inline: auto;
+    text-wrap: pretty;
+  }
+
+  /* ===== Cronograma ===== */
+  .cronograma-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 767px) {
+    .cronograma-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cronograma-dia {
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .cronograma-dia--featured {
+    border-color: var(--color-gold-burnt);
+    background: rgba(212, 185, 136, 0.03);
+  }
+
+  .cronograma-dia__label {
+    color: var(--color-gold-dark);
+  }
+
+  .cronograma-dia__lista {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .cronograma-dia__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .cronograma-dia__item--shark {
+    padding: var(--space-4);
+    border: 1px solid var(--color-gold-burnt);
+    background: rgba(212, 185, 136, 0.05);
+  }
+
+  .cronograma-dia__turno {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .cronograma-dia__turno--shark {
+    color: var(--color-gold);
+    font-weight: 600;
+  }
+
+  .cronograma-dia__desc {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+  }
+
+  /* ===== Hub Shark ===== */
+  .shark-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .shark-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    width: 100%;
+    max-width: 800px;
+  }
+
+  @media (max-width: 767px) {
+    .shark-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .shark-col {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border-gold);
+  }
+
+  .shark-aviso {
+    color: var(--color-steel);
+  }
+
+  /* ===== Cases grid ===== */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+
+  /* ===== Próxima edição ===== */
+  .edicao-wrap {
+    max-width: 720px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .edicao-arte {
+    width: 100%;
+    margin: 0;
+    border: 1px solid var(--color-border-gold);
+    overflow: hidden;
+    background: var(--color-navy);
+  }
+
+  .edicao-arte__img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .edicao-info {
+    width: 100%;
+  }
+
+  .edicao-dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .edicao-dl__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border-gold);
+  }
+
+  .edicao-dl__row:last-child {
+    border-bottom: none;
+  }
+
+  .edicao-dl__term {
+    color: var(--color-gold-burnt);
+  }
+
+  .edicao-dl__desc {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory);
+  }
+
+  .edicao-dl__desc--price {
+    font-family: var(--font-mono);
+    font-size: var(--text-heading);
+    color: var(--color-gold);
+    letter-spacing: var(--ls-mono);
+  }
+
+  .edicao-incluso {
+    width: 100%;
+  }
+
+  .edicao-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    text-align: center;
+  }
+
+  .edicao-rodape {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-caption);
+    line-height: var(--lh-relaxed);
+    color: var(--color-steel);
+    text-align: center;
+  }
+
+  /* Utils locais */
+  .u-text-center { text-align: center; }
+  .u-mb-4  { margin-bottom: var(--space-4); }
+</style>

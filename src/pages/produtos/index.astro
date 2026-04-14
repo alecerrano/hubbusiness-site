@@ -1,0 +1,233 @@
+---
+/**
+ * produtos/index.astro
+ * Catálogo de produtos — pirâmide de 7 níveis HUB BUSINESS
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import PyramidProducts from "@components/PyramidProducts.astro";
+import ProductCard from "@components/ProductCard.astro";
+
+const title = "Produtos · HUB BUSINESS · Mentoria Empresarial em Goiânia";
+const description =
+  "Do gratuito ao departamento financeiro instalado — a pirâmide HUB tem uma entrada certa pra onde você está hoje. 7 produtos presenciais e digitais em Goiânia, Centro-Oeste.";
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== HERO ===== -->
+  <Section id="hero-produtos" bg="navy" heraldic padded ariaLabel="Catálogo de produtos HUB BUSINESS">
+    <div class="produtos-hero">
+      <p class="eyebrow">— HUB BUSINESS · PELO CENTRO-OESTE —</p>
+      <h1 class="produtos-hero__heading">
+        Cada empresa entra num nível.<br>
+        <em>O sistema te leva pro próximo.</em>
+      </h1>
+      <p class="produtos-hero__sub">
+        Do primeiro contato gratuito ao departamento financeiro instalado no seu negócio
+        — a pirâmide HUB tem uma entrada certa pra onde você está hoje.
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== PIRÂMIDE ===== -->
+  <Section id="piramide" bg="navy-raised" ariaLabel="Pirâmide de produtos — visualização hierárquica">
+    <p class="eyebrow u-text-center u-mb-8">— 7 NÍVEIS · DO GRATUITO AO PREMIUM —</p>
+    <PyramidProducts />
+  </Section>
+
+  <!-- ===== CARDS DE PRODUTO ===== -->
+  <Section id="produto-cards" bg="navy" ariaLabel="Detalhes de cada produto HUB BUSINESS">
+    <p class="eyebrow u-text-center u-mb-12">— CADA NÍVEL COM ENTREGA REAL —</p>
+
+    <div class="produtos-grid">
+
+      <ProductCard
+        eyebrow="NÍVEL 1 · GRATUITO"
+        title="Hub Talkshow"
+        description="Rádio Podvinn FM 87,9. Empresários reais conversando sobre o que ninguém fala em palco: erro, caixa, decisão sob pressão."
+        audience="Qualquer empresário que quer aprender com quem já operou."
+        price="Gratuito"
+        href="/radio"
+        ctaLabel="OUVIR AGORA →"
+      />
+
+      <ProductCard
+        eyebrow="NÍVEL 2 · HOTMART"
+        title="Coletânea Gestão Financeira"
+        description="Primeiro contato com o raciocínio financeiro do HUB. Gestão e precificação aplicadas, sem academicismo."
+        audience="Empresário que nunca estruturou financeiro e quer entender por onde começar."
+        href="/produtos/coletanea"
+        ctaLabel="ACESSAR →"
+      />
+
+      <ProductCard
+        eyebrow="NÍVEL 3 · PRESENCIAL"
+        title="Café da Manhã / Conselho de Precificação"
+        description="Uma manhã com Thalles e especialista convidado. Precificação profissional aplicada diretamente ao seu negócio. Participantes recebem o Precifica Pro 4.0."
+        audience="Dono que sabe que está vendendo errado — mas não sabe quanto."
+        price="~R$ 500–1.000"
+        priceLabel="15 vagas por edição"
+        href="/produtos/cafe-da-manha"
+        ctaLabel="SABER MAIS →"
+      />
+
+      <ProductCard
+        eyebrow="NÍVEL 4 · PRESENCIAL · 2 DIAS"
+        title="Imersão Hub Business"
+        description="Dois dias no Edifício Metropolitan Torre Tokyo · Sala 1107 com 7+ mentores. Gestão, vendas, processos, liderança. No segundo dia: Hub Shark — pitch ao vivo para os mentores."
+        audience="Empresário que quer sair do dia a dia operacional e ver o negócio de cima pela primeira vez."
+        price="R$ 497–597"
+        priceLabel="100 vagas"
+        href="/produtos/imersao"
+        ctaLabel="SABER MAIS →"
+      />
+
+      <ProductCard
+        eyebrow="NÍVEL 5 · SAAS"
+        title="Precifica Pro 4.0"
+        description="Plataforma digital de precificação estratégica com inteligência artificial analisando seus preços em tempo real. Versão 4.0 em produção."
+        audience="Empresário que precifica no feeling e quer dado concreto."
+        price="SaaS"
+        priceLabel="hubprecificapro.com.br"
+        href="/produtos/precifica-pro"
+        ctaLabel="ACESSAR PLATAFORMA →"
+      />
+
+      <ProductCard
+        eyebrow="NÍVEL 6 · PREMIUM"
+        title="Gestão Financeira PRO"
+        description="O produto central do HUB. 16 semanas no Edifício Metropolitan Torre Tokyo · Sala 1107 instalando seu departamento financeiro: ERP configurado, DRE gerencial, fluxo de caixa, Curva ABC e 6 relatórios operacionais. Você sai operando — não com apostila."
+        audience="Empresário que fatura entre R$ 50k e R$ 2M/mês e não sabe quanto sobra de verdade."
+        price="R$ 12.000"
+        priceLabel="15 vagas por turma"
+        href="/produtos/gestao-financeira-pro"
+        ctaLabel="QUERO MINHA VAGA →"
+        featured
+        tag="PREMIUM"
+      />
+
+      <ProductCard
+        eyebrow="NÍVEL 7 · MENTORIA 1:1"
+        title="Consultoria Individual"
+        description="Thalles Sampaio dentro da sua empresa. Início, meio e fim definidos. Não é contratação por demanda — é seleção via Hub Shark na Imersão."
+        audience="Empresário que já passou pelo ecossistema HUB e precisa de atenção individual no seu negócio específico."
+        price="até R$ 38.000"
+        priceLabel="acesso via Hub Shark"
+        href="/produtos/consultoria-individual"
+        ctaLabel="ENTENDER O PROCESSO →"
+        tag="HUB SHARK"
+      />
+
+    </div>
+  </Section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <Section id="cta-produtos" bg="onix" heraldic ariaLabel="Fale com a equipe HUB">
+    <div class="produtos-cta">
+      <p class="eyebrow">— NÃO SABE POR ONDE COMEÇAR? —</p>
+      <h2 class="produtos-cta__heading">
+        A equipe do HUB identifica em 5 minutos<br>
+        <em>qual nível faz sentido pro seu momento.</em>
+      </h2>
+      <a
+        class="btn btn--primary"
+        href="https://wa.me/556296557262?text=Quero%20saber%20mais%20sobre%20o%20HUB%20BUSINESS"
+        aria-label="Falar com a equipe HUB BUSINESS via WhatsApp"
+      >
+        FALAR COM A EQUIPE ↗
+      </a>
+      <p class="produtos-cta__foot">
+        Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100<br>
+        <em>Pelo Centro-Oeste.</em>
+      </p>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ===== Hero ===== */
+  .produtos-hero {
+    text-align: center;
+    max-width: 660px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .produtos-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-hero);
+    line-height: var(--lh-hero);
+    letter-spacing: 0.008em;
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .produtos-hero__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .produtos-hero__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
+
+  /* ===== Cards grid ===== */
+  .produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+
+  /* ===== CTA final ===== */
+  .produtos-cta {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .produtos-cta__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-heading);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+  }
+
+  .produtos-cta__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .produtos-cta__foot {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-caption);
+    color: var(--color-steel);
+    line-height: var(--lh-relaxed);
+    text-align: center;
+  }
+
+  /* Utils locais */
+  .u-text-center { text-align: center; }
+  .u-mb-8  { margin-bottom: var(--space-8); }
+  .u-mb-12 { margin-bottom: var(--space-12); }
+</style>

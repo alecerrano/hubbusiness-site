@@ -1,0 +1,81 @@
+---
+/**
+ * HeraldicFrame.astro
+ * Cantos heráldicos reutilizáveis como wrapper
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  offset?: number;   /* px — default 32 */
+  color?: string;    /* CSS color — default var(--color-gold-dark) */
+  size?: number;     /* px — default 52 */
+  class?: string;
+}
+
+const {
+  offset = 32,
+  color = "var(--color-gold-dark)",
+  size = 52,
+  class: extraClass = "",
+} = Astro.props;
+
+const cornerStyle = `
+  width:${size}px;
+  height:${size}px;
+  border-color:${color};
+`;
+---
+
+<div
+  class:list={["heraldic-frame", extraClass]}
+  style={`--hf-offset:${offset}px`}
+  role="presentation"
+  aria-hidden="true"
+>
+  <!-- TL -->
+  <span
+    class="heraldic-frame__corner heraldic-frame__corner--tl"
+    style={cornerStyle}
+  ></span>
+  <!-- BR -->
+  <span
+    class="heraldic-frame__corner heraldic-frame__corner--br"
+    style={cornerStyle}
+  ></span>
+
+  <div class="heraldic-frame__content">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .heraldic-frame {
+    position: relative;
+  }
+
+  .heraldic-frame__corner {
+    position: absolute;
+    border: 1px solid;
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .heraldic-frame__corner--tl {
+    top: var(--hf-offset, 32px);
+    left: var(--hf-offset, 32px);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .heraldic-frame__corner--br {
+    bottom: var(--hf-offset, 32px);
+    right: var(--hf-offset, 32px);
+    border-left: none;
+    border-top: none;
+  }
+
+  .heraldic-frame__content {
+    position: relative;
+    z-index: 1;
+  }
+</style>

@@ -1,0 +1,602 @@
+---
+/**
+ * contato.astro
+ * Página de contato — WhatsApp + formulário Formspree
+ * HUB BUSINESS · Sprint 4
+ *
+ * PENDÊNCIAS:
+ * - [HORARIO] Horário de atendimento — confirmar com Thalles
+ * - [FORM_ID] Substituir FORM_ID_PLACEHOLDER pelo ID real do Formspree
+ * - [DPO_EMAIL] E-mail do encarregado de proteção de dados — confirmar
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+
+const title = "Contato · HUB BUSINESS · Fale com a equipe do Thalles";
+const description =
+  "Dois caminhos diretos: WhatsApp com resposta humana ou formulário com retorno em 24 horas úteis. HUB BUSINESS — mentoria empresarial em Goiânia, Centro-Oeste.";
+---
+
+<BaseLayout title={title} description={description}>
+  <Fragment slot="json-ld">
+    <script type="application/ld+json">{JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "HUB BUSINESS",
+      "description": description,
+      "url": "https://hubbusiness.com.br",
+      "telephone": "+55-62-9655-7262",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Jamel Cecilio, 2690 - Ed. Metropolitan Torre Tokyo, Sala 1107",
+        "addressLocality": "Goiânia",
+        "addressRegion": "GO",
+        "postalCode": "74810-100",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "-16.7012",
+        "longitude": "-49.2439"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+55-62-9655-7262",
+          "contactOption": "WhatsApp",
+          "availableLanguage": "Portuguese"
+        }
+      ]
+    })}</script>
+  </Fragment>
+
+  <!-- ===== HERO ===== -->
+  <section class="contato-hero" aria-labelledby="contato-hero-heading">
+    <div class="container">
+      <p class="eyebrow">— HUB BUSINESS · PELO CENTRO-OESTE —</p>
+      <h1 id="contato-hero-heading" class="contato-hero__heading">
+        Fale com o <em>HUB BUSINESS</em>
+      </h1>
+      <p class="contato-hero__lead">
+        Dois caminhos. Sem burocracia.<br>
+        Escolha o que faz mais sentido para a sua agenda.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== DOIS CAMINHOS ===== -->
+  <Section id="contato-caminhos" bg="navy-raised" ariaLabel="Formas de entrar em contato com o HUB BUSINESS">
+    <div class="caminhos-grid">
+
+      <!-- Caminho 1: WhatsApp -->
+      <div class="caminho caminho--whatsapp">
+        <p class="caminho__eyebrow">CAMINHO 1 · RESPOSTA RÁPIDA</p>
+        <h2 class="caminho__heading">WhatsApp</h2>
+        <p class="caminho__desc">
+          Se você quer conversar agora, o WhatsApp é o caminho direto com a equipe do Thalles.
+        </p>
+        <a
+          href="https://wa.me/556296557262?text=Quero%20saber%20mais%20sobre%20o%20HUB%20BUSINESS"
+          class="btn btn--primary btn--lg whatsapp-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar agora no WhatsApp com a equipe do HUB BUSINESS"
+        >
+          Falar agora no WhatsApp →
+        </a>
+        <p class="caminho__nota">Atendimento humano. Sem bot. Sem script.</p>
+      </div>
+
+      <!-- Caminho 2: Formulário -->
+      <div class="caminho caminho--form">
+        <p class="caminho__eyebrow">CAMINHO 2 · MENSAGEM</p>
+        <h2 class="caminho__heading">Prefere deixar uma mensagem?</h2>
+        <p class="caminho__desc">
+          Preencha abaixo. Nossa equipe retorna em até 24 horas úteis.
+        </p>
+
+        <!-- Formulário Formspree — HTML5 estático, zero JS -->
+        <!-- PENDÊNCIA: substituir FORM_ID_PLACEHOLDER pelo ID real -->
+        <form
+          action="https://formspree.io/f/FORM_ID_PLACEHOLDER"
+          method="POST"
+          class="contato-form"
+          novalidate
+          aria-label="Formulário de contato HUB BUSINESS"
+        >
+          <!-- Redirect pós-envio -->
+          <input type="hidden" name="_redirect" value="/obrigado" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" class="form-label">Nome completo <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-input"
+                required
+                autocomplete="name"
+                placeholder="Seu nome completo"
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">E-mail <span aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                required
+                autocomplete="email"
+                placeholder="seu@email.com.br"
+                aria-required="true"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone" class="form-label">Telefone <span class="form-label__optional">(opcional)</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-input"
+                autocomplete="tel"
+                placeholder="(62) 9 0000-0000"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="company" class="form-label">Empresa <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="company"
+                name="company"
+                class="form-input"
+                required
+                autocomplete="organization"
+                placeholder="Nome da sua empresa"
+                aria-required="true"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="revenue" class="form-label">Faturamento mensal <span aria-hidden="true">*</span></label>
+              <select
+                id="revenue"
+                name="revenue"
+                class="form-select"
+                required
+                aria-required="true"
+              >
+                <option value="" disabled selected>Selecione uma faixa</option>
+                <option value="ate-50k">Até R$ 50 mil</option>
+                <option value="50k-150k">R$ 50 mil – R$ 150 mil</option>
+                <option value="150k-600k">R$ 150 mil – R$ 600 mil</option>
+                <option value="600k-2m">R$ 600 mil – R$ 2 milhões</option>
+                <option value="acima-2m">Acima de R$ 2 milhões</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="city" class="form-label">Cidade <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                class="form-input"
+                required
+                autocomplete="address-level2"
+                placeholder="Sua cidade / UF"
+                aria-required="true"
+              />
+            </div>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="message" class="form-label">Mensagem <span aria-hidden="true">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              class="form-textarea"
+              required
+              rows="5"
+              placeholder="Conte brevemente sobre seu negócio e o que você está buscando..."
+              aria-required="true"
+            ></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn btn--primary form-submit">
+              Enviar mensagem
+            </button>
+            <p class="form-lgpd">
+              Formulário via Formspree. Os dados são tratados conforme nossa{" "}
+              <a href="/privacidade" class="form-lgpd__link">Política de Privacidade</a>.
+            </p>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- ===== ENDEREÇO E INFO ===== -->
+  <Section id="endereco" bg="onix" ariaLabel="Endereço e horário de atendimento do HUB BUSINESS">
+    <div class="endereco-grid">
+
+      <figure class="endereco-photo">
+        <img
+          src="/images/metropolitan/predio-jamel-cecilio.jpeg"
+          alt="Edifício Metropolitan Torre Tokyo · Av. Jamel Cecilio, 2690 · Jardim Goiás"
+          width="900"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="info-grid">
+
+        <div class="info-item">
+          <p class="info-item__label">ENDEREÇO</p>
+          <address class="info-item__content">
+            <strong>HUB BUSINESS</strong><br>
+            Avenida Jamel Cecilio nº 2690<br>
+            Edifício Metropolitan Torre Tokyo · Sala 1107<br>
+            Jardim Goiás · Goiânia/GO<br>
+            CEP 74810-100
+          </address>
+        </div>
+
+        <div class="info-item">
+          <p class="info-item__label">HORÁRIO DE ATENDIMENTO</p>
+          <p class="info-item__content">
+            Segunda a sexta · 9h – 18h<br>
+            <span class="placeholder-inline">[Confirmar horário com Thalles]</span>
+          </p>
+        </div>
+
+        <div class="info-item">
+          <p class="info-item__label">TERRITÓRIO</p>
+          <p class="info-item__content">
+            HUB BUSINESS atende empresários do Centro-Oeste.<br>
+            Presencial em Goiânia. Pelo Centro-Oeste.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ── */
+  .contato-hero {
+    min-height: 50svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    padding-inline: var(--container-px);
+    background: var(--gradient-hero);
+    position: relative;
+  }
+
+  .contato-hero::before,
+  .contato-hero::after {
+    content: "";
+    position: absolute;
+    width: var(--heraldic-size);
+    height: var(--heraldic-size);
+    border: 1px solid var(--color-gold-dark);
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .contato-hero::before {
+    top: var(--heraldic-offset);
+    left: var(--heraldic-offset);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .contato-hero::after {
+    bottom: var(--heraldic-offset);
+    right: var(--heraldic-offset);
+    border-left: none;
+    border-top: none;
+  }
+
+  .contato-hero > .container {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  .contato-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-hero);
+    letter-spacing: 0.008em;
+    color: var(--color-ivory-bright);
+    max-width: 22ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .contato-hero__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .contato-hero__lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    max-width: 44ch;
+    margin-inline: auto;
+  }
+
+  /* ── Dois caminhos ── */
+  .caminhos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .caminhos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .caminho {
+    padding: var(--space-10);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-md);
+    background: rgba(212, 185, 136, 0.03);
+  }
+
+  .caminho__eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--space-4);
+  }
+
+  .caminho__heading {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    font-weight: 700;
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-5);
+    letter-spacing: 0.02em;
+  }
+
+  .caminho__desc {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    margin-bottom: var(--space-8);
+  }
+
+  .whatsapp-btn {
+    width: 100%;
+    text-align: center;
+    font-size: var(--text-cta);
+    padding-block: var(--space-5);
+  }
+
+  .caminho__nota {
+    margin-top: var(--space-5);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-body-sm);
+    color: var(--color-steel);
+    text-align: center;
+  }
+
+  /* ── Formulário ── */
+  .contato-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (max-width: 540px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .form-group--full {
+    grid-column: 1 / -1;
+  }
+
+  .form-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
+
+  .form-label__optional {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.875rem;
+    color: var(--color-steel);
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-onix);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-sm);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    letter-spacing: var(--ls-body);
+    transition:
+      border-color var(--duration-normal) var(--ease-out-expo),
+      box-shadow var(--duration-normal) var(--ease-out-expo);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: var(--color-steel-dim);
+    opacity: 0.7;
+  }
+
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--color-gold-dark);
+    box-shadow: 0 0 0 3px var(--color-gold-glow), var(--shadow-gold-sm);
+  }
+
+  .form-select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23C4A973' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right var(--space-5) center;
+    padding-right: var(--space-10);
+  }
+
+  .form-select option {
+    background: var(--color-onix);
+    color: var(--color-ivory);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: var(--lh-relaxed);
+  }
+
+  .form-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .form-submit {
+    min-width: 200px;
+  }
+
+  .form-lgpd {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.8rem;
+    line-height: var(--lh-relaxed);
+    color: var(--color-steel);
+  }
+
+  .form-lgpd__link {
+    color: var(--color-gold-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .form-lgpd__link:hover {
+    color: var(--color-gold);
+  }
+
+  /* ── Endereço ── */
+  .endereco-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .endereco-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .endereco-photo {
+    margin: 0;
+    border: 1px solid var(--color-border-gold);
+    overflow: hidden;
+  }
+
+  .endereco-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .info-item__label {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: var(--space-4);
+  }
+
+  .info-item__content {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-sm);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    font-style: normal;
+  }
+
+  .placeholder-inline {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-mono);
+    color: var(--color-steel);
+    border: 1px dashed var(--color-bronze);
+    padding: 1px var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+/**
+ * PyramidProducts.astro
+ * Visualização da pirâmide de 7 produtos (funil de relacionamento)
+ * Topo = alta complexidade/ticket · Base = entrada acessível
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Product {
+  tier: number;        /* 1=topo (menor) a 7=base (maior) */
+  label: string;
+  price?: string;
+  href: string;
+  tag?: string;
+}
+
+interface Props {
+  products?: Product[];
+}
+
+const defaultProducts: Product[] = [
+  { tier: 1, label: "Consultoria Individual",  price: "até R$ 38k",  href: "/produtos/consultoria-individual", tag: "HUB SHARK" },
+  { tier: 2, label: "Gestão Financeira PRO",   price: "R$ 12.000",   href: "/produtos/gestao-financeira-pro",  tag: "PREMIUM" },
+  { tier: 3, label: "Imersão Hub Business",    price: "~R$ 497",     href: "/produtos/imersao" },
+  { tier: 4, label: "Café Precificação",       price: "",            href: "/produtos/cafe-da-manha" },
+  { tier: 5, label: "Precifica Pro",           price: "SaaS",        href: "/produtos/precifica-pro" },
+  { tier: 6, label: "Coletânea",               price: "Low ticket",  href: "/produtos/coletanea" },
+  { tier: 7, label: "Hub Talkshow (gratuito)", price: "Grátis",      href: "/radio" },
+];
+
+const { products = defaultProducts } = Astro.props;
+
+// Ordenar topo → base
+const sorted = [...products].sort((a, b) => a.tier - b.tier);
+const total = sorted.length;
+---
+
+<div class="pyramid" role="list" aria-label="Pirâmide de produtos HUB BUSINESS">
+  {sorted.map((product, i) => {
+    const widthPct = 30 + (i / (total - 1)) * 70; // 30% → 100%
+    return (
+      <a
+        href={product.href}
+        class:list={["pyramid__level", { "pyramid__level--featured": product.tier <= 2 }]}
+        style={`--pyramid-width: ${widthPct}%`}
+        role="listitem"
+        aria-label={`${product.label}${product.price ? ` · ${product.price}` : ""}`}
+      >
+        <span class="pyramid__level-label">{product.label}</span>
+        {product.price && (
+          <span class="pyramid__level-price">{product.price}</span>
+        )}
+        {product.tag && (
+          <span class="pyramid__level-tag">{product.tag}</span>
+        )}
+      </a>
+    );
+  })}
+  <p class="pyramid__label-bottom eyebrow">ENTRADA · MENOR TICKET</p>
+</div>
+
+<style>
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    position: relative;
+  }
+
+  .pyramid::before {
+    content: "CONSULTORIA · PREMIUM";
+    position: absolute;
+    top: -1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    color: var(--color-gold-burnt);
+    white-space: nowrap;
+  }
+
+  .pyramid__level {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--pyramid-width, 60%);
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-border-gold);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-out-expo),
+      background var(--duration-fast) var(--ease-out-expo);
+    gap: var(--space-2);
+  }
+
+  .pyramid__level:hover {
+    border-color: var(--color-gold-burnt);
+    background: rgba(212, 185, 136, 0.06);
+  }
+
+  .pyramid__level--featured {
+    border-color: var(--color-gold-burnt);
+    background: rgba(212, 185, 136, 0.05);
+  }
+
+  .pyramid__level--featured:hover {
+    border-color: var(--color-gold);
+    background: rgba(212, 185, 136, 0.10);
+  }
+
+  .pyramid__level-label {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--color-ivory-warm);
+    flex: 1;
+  }
+
+  .pyramid__level-price {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-mono);
+    color: var(--color-gold);
+    flex-shrink: 0;
+  }
+
+  .pyramid__level-tag {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--color-navy);
+    background: var(--color-gold-burnt);
+    padding: 0.15rem 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .pyramid__label-bottom {
+    margin-top: var(--space-2);
+    color: var(--color-steel-dim);
+    font-size: 0.6rem;
+  }
+
+  /* Mobile: stack sem escalonamento */
+  @media (max-width: 479px) {
+    .pyramid__level {
+      width: 100% !important;
+    }
+  }
+</style>

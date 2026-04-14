@@ -1,0 +1,958 @@
+---
+/**
+ * metodo.astro · O MÉTODO · HUB BUSINESS
+ * Estrutura: Hero "Não é curso, é obra" · O que NÃO é (grid cards) · O que É (timeline 16 semanas) ·
+ *            3 Pilares (grid 3-col) · Diferenciação competitiva (tabela) · CTA
+ * Sprint 4 · Diagramação revista
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import QuoteBlock from "@components/QuoteBlock.astro";
+import Filete from "@components/Filete.astro";
+
+const title = "Método HUB · Instalação Financeira em 16 Semanas";
+const description = "Não é curso, é obra. Em 16 semanas presenciais em Goiânia, o HUB BUSINESS instala ERP, DRE e fluxo de caixa rodando no seu negócio.";
+
+const whatsappMetodo = "https://wa.me/556296557262?text=Quero%20garantir%20minha%20vaga%20no%20HUB%20BUSINESS%20%E2%80%94%20pr%C3%B3xima%20turma%2012%20de%20maio%20de%202026";
+
+const timeline16Semanas = [
+  {
+    semana: "01",
+    titulo: "Diagnóstico + PF/PJ",
+    corpo: "Diagnóstico financeiro completo, separação patrimonial e inventário de dívidas.",
+  },
+  {
+    semana: "04",
+    titulo: "Precificação",
+    corpo: "Margem real recalculada produto a produto — com custo indireto embutido.",
+  },
+  {
+    semana: "08",
+    titulo: "Fluxo de caixa 13 semanas",
+    corpo: "Projeção rolante rodando no ERP, revisada toda segunda-feira.",
+  },
+  {
+    semana: "12",
+    titulo: "Curva ABC",
+    corpo: "Produtos classificados no sistema, gestão de estoque e mix por margem.",
+  },
+  {
+    semana: "16",
+    titulo: "DRE gerencial",
+    corpo: "Relatório confiável gerado automaticamente — com histórico mês a mês.",
+  },
+];
+
+const naoECards = [
+  {
+    idx: "01",
+    titulo: "Não é curso",
+    corpo: "Curso tem aula, apostila e gravação. O dono assiste, anota e vai embora. Três semanas depois, zero implementado. O HUB não tem aula para assistir depois.",
+  },
+  {
+    idx: "02",
+    titulo: "Não é consultor recorrente",
+    corpo: "Consultor cobra mensalidade para ficar dentro da sua empresa o maior tempo possível. O interesse dele é durar. O nosso é terminar — com o sistema rodando.",
+  },
+  {
+    idx: "03",
+    titulo: "Não é coach motivacional",
+    corpo: "Coach entrega frases e planilha genérica. O HUB entrega ERP configurado, DRE gerencial e fluxo de caixa de 13 semanas projetadas. São coisas diferentes.",
+  },
+  {
+    idx: "04",
+    titulo: "Não é webinar",
+    corpo: "Não existe slide remoto, câmera em grid ou certificado de participação. O encontro é presencial, na mesma sala que outros 14 empresários do Centro-Oeste com o mesmo problema.",
+  },
+  {
+    idx: "05",
+    titulo: "Não é para virar milionário",
+    corpo: "É para quem quer saber, toda semana, quanto o negócio lucrou de verdade. Sem narrativa, sem promessa, sem atalho.",
+  },
+];
+
+const pilares = [
+  {
+    num: "01",
+    titulo: "Número antes de decisão",
+    corpo: "Toda decisão no HUB parte de número, não de intuição. Faturamento não é lucro. Saldo no banco não é resultado. O sistema é instalado para que o dono saiba, todo dia, o que é de quem.",
+    quote: {
+      text: "O empreendedor que não tem financeiro está o tempo todo dando chute. E quando você está dando chute, a bola pode entrar no gol ou pode não entrar.",
+      author: "Thalles Sampaio",
+    },
+  },
+  {
+    num: "02",
+    titulo: "Mentor que operou",
+    corpo: "Nenhum mentor do ecossistema HUB entra sem CNPJ próprio e operação real. Thalles construiu 6 negócios antes de virar mentor — e quebrou 4 vezes. O conhecimento que ele transmite não veio de livro. Veio de balanço.",
+    quote: {
+      text: "Eu quero aprender de quem? Eu quero beber de qual fonte? Da fonte de quem ensina e faz.",
+      author: "Thalles Sampaio",
+    },
+  },
+  {
+    num: "03",
+    titulo: "Começo, meio e fim",
+    corpo: "O HUB tem contrato com prazo definido e garantia. Não existe fidelidade forçada, não existe dependência perpétua. Quando a instalação termina, o sistema roda sem o mentor presente. Essa é a entrega.",
+    quote: null,
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  currentPath="/metodo"
+>
+
+  <!-- ════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <HeroBlock
+    eyebrow="Filosofia · Instalação · Centro-Oeste"
+    heading="Não é curso.<br><em>É obra.</em>"
+    sub="Obra tem início, meio e fim. Quando termina, você tem algo rodando — não algo para estudar depois. Em 16 semanas presenciais, o sistema financeiro do seu negócio é instalado. Não explicado. Instalado."
+    ctaLabel="→ Falar com a equipe no WhatsApp"
+    ctaHref={whatsappMetodo}
+    ctaMeta="PRÓXIMA TURMA · <strong>12 DE MAIO DE 2026</strong>"
+    heraldic={true}
+  />
+
+  <!-- ════════════════════════════════════════════
+       O QUE NÃO É — 5 cards grid
+  ════════════════════════════════════════════ -->
+  <Section
+    id="nao-e"
+    bg="navy-raised"
+    ariaLabel="O que o HUB BUSINESS não é"
+  >
+    <header class="metodo-header metodo-header--center">
+      <p class="eyebrow">Clareza de mercado</p>
+      <h2 class="metodo-heading">O que NÃO é.</h2>
+      <p class="metodo-sub">
+        Antes de dizer o que o HUB é, é necessário dizer o que ele não é — porque o mercado confunde tudo.
+      </p>
+    </header>
+
+    <ul class="nao-grid" role="list" aria-label="Cinco coisas que o HUB BUSINESS não é">
+      {naoECards.map((card) => (
+        <li class="nao-card">
+          <div class="nao-card__marker" aria-hidden="true">
+            <span class="nao-card__idx">{card.idx}</span>
+            <span class="nao-card__x">×</span>
+          </div>
+          <h3 class="nao-card__titulo">{card.titulo}</h3>
+          <p class="nao-card__corpo">{card.corpo}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="nao-quote">
+      <QuoteBlock
+        quote="O consultor traz o conhecimento a conta gotas para perdurar o trabalho dentro da sua empresa. Ele vive de LTV. É obrigado a ficar dentro da sua empresa o máximo de tempo que ele conseguir."
+        author="Thalles Sampaio"
+        role="Fundador, HUB BUSINESS"
+      />
+    </div>
+  </Section>
+
+  <Filete label="O que é" />
+
+  <!-- ════════════════════════════════════════════
+       O QUE É — Timeline 16 semanas
+  ════════════════════════════════════════════ -->
+  <Section
+    id="o-que-e"
+    bg="navy"
+    ariaLabel="O que é o método HUB BUSINESS"
+  >
+    <header class="metodo-header metodo-header--center">
+      <p class="eyebrow">Definição</p>
+      <h2 class="metodo-heading">É obra.</h2>
+      <p class="metodo-sub">
+        Obra tem planta, execução supervisionada, entregáveis por semana e um resultado concreto quando termina. Você não recebe a planta arquitetônica. <strong>Você recebe a casa pronta.</strong>
+      </p>
+    </header>
+
+    <div class="timeline-wrap" role="region" aria-label="Timeline dos entregáveis ao longo de 16 semanas">
+      <div class="timeline-label">
+        <span class="timeline-label__pt">Semana 1</span>
+        <span class="timeline-label__ct">16 semanas presenciais · cohort de 15 empresários</span>
+        <span class="timeline-label__pt">Semana 16</span>
+      </div>
+      <ol class="timeline" role="list">
+        {timeline16Semanas.map((item, i) => (
+          <li class="timeline__step" style={`--i: ${i}`}>
+            <div class="timeline__node" aria-hidden="true">
+              <span class="timeline__semana">S.{item.semana}</span>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__titulo">{item.titulo}</h3>
+              <p class="timeline__corpo">{item.corpo}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <aside class="erp-card" aria-label="Nota sobre integração com ERP existente">
+      <p class="erp-card__label">ERP</p>
+      <p class="erp-card__body">
+        O ERP que o dono comprou e nunca usou direito — <span class="erp-list">Tiny · Conta Azul · Omie · Bling</span> — sai configurado para o modelo do negócio dele. Não há troca de sistema. Há instalação no que já existe.
+      </p>
+    </aside>
+
+    <div class="metodo-formato">
+      <Filete spacing="sm" />
+      <p class="formato-label">
+        Presencial · cohort de 15 · Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO
+      </p>
+    </div>
+  </Section>
+
+  <Filete label="Os 3 pilares" />
+
+  <!-- ════════════════════════════════════════════
+       OS 3 PILARES — Grid 3-col
+  ════════════════════════════════════════════ -->
+  <Section
+    id="pilares"
+    bg="navy-raised"
+    ariaLabel="Os 3 pilares do método HUB BUSINESS"
+  >
+    <header class="metodo-header metodo-header--center">
+      <p class="eyebrow">Fundação</p>
+      <h2 class="metodo-heading">Os 3 pilares.</h2>
+      <p class="metodo-sub">
+        Tudo que o HUB instala, instala em cima desses três. Se um deles falha, a obra não termina.
+      </p>
+    </header>
+
+    <div class="pilares-grid">
+      {pilares.map((p) => (
+        <article class="pilar-card" aria-label={`Pilar ${p.num} — ${p.titulo}`}>
+          <div class="pilar-card__top">
+            <span class="pilar-card__num" aria-hidden="true">{p.num}</span>
+            <span class="pilar-card__slash" aria-hidden="true">/</span>
+            <span class="pilar-card__total" aria-hidden="true">03</span>
+          </div>
+          <h3 class="pilar-card__titulo">{p.titulo}</h3>
+          <p class="pilar-card__corpo">{p.corpo}</p>
+          {p.quote && (
+            <blockquote class="pilar-card__quote">
+              <p class="pilar-card__quote-text">"{p.quote.text}"</p>
+              <footer class="pilar-card__quote-author">— {p.quote.author}</footer>
+            </blockquote>
+          )}
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Filete label="Diferenciação" />
+
+  <!-- ════════════════════════════════════════════
+       DIFERENCIAÇÃO COMPETITIVA
+  ════════════════════════════════════════════ -->
+  <Section
+    id="diferenciacao-competitiva"
+    bg="onix"
+    ariaLabel="Diferenciação competitiva do HUB BUSINESS"
+  >
+    <header class="metodo-header metodo-header--center">
+      <p class="eyebrow">Comparativo de mercado</p>
+      <h2 class="metodo-heading">Por que o HUB é diferente.</h2>
+    </header>
+
+    <div class="table-wrap" role="region" aria-label="Tabela comparativa de programas de mentoria" tabindex="0">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th scope="col" class="comp-table__row-label"></th>
+            <th scope="col" class="comp-table__highlight">HUB BUSINESS</th>
+            <th scope="col">G4 Educação</th>
+            <th scope="col">Endeavor</th>
+            <th scope="col">Mentor Capital</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Onde opera</th>
+            <td class="comp-table__highlight">Goiânia · Centro-Oeste</td>
+            <td>São Paulo</td>
+            <td>São Paulo</td>
+            <td>Nacional</td>
+          </tr>
+          <tr>
+            <th scope="row">Formato</th>
+            <td class="comp-table__highlight">16 semanas presencial · cohort</td>
+            <td>3–4 dias intensivo</td>
+            <td>5 meses · selecionado</td>
+            <td>Sem formato público</td>
+          </tr>
+          <tr>
+            <th scope="row">Público</th>
+            <td class="comp-table__highlight">PME R$ 50k–R$ 2M/mês · Centro-Oeste</td>
+            <td>Founders R$ 10M+/ano</td>
+            <td>Scale-ups por convite</td>
+            <td>A definir</td>
+          </tr>
+          <tr>
+            <th scope="row">Entrega</th>
+            <td class="comp-table__highlight">Sistema instalado no negócio</td>
+            <td>Conteúdo · implementação por conta</td>
+            <td>Rede e aceleração</td>
+            <td>A definir</td>
+          </tr>
+          <tr>
+            <th scope="row">Território</th>
+            <td class="comp-table__highlight">Regional · conhece o mercado local</td>
+            <td>Nacional genérico</td>
+            <td>Global genérico</td>
+            <td>Nacional genérico</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote class="diferenciacao-close">
+      <p>
+        O G4 ensina em São Paulo o que funciona para empresas de São Paulo. O HUB instala em Goiânia o que funciona para o empresário do Cerrado — porque foi desenvolvido aqui, dentro de negócios reais desta região.
+      </p>
+    </blockquote>
+  </Section>
+
+  <!-- ════════════════════════════════════════════
+       CTA FINAL
+  ════════════════════════════════════════════ -->
+  <Section
+    id="cta-metodo"
+    bg="gold-lift"
+    heraldic={true}
+    narrow={true}
+    ariaLabel="Chamada para ação — garantir vaga na turma"
+  >
+    <div class="cta-wrap">
+      <p class="eyebrow">Próxima turma</p>
+      <h2 class="cta-heading">12 de maio de 2026 · 15 vagas</h2>
+
+      <p class="cta-body">
+        A instalação começa na semana 1. O diagnóstico financeiro, a separação PF/PJ e o inventário de dívidas acontecem antes do segundo encontro. O sangramento para antes de terminar a obra.
+      </p>
+
+      <a
+        class="btn btn--primary btn--lg"
+        href={whatsappMetodo}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar com a equipe HUB BUSINESS e garantir vaga via WhatsApp"
+      >
+        → Falar com a equipe e garantir sua vaga
+      </a>
+
+      <p class="cta-footnote">
+        T &amp; A Marketing Digital Ltda · CNPJ 54.781.304/0001-62<br />
+        Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100<br />
+        © 2026 HUB BUSINESS · PELO CENTRO-OESTE
+      </p>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ══════════════════════════════════════════════
+     CABEÇALHOS DE SEÇÃO
+  ══════════════════════════════════════════════ */
+  .metodo-header {
+    margin-bottom: var(--space-12);
+    max-width: 62ch;
+  }
+
+  .metodo-header--center {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .metodo-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-subhead);
+    text-wrap: balance;
+    margin-bottom: var(--space-5);
+  }
+
+  .metodo-sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-steel);
+    line-height: var(--lh-relaxed);
+  }
+
+  .metodo-header--center .metodo-sub {
+    margin-inline: auto;
+  }
+
+  .metodo-sub strong {
+    color: var(--color-ivory-bright);
+    font-weight: 500;
+  }
+
+  /* ══════════════════════════════════════════════
+     O QUE NÃO É — Grid de 5 cards
+  ══════════════════════════════════════════════ */
+  .nao-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+    max-width: 1100px;
+  }
+
+  .nao-card {
+    position: relative;
+    padding: var(--space-8) var(--space-7);
+    background: rgba(4, 10, 28, 0.45);
+    border: 1px solid rgba(196, 169, 115, 0.14);
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .nao-card:hover {
+    border-color: rgba(196, 169, 115, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .nao-card__marker {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid rgba(196, 169, 115, 0.18);
+  }
+
+  .nao-card__idx {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--color-gold-burnt);
+  }
+
+  .nao-card__x {
+    margin-left: auto;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    color: var(--color-gold);
+    line-height: 1;
+    opacity: 0.85;
+  }
+
+  .nao-card__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.5rem);
+    color: var(--color-ivory-bright);
+    line-height: 1.2;
+    margin: 0 0 var(--space-4);
+    text-decoration: line-through;
+    text-decoration-color: rgba(196, 169, 115, 0.45);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.1em;
+  }
+
+  .nao-card__corpo {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-sm, 0.95rem);
+    color: var(--color-ivory-dim);
+    line-height: var(--lh-relaxed);
+    margin: 0;
+  }
+
+  .nao-quote {
+    margin-top: var(--space-14);
+    max-width: 72ch;
+    margin-inline: auto;
+  }
+
+  /* ══════════════════════════════════════════════
+     TIMELINE 16 SEMANAS
+  ══════════════════════════════════════════════ */
+  .timeline-wrap {
+    margin-block: var(--space-12);
+  }
+
+  .timeline-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid rgba(196, 169, 115, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  .timeline-label__pt {
+    color: var(--color-gold);
+  }
+
+  .timeline-label__ct {
+    color: var(--color-ivory-dim);
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-6);
+    position: relative;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(196, 169, 115, 0.5) 10%,
+      rgba(196, 169, 115, 0.5) 90%,
+      transparent
+    );
+    z-index: 0;
+  }
+
+  .timeline__step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .timeline__node {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-navy-deep, #040A1C);
+    border: 1px solid var(--color-gold-burnt);
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--space-5);
+    box-shadow: 0 0 0 4px rgba(4, 10, 28, 1);
+  }
+
+  .timeline__semana {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--color-gold);
+    font-weight: 600;
+  }
+
+  .timeline__body {
+    max-width: 22ch;
+  }
+
+  .timeline__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.125rem);
+    color: var(--color-ivory-bright);
+    line-height: 1.25;
+    margin: 0 0 var(--space-3);
+    text-wrap: balance;
+  }
+
+  .timeline__corpo {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--color-ivory-dim);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: var(--space-7);
+    }
+    .timeline::before {
+      top: 0;
+      bottom: 0;
+      left: 32px;
+      right: auto;
+      width: 1px;
+      height: auto;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(196, 169, 115, 0.5) 8%,
+        rgba(196, 169, 115, 0.5) 92%,
+        transparent
+      );
+    }
+    .timeline__step {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-5);
+    }
+    .timeline__node {
+      flex-shrink: 0;
+      margin-bottom: 0;
+    }
+    .timeline__body {
+      max-width: none;
+      padding-top: var(--space-3);
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     ERP CARD + FORMATO
+  ══════════════════════════════════════════════ */
+  .erp-card {
+    margin-top: var(--space-12);
+    padding: var(--space-7) var(--space-8);
+    background: linear-gradient(
+      135deg,
+      rgba(212, 185, 136, 0.04),
+      rgba(4, 10, 28, 0.6)
+    );
+    border: 1px solid rgba(196, 169, 115, 0.22);
+    border-left: 3px solid var(--color-gold-burnt);
+    max-width: 78ch;
+    margin-inline: auto;
+  }
+
+  .erp-card__label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    margin: 0 0 var(--space-3);
+  }
+
+  .erp-card__body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+    margin: 0;
+  }
+
+  .erp-list {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    letter-spacing: 0.05em;
+    color: var(--color-gold);
+  }
+
+  .metodo-formato {
+    margin-top: var(--space-12);
+    max-width: 80ch;
+    margin-inline: auto;
+  }
+
+  .formato-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: var(--ls-meta);
+    text-transform: uppercase;
+    color: var(--color-steel);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  /* ══════════════════════════════════════════════
+     OS 3 PILARES — Grid 3-col
+  ══════════════════════════════════════════════ */
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .pilar-card {
+    padding: var(--space-10) var(--space-8);
+    background: rgba(4, 10, 28, 0.5);
+    border: 1px solid rgba(196, 169, 115, 0.16);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 200ms ease, transform 200ms ease;
+  }
+
+  .pilar-card:hover {
+    border-color: rgba(196, 169, 115, 0.35);
+    transform: translateY(-3px);
+  }
+
+  .pilar-card__top {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-7);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid rgba(196, 169, 115, 0.18);
+    font-family: var(--font-display);
+  }
+
+  .pilar-card__num {
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    line-height: 1;
+    color: var(--color-gold);
+    font-weight: 400;
+  }
+
+  .pilar-card__slash {
+    font-size: 1.5rem;
+    color: var(--color-gold-burnt);
+    opacity: 0.6;
+  }
+
+  .pilar-card__total {
+    font-size: 1rem;
+    color: var(--color-steel);
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+
+  .pilar-card__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem);
+    color: var(--color-ivory-bright);
+    line-height: 1.2;
+    margin: 0 0 var(--space-5);
+    text-wrap: balance;
+  }
+
+  .pilar-card__corpo {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-sm, 0.95rem);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+    margin: 0 0 var(--space-6);
+    flex-grow: 1;
+  }
+
+  .pilar-card__quote {
+    margin: 0;
+    padding: var(--space-5) var(--space-6);
+    background: rgba(212, 185, 136, 0.04);
+    border-left: 2px solid var(--color-gold-burnt);
+  }
+
+  .pilar-card__quote-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--color-ivory-dim);
+    line-height: 1.55;
+    margin: 0 0 var(--space-3);
+  }
+
+  .pilar-card__quote-author {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--color-gold);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 960px) {
+    .pilares-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     TABELA COMPARATIVA
+  ══════════════════════════════════════════════ */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-block: var(--space-10);
+    border: 1px solid var(--color-border-gold);
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  .table-wrap:focus {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    letter-spacing: var(--ls-meta);
+    min-width: 760px;
+  }
+
+  .comp-table th,
+  .comp-table td {
+    padding: var(--space-5) var(--space-5);
+    text-align: left;
+    border-bottom: 1px solid rgba(196, 169, 115, 0.1);
+    color: var(--color-ivory-dim);
+    vertical-align: top;
+    line-height: var(--lh-relaxed);
+  }
+
+  .comp-table thead th {
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+    background: rgba(0, 0, 0, 0.28);
+    border-bottom: 1px solid var(--color-border-gold);
+    padding-block: var(--space-6);
+  }
+
+  .comp-table tbody th {
+    font-weight: 400;
+    color: var(--color-steel);
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    background: rgba(0, 0, 0, 0.14);
+  }
+
+  .comp-table__highlight {
+    color: var(--color-ivory-bright) !important;
+    background: rgba(212, 185, 136, 0.06) !important;
+    border-left: 1px solid var(--color-gold-burnt) !important;
+    border-right: 1px solid var(--color-gold-burnt) !important;
+    font-weight: 500;
+  }
+
+  .comp-table thead .comp-table__highlight {
+    color: var(--color-gold) !important;
+    background: rgba(212, 185, 136, 0.1) !important;
+  }
+
+  .comp-table__row-label {
+    background: transparent !important;
+    border-bottom: 1px solid var(--color-border-gold);
+  }
+
+  /* ══════════════════════════════════════════════
+     FECHAMENTO DIFERENCIAÇÃO
+  ══════════════════════════════════════════════ */
+  .diferenciacao-close {
+    max-width: 64ch;
+    margin: var(--space-12) auto 0;
+    padding: var(--space-8) var(--space-10);
+    border-left: 2px solid var(--color-gold-burnt);
+    border-right: 2px solid var(--color-gold-burnt);
+    text-align: center;
+  }
+
+  .diferenciacao-close p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  /* ══════════════════════════════════════════════
+     CTA
+  ══════════════════════════════════════════════ */
+  .cta-wrap {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    max-width: 52ch;
+    margin-inline: auto;
+  }
+
+  .cta-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-subhead);
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .cta-body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    line-height: var(--lh-relaxed);
+    margin: 0;
+  }
+
+  .cta-footnote {
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    letter-spacing: var(--ls-meta);
+    color: var(--color-steel);
+    text-align: center;
+    text-transform: uppercase;
+    line-height: var(--lh-relaxed);
+  }
+
+  .btn--lg {
+    padding-inline: var(--space-10);
+    padding-block: var(--space-5);
+    font-size: var(--text-body);
+  }
+
+  /* ══════════════════════════════════════════════
+     RESPONSIVE — tablet / mobile
+  ══════════════════════════════════════════════ */
+  @media (max-width: 720px) {
+    .nao-card {
+      padding: var(--space-7) var(--space-6);
+    }
+
+    .pilar-card {
+      padding: var(--space-8) var(--space-6);
+    }
+
+    .timeline-label {
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .diferenciacao-close {
+      padding: var(--space-6) var(--space-5);
+    }
+
+    .erp-card {
+      padding: var(--space-6) var(--space-6);
+    }
+  }
+</style>

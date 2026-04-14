@@ -1,0 +1,201 @@
+---
+/**
+ * en/index.astro
+ * English placeholder — Coming Soon · May 2026
+ * Heraldic minimal layout · v2.3 tokens
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const title = "HUB BUSINESS · English version coming soon";
+const description =
+  "HUB BUSINESS — Business mentoring from the Brazilian Midwest. English version launching May 2026. Pelo Centro-Oeste.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang="en"
+  noindex={true}
+>
+
+  <section class="en-hero" aria-labelledby="en-heading">
+
+    <!-- Heraldic corners -->
+    <span class="heraldic-corner heraldic-corner--tl" aria-hidden="true"></span>
+    <span class="heraldic-corner heraldic-corner--br" aria-hidden="true"></span>
+
+    <div class="en-hero__inner">
+
+      <p class="en-eyebrow" aria-label="HUB BUSINESS · Pelo Centro-Oeste">
+        HUB BUSINESS · PELO CENTRO-OESTE
+      </p>
+
+      <div class="en-filete" aria-hidden="true"></div>
+
+      <h1 id="en-heading" class="en-heading">
+        English version<br>
+        <em>coming soon.</em>
+      </h1>
+
+      <p class="en-sub">
+        May 2026
+      </p>
+
+      <div class="en-divider" aria-hidden="true"></div>
+
+      <p class="en-body">
+        Business mentoring from the Brazilian Midwest.<br>
+        Goiânia · Goiás · Centro-Oeste.
+      </p>
+
+      <a
+        href="/"
+        class="en-back"
+        aria-label="Voltar para a versão em português"
+        lang="pt-BR"
+      >
+        ← Versão em Português
+      </a>
+
+    </div>
+
+  </section>
+
+</BaseLayout>
+
+<style>
+  .en-hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    padding-inline: var(--container-px);
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Heraldic frame corners */
+  .heraldic-corner {
+    position: absolute;
+    width: var(--heraldic-size);
+    height: var(--heraldic-size);
+    border: 1px solid var(--color-gold-dark);
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .heraldic-corner--tl {
+    top: var(--heraldic-offset);
+    left: var(--heraldic-offset);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .heraldic-corner--br {
+    bottom: var(--heraldic-offset);
+    right: var(--heraldic-offset);
+    border-left: none;
+    border-top: none;
+  }
+
+  /* Inner content */
+  .en-hero__inner {
+    position: relative;
+    z-index: var(--z-raised);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .en-eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
+
+  .en-filete {
+    width: 48px;
+    height: 1px;
+    background: var(--color-gold-dark);
+    opacity: 0.6;
+  }
+
+  .en-heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-hero);
+    letter-spacing: 0.01em;
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .en-heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .en-sub {
+    font-family: var(--font-mono);
+    font-size: var(--text-body-sm);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
+
+  .en-divider {
+    width: 100%;
+    max-width: 240px;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-gold-dark) 30%,
+      var(--color-gold-dark) 70%,
+      transparent
+    );
+    opacity: 0.4;
+  }
+
+  .en-body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+  }
+
+  .en-back {
+    margin-top: var(--space-6);
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    letter-spacing: var(--ls-bullets);
+    text-transform: uppercase;
+    color: var(--color-steel);
+    text-decoration: none;
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3) var(--space-6);
+    transition:
+      color var(--duration-normal) var(--ease-out-expo),
+      border-color var(--duration-normal) var(--ease-out-expo),
+      box-shadow var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .en-back:hover {
+    color: var(--color-gold);
+    border-color: var(--color-gold-dark);
+    box-shadow: var(--shadow-gold-sm);
+  }
+</style>

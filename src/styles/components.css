@@ -1,0 +1,523 @@
+/* ============================================================
+   components.css · Classes de componentes globais
+   HUB BUSINESS Design System v2.3
+   ============================================================ */
+
+/* ── EYEBROW ─────────────────────────────────────────────── */
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  line-height: 1;
+}
+
+/* ── MIRROR LINE ─────────────────────────────────────────── */
+.mirror {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--text-mirror);
+  line-height: var(--lh-mirror);
+  color: var(--color-ivory-warm);
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+/* ── DASH LINE ───────────────────────────────────────────── */
+.dash {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--text-dash);
+  color: var(--color-gold);
+  line-height: 1.2;
+}
+
+/* ── HERO SECTION ────────────────────────────────────────── */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: clamp(5rem, 8vw, 10rem);
+  padding-inline: var(--container-px);
+  position: relative;
+  background: var(--gradient-hero);
+}
+
+.hero > * {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* Moldura heráldica no hero */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: var(--heraldic-size);
+  height: var(--heraldic-size);
+  border: 1px solid var(--color-gold-dark);
+  pointer-events: none;
+  z-index: var(--z-raised);
+}
+
+.hero::before {
+  top: var(--heraldic-offset);
+  left: var(--heraldic-offset);
+  border-right: none;
+  border-bottom: none;
+}
+
+.hero::after {
+  bottom: var(--heraldic-offset);
+  right: var(--heraldic-offset);
+  border-left: none;
+  border-top: none;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-cta);
+  letter-spacing: var(--ls-cta);
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: var(--transition-default);
+  white-space: nowrap;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+/* Primary CTA */
+.btn--primary {
+  color: var(--color-navy);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  padding: 1.375rem 2.75rem;
+  box-shadow: var(--shadow-gold-md);
+}
+
+.btn--primary:hover {
+  background: #E6CEA0;
+  box-shadow: var(--shadow-gold-lg);
+  transform: translateY(-2px);
+  color: var(--color-navy);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-gold-sm);
+}
+
+/* Secondary (outline) */
+.btn--secondary {
+  color: var(--color-gold);
+  background: transparent;
+  border-color: var(--color-gold-burnt);
+  padding: 1.25rem 2.5rem;
+}
+
+.btn--secondary:hover {
+  background: rgba(212, 185, 136, 0.08);
+  border-color: var(--color-gold);
+  color: var(--color-ivory-bright);
+}
+
+/* Ghost */
+.btn--ghost {
+  color: var(--color-ivory-warm);
+  background: transparent;
+  border-color: transparent;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--text-meta);
+  letter-spacing: var(--ls-wordmark);
+}
+
+.btn--ghost:hover {
+  color: var(--color-gold);
+}
+
+/* Small variant */
+.btn--sm {
+  font-size: var(--text-meta);
+  padding: 0.75rem 1.5rem;
+}
+
+/* ── CTA META LINE ───────────────────────────────────────── */
+.cta-meta {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: var(--text-meta);
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--color-steel-dim);
+  line-height: 1;
+}
+
+.cta-meta strong {
+  color: var(--color-gold-dark);
+  font-weight: 500;
+}
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border-gold);
+  padding: var(--space-8);
+  position: relative;
+  transition:
+    border-color var(--duration-normal) var(--ease-out-expo),
+    box-shadow var(--duration-normal) var(--ease-out-expo),
+    transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.card:hover {
+  border-color: var(--color-gold-burnt);
+  box-shadow: var(--shadow-gold-sm);
+  transform: translateY(-3px);
+}
+
+.card__eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--color-gold-burnt);
+  margin-bottom: var(--space-3);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  font-weight: 600;
+  color: var(--color-ivory-bright);
+  margin-bottom: var(--space-4);
+  letter-spacing: 0.01em;
+}
+
+.card__body {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--color-ivory);
+  line-height: var(--lh-body);
+}
+
+.card__price {
+  font-family: var(--font-mono);
+  font-size: var(--text-subhead);
+  color: var(--color-gold);
+  letter-spacing: var(--ls-mono);
+  margin-top: var(--space-6);
+}
+
+.card__footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border-gold);
+}
+
+/* ── BULLET LIST ─────────────────────────────────────────── */
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-label);
+  letter-spacing: var(--ls-bullets);
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.bullet-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.bullet-list li::before {
+  content: "→";
+  color: var(--color-gold);
+  font-weight: 500;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+}
+
+/* ── QUOTE / TESTIMONIAL ─────────────────────────────────── */
+.quote {
+  position: relative;
+  padding: var(--space-8);
+  border: 1px solid var(--color-border-gold);
+}
+
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.5em;
+  left: var(--space-6);
+  font-family: var(--font-display);
+  font-size: 6rem;
+  color: var(--color-gold-burnt);
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.quote__text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-body-lg);
+  color: var(--color-ivory-warm);
+  line-height: var(--lh-relaxed);
+  margin-bottom: var(--space-6);
+}
+
+.quote__author {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.quote__role {
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  letter-spacing: var(--ls-meta);
+  color: var(--color-steel);
+  text-transform: uppercase;
+  margin-top: var(--space-1);
+}
+
+/* ── FILETE (divisor heráldico) ──────────────────────────── */
+.filete {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-10);
+}
+
+.filete::before,
+.filete::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-gold);
+}
+
+.filete__diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--color-gold-burnt);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ── SECTION TITLES ──────────────────────────────────────── */
+.section-header {
+  text-align: center;
+  max-width: 44ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-16);
+}
+
+.section-header .eyebrow {
+  margin-bottom: var(--space-4);
+}
+
+.section-header h2 {
+  margin-bottom: var(--space-4);
+}
+
+.section-header .lead {
+  margin-inline: auto;
+}
+
+/* ── IATA TAG ────────────────────────────────────────────── */
+.iata-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  line-height: 1;
+}
+
+/* ── TERRITORIAL SIGNATURE ────────────────────────────────── */
+.pelo-centro-oeste {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--ls-wordmark);
+  text-transform: uppercase;
+  color: var(--color-gold-burnt);
+}
+
+/* ── SECTION VARIANTS (backgrounds) ─────────────────────── */
+.section--navy {
+  background-color: var(--color-navy);
+}
+
+.section--navy-raised {
+  background-color: #060D24;
+}
+
+.section--dark {
+  background-color: #030817;
+}
+
+.section--gold-lift {
+  background:
+    var(--gradient-gold-radial),
+    var(--color-navy);
+}
+
+/* ── VIDEO EMBED ──────────────────────────────────────────── */
+.video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  border: 1px solid var(--color-border-gold);
+  overflow: hidden;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── GRID LAYOUTS ────────────────────────────────────────── */
+.grid--2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: var(--space-8);
+}
+
+.grid--3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-6);
+}
+
+.grid--4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-6);
+}
+
+/* ── FORM ────────────────────────────────────────────────── */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-field label {
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ivory-warm);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-ivory);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  padding: var(--space-3) var(--space-4);
+  transition: border-color var(--duration-fast) var(--ease-out-expo);
+  width: 100%;
+  border-radius: 0;
+  appearance: none;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--color-steel-dim);
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 2px rgba(196, 169, 115, 0.35);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ── NAV DROPDOWN ────────────────────────────────────────── */
+.nav__dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  background: rgba(4, 10, 28, 0.97);
+  border: 1px solid var(--color-border-gold);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: var(--space-3) 0;
+  z-index: var(--z-modal);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-8px);
+  transition:
+    opacity var(--duration-fast) var(--ease-out-expo),
+    visibility var(--duration-fast) var(--ease-out-expo),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.nav__item--dropdown:hover .nav__dropdown,
+.nav__item--dropdown:focus-within .nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav__dropdown-link {
+  display: block;
+  padding: var(--space-2) var(--space-5);
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ivory-warm);
+  transition: color var(--duration-fast) var(--ease-out-expo),
+              background var(--duration-fast) var(--ease-out-expo);
+}
+
+.nav__dropdown-link:hover {
+  color: var(--color-gold);
+  background: rgba(212, 185, 136, 0.06);
+}

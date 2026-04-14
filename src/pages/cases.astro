@@ -1,0 +1,487 @@
+---
+/**
+ * cases.astro
+ * Cases & Depoimentos — empresários implementados pelo HUB BUSINESS
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import TestimonialBlock from "@components/TestimonialBlock.astro";
+import BulletList from "@components/BulletList.astro";
+
+const title = "Cases HUB BUSINESS · Empresários Centro-Oeste";
+const description =
+  "Dezenas de empresários implementados no Centro-Oeste. Cases reais em Goiânia: faturamento dobrado, precificação corrigida, gestão financeira instalada.";
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== HERO ===== -->
+  <Section id="hero-cases" bg="navy" heraldic ariaLabel="Cases e depoimentos de empresários HUB BUSINESS">
+    <div class="cases-hero">
+      <p class="eyebrow">— HUB BUSINESS · CENTRO-OESTE · 60+ IMPLEMENTADOS —</p>
+      <h1 class="cases-hero__heading">
+        Existem duas empresas:<br>
+        <em>uma antes e outra depois do HUB BUSINESS.</em>
+      </h1>
+      <div class="dash" aria-hidden="true">◆</div>
+      <p class="cases-hero__sub">
+        60+ empresários implementados no Centro-Oeste.
+        Esses são os que autorizaram a contar.
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== CASES EM VÍDEO ===== -->
+  <Section id="cases-video" bg="navy-raised" ariaLabel="Depoimentos em vídeo de empresários implementados">
+    <p class="eyebrow u-text-center u-mb-12">— DEPOIMENTOS EM VÍDEO —</p>
+    <h2 class="section-heading u-text-center u-mb-16">
+      Quem já implementou.<br>
+      <em>Na própria voz.</em>
+    </h2>
+
+    <div class="cases-video-grid">
+
+      <!-- Case 1: Rodrigo Marinho · Bella Isa -->
+      <div class="case-video-item">
+        <div class="case-video-item__context">
+          <p class="eyebrow">MODA ÍNTIMA · PRECIFICAÇÃO</p>
+          <h3 class="case-video-item__headline">
+            Preço subiu 30%. Faturamento dobrou.
+            As vendas continuaram.
+          </h3>
+          <p class="case-video-item__detail">
+            Faturavam R$ 120.000/mês com produto abaixo do valor percebido pelo cliente.
+            O HUB diagnosticou: quando tudo vende e você não consegue repor, o preço está errado.
+            Resultado: reajuste de 30% ao longo de dois anos — faturamento dobrou.
+          </p>
+        </div>
+        <TestimonialBlock
+          quote="Existem duas Bella Isa: uma antes e outra depois do HUB Business."
+          authorName="Rodrigo Marinho"
+          authorRole="Sócio"
+          authorCompany="Bella Isa Moda Íntima"
+          youtubeId="w1my9VQpXd8"
+          youtubeTitle="Depoimento Rodrigo Marinho · Bella Isa Moda Íntima · HUB BUSINESS"
+        />
+      </div>
+
+      <!-- Case 2: Juliano -->
+      <div class="case-video-item">
+        <div class="case-video-item__context">
+          <p class="eyebrow">GESTÃO · PROCESSOS</p>
+          <h3 class="case-video-item__headline">
+            Sabia faturar. Não sabia gerir.
+            O HUB instalou a diferença.
+          </h3>
+          <p class="case-video-item__detail">
+            Empresário que confundia faturamento com resultado. Tomava decisões pelo saldo do banco,
+            sem relatório, sem processo. Saiu do programa com rotina de gestão funcionando
+            sem depender de intuição.
+          </p>
+        </div>
+        <TestimonialBlock
+          quote="Aprendi a ser gestor no HUB Business. Eu achava que sabia ser empresário."
+          authorName="Juliano"
+          authorRole="Aluno HUB Business"
+          youtubeId="boy2EpuKOSQ"
+          youtubeTitle="Depoimento Juliano · Aluno HUB Business"
+        />
+      </div>
+
+      <!-- Case 3: Dr. Igor Marra · Clínica Marra -->
+      <div class="case-video-item">
+        <div class="case-video-item__context">
+          <p class="eyebrow">SAÚDE · GOVERNANÇA FINANCEIRA</p>
+          <h3 class="case-video-item__headline">
+            A tomada de decisão subiu de patamar.
+            Do saldo para o dado.
+          </h3>
+          <p class="case-video-item__detail">
+            Clínica com gestão dependente do dono em toda decisão financeira. Zero governança estruturada.
+            Resultado: DRE gerencial instalado, fluxo de caixa projetado, decisões tomadas por dado
+            — não por saldo de banco nem por intuição.
+          </p>
+        </div>
+        <TestimonialBlock
+          quote="Mudou o patamar de tomada de decisão do nosso negócio."
+          authorName="Dr. Igor Marra"
+          authorRole="Sócio Proprietário"
+          authorCompany="Clínica Marra"
+          youtubeId="AzpGRZWTpiI"
+          youtubeTitle="Depoimento Dr. Igor Marra · Clínica Marra · HUB BUSINESS"
+        />
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- ===== MAIS EMPRESÁRIOS IMPLEMENTADOS ===== -->
+  <Section id="cases-extras" bg="navy" ariaLabel="Mais empresários implementados pelo HUB BUSINESS">
+    <p class="eyebrow u-text-center u-mb-12">— MAIS EMPRESÁRIOS IMPLEMENTADOS —</p>
+    <h2 class="section-heading u-text-center u-mb-16">
+      Goiás · DF · Mato Grosso · MT do Sul · Tocantins
+    </h2>
+
+    <div class="cases-extras-grid">
+
+      <!-- Celtic Bebidas -->
+      <article class="case-card" aria-label="Case Celtic Bebidas — Natália e Rodrigo Moreira">
+        <header class="case-card__header">
+          <p class="eyebrow">DISTRIBUIÇÃO DE BEBIDAS · GOIÁS</p>
+          <h3 class="case-card__name">Celtic Bebidas</h3>
+          <p class="case-card__owners">Natália e Rodrigo Moreira</p>
+        </header>
+        <div class="case-card__body">
+          <p>
+            Faturavam bem. Não tinham vida. Precificavam espelhando concorrentes maiores
+            sem conferir margem própria — abaixo de 21%, abaixo do mínimo crítico de 29%
+            validado em 32 distribuidoras goianas.
+          </p>
+          <p class="case-card__result">
+            <strong>Resultado:</strong> Precificação de diferenciação implantada em produtos estratégicos.
+            Ticket médio e faturamento subiram sem aumentar volume de vendas.
+          </p>
+        </div>
+      </article>
+
+      <!-- Evolução Modas -->
+      <article class="case-card" aria-label="Case Evolução Modas — Marcos Pinheiro">
+        <header class="case-card__header">
+          <p class="eyebrow">VAREJO · LOJA MULTIMARCA</p>
+          <h3 class="case-card__name">Evolução Modas</h3>
+          <p class="case-card__owners">Marcos Pinheiro</p>
+        </header>
+        <div class="case-card__body">
+          <p>
+            Guerra de preço com concorrentes que vendiam as mesmas marcas (Goboz · Adidas).
+            Sem estratégia de combos, kits ou diferenciação por ticket.
+          </p>
+          <p class="case-card__result">
+            <strong>Resultado:</strong> Estratégia de precificação por agrupamento implementada.
+            Ticket médio subiu. Faturamento cresceu sem depender de volume.
+          </p>
+        </div>
+      </article>
+
+      <!-- Raquel Moraes -->
+      <article class="case-card" aria-label="Case Raquel Moraes — Serviços">
+        <header class="case-card__header">
+          <p class="eyebrow">SERVIÇOS</p>
+          <h3 class="case-card__name">Raquel Moraes</h3>
+        </header>
+        <div class="case-card__body">
+          <blockquote class="case-card__quote">
+            <p>
+              "Hoje nós temos uma gestão totalmente profissional, onde ele entrou para dentro
+              da empresa. Ele contava, acompanhou os nossos dias, quais eram as nossas necessidades.
+              Hoje nós gerimos tudo dentro do programa. Controlamos todas as entradas, saídas,
+              o balancete nós fazemos também."
+            </p>
+            <footer>— <cite>Raquel Moraes</cite></footer>
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Getúlio Borges / MG2 -->
+      <article class="case-card" aria-label="Case Getúlio Borges — MG2">
+        <header class="case-card__header">
+          <p class="eyebrow">IMERSÃO HUB BUSINESS</p>
+          <h3 class="case-card__name">MG2</h3>
+          <p class="case-card__owners">Getúlio Borges</p>
+        </header>
+        <div class="case-card__body">
+          <blockquote class="case-card__quote">
+            <p>
+              "Muito aprendizado sobre gestão e área financeira das empresas.
+              Está sendo incrível, com várias palestras e muito aprendizado prático."
+            </p>
+            <footer>— <cite>Getúlio Borges · MG2</cite> · participante da Imersão HUB Business</footer>
+          </blockquote>
+        </div>
+      </article>
+
+    </div>
+  </Section>
+
+  <!-- ===== O NÚMERO ===== -->
+  <Section id="numero" bg="dark" heraldic ariaLabel="Alcance do HUB BUSINESS no Centro-Oeste">
+    <div class="numero-block">
+      <p class="eyebrow u-text-center">— ALCANCE NO CENTRO-OESTE —</p>
+      <p class="numero-block__stat" aria-label="60 ou mais empresários implementados no Centro-Oeste">
+        <em>60+</em> empresários
+      </p>
+      <p class="numero-block__sub">implementados no Centro-Oeste</p>
+      <BulletList
+        items={[
+          "Goiás · DF · Mato Grosso · Mato Grosso do Sul · Tocantins",
+          "Comércio · Distribuição · Serviços · Franquia · Agronegócio",
+        ]}
+        ariaLabel="Estados e segmentos atendidos pelo HUB BUSINESS"
+        align="center"
+      />
+    </div>
+  </Section>
+
+  <!-- ===== CTA ===== -->
+  <Section id="cta-cases" bg="navy" heraldic ariaLabel="Chamada para ser o próximo case">
+    <div class="cta-block">
+      <p class="eyebrow u-text-center">— PRÓXIMO PASSO —</p>
+      <h2 class="cta-block__heading">
+        O próximo case<br>
+        <em>pode ser o seu.</em>
+      </h2>
+      <a
+        class="btn btn--primary"
+        href="https://wa.me/556296557262?text=Quero%20saber%20como%20o%20HUB%20Business%20pode%20funcionar%20no%20meu%20neg%C3%B3cio"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp com a equipe HUB BUSINESS sobre como funciona o programa"
+      >
+        QUERO SER O PRÓXIMO →
+      </a>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .cases-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    gap: var(--space-6);
+  }
+
+  .cases-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-hero);
+    line-height: var(--lh-hero);
+    color: var(--color-ivory-bright);
+    max-width: 24ch;
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .cases-hero__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .cases-hero__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 48ch;
+    text-wrap: pretty;
+  }
+
+  /* Section headings */
+  .section-heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+  }
+
+  .section-heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  /* Cases vídeo grid */
+  .cases-video-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  .case-video-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .case-video-item__context {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .case-video-item__headline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-heading);
+  }
+
+  .case-video-item__detail {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+  }
+
+  /* Cases extras grid */
+  .cases-extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .case-card {
+    border: 1px solid var(--color-border-gold);
+    padding: var(--space-7);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    transition:
+      border-color var(--duration-normal) var(--ease-out-expo),
+      box-shadow var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .case-card:hover {
+    border-color: var(--color-gold-burnt);
+    box-shadow: var(--shadow-gold-sm);
+  }
+
+  .case-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .case-card__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+  }
+
+  .case-card__owners {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: var(--ls-meta);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  .case-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .case-card__body p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-body);
+    color: var(--color-ivory);
+  }
+
+  .case-card__result {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-gold);
+    color: var(--color-ivory-warm) !important;
+  }
+
+  .case-card__quote {
+    border-left: 2px solid var(--color-gold-dark);
+    padding-left: var(--space-5);
+    margin: 0;
+  }
+
+  .case-card__quote p {
+    font-style: italic;
+    color: var(--color-ivory-warm) !important;
+  }
+
+  .case-card__quote footer {
+    margin-top: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: var(--ls-meta);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+    font-style: normal;
+  }
+
+  /* Número */
+  .numero-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+    padding-block: var(--space-10);
+  }
+
+  .numero-block__stat {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+    color: var(--color-ivory-bright);
+  }
+
+  .numero-block__stat em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .numero-block__sub {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+    margin-bottom: var(--space-6);
+  }
+
+  /* CTA */
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+  }
+
+  .cta-block__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .cta-block__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  /* Utilities */
+  .u-text-center { text-align: center; }
+  .u-mb-8  { margin-bottom: var(--space-8);  }
+  .u-mb-12 { margin-bottom: var(--space-12); }
+  .u-mb-16 { margin-bottom: var(--space-16); }
+
+  /* Responsivo */
+  @media (max-width: 767px) {
+    .case-video-item {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="HUB BUSINESS · Pelo Centro-Oeste">
+  <!-- Fundo Navy -->
+  <rect width="1200" height="630" fill="#040A1C"/>
+
+  <!-- Vinheta sutil -->
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="60%" stop-color="#040A1C" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#vignette)"/>
+
+  <!-- Moldura dourada -->
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#C4A973" stroke-width="1" opacity="0.55"/>
+  <rect x="52" y="52" width="1096" height="526" fill="none" stroke="#C4A973" stroke-width="1" opacity="0.18"/>
+
+  <!-- Filete decorativo superior -->
+  <line x1="300" y1="170" x2="560" y2="170" stroke="#C4A973" stroke-width="1" opacity="0.7"/>
+  <rect x="590" y="162" width="16" height="16" fill="#C4A973" opacity="0.85" transform="rotate(45 598 170)"/>
+  <line x1="640" y1="170" x2="900" y2="170" stroke="#C4A973" stroke-width="1" opacity="0.7"/>
+
+  <!-- Wordmark HUB BUSINESS -->
+  <text x="600" y="330"
+        font-family="Cinzel, 'Times New Roman', serif"
+        font-size="108"
+        font-weight="600"
+        letter-spacing="12"
+        fill="#C4A973"
+        text-anchor="middle">
+    HUB BUSINESS
+  </text>
+
+  <!-- Subline -->
+  <text x="600" y="420"
+        font-family="'Montserrat', 'Helvetica Neue', sans-serif"
+        font-size="26"
+        font-weight="300"
+        letter-spacing="16"
+        fill="#E8DDC9"
+        text-anchor="middle">
+    PELO CENTRO-OESTE
+  </text>
+
+  <!-- Filete decorativo inferior -->
+  <line x1="380" y1="480" x2="540" y2="480" stroke="#C4A973" stroke-width="1" opacity="0.55"/>
+  <line x1="660" y1="480" x2="820" y2="480" stroke="#C4A973" stroke-width="1" opacity="0.55"/>
+
+  <!-- IATA tag Goiânia -->
+  <text x="600" y="530"
+        font-family="'Geist Mono', 'Courier New', monospace"
+        font-size="18"
+        font-weight="400"
+        letter-spacing="8"
+        fill="#8A7E6A"
+        text-anchor="middle">
+    GYN · GOIÂNIA / GO
+  </text>
+</svg>

@@ -1,0 +1,143 @@
+---
+/**
+ * cafe-da-manha.astro
+ * Produto: Café da Manhã · Conselho de Precificação
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import BulletList from "@components/BulletList.astro";
+
+const SEO = {
+  title: "Café da Manhã · Conselho de Precificação | HUB BUSINESS",
+  description:
+    "15 empresários por edição. Um café da manhã para você sair sabendo quanto cobrar de verdade. Precificação com margem real — presencial no Edifício Metropolitan Torre Tokyo · Sala 1107, Goiânia.",
+};
+
+const paraQuemItems = [
+  "Sente que vende muito mas sobra pouco — e não sabe onde o dinheiro some",
+  "Copia preço do concorrente e acha que está competindo",
+  "Nunca calculou markup vs. margem de forma séria no próprio negócio",
+  "Tem a sensação constante de que está vendendo prejuízo disfarçado de volume",
+];
+
+const entregaveisItems = [
+  "<strong>Precificação correta</strong> — estrutura de custo, markup e margem sem suposição",
+  "<strong>Markup vs. margem</strong> — a diferença que separa empresa lucrativa de empresa que fatura alto e quebra",
+  "<strong>Ponto de equilíbrio</strong> — faturamento mínimo necessário para cobrir seus custos fixos todo mês",
+  "<strong>Impacto da reforma tributária</strong> na sua precificação — o que mudou e o que você precisa ajustar agora",
+];
+
+const formatoItems = [
+  "<strong>Local:</strong> HUB BUSINESS · Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100",
+  "<strong>Duração:</strong> Aproximadamente 3 a 4 horas",
+  "<strong>Turma:</strong> 15 empresários por edição",
+  "<strong>Inclui:</strong> Café da manhã + Precifica Pro 4.0",
+];
+
+const WA_HREF =
+  "https://wa.me/556296557262?text=Quero+reservar+minha+vaga+no+Caf%C3%A9+da+Manh%C3%A3+de+Precifica%C3%A7%C3%A3o";
+---
+
+<BaseLayout title={SEO.title} description={SEO.description}>
+
+  <HeroBlock
+    eyebrow="— HUB BUSINESS · CONSELHO DE PRECIFICAÇÃO —"
+    heading="A precificação errada é o atestado de falência do seu negócio."
+    dash="— ✦ —"
+    sub="15 vagas. Presencial. Um único objetivo: você sai sabendo quanto cobrar de verdade."
+    ctaLabel="RESERVAR MINHA VAGA ↗"
+    ctaHref={WA_HREF}
+    ctaMeta="Ed. Metropolitan Torre Tokyo · Sala 1107 · Goiânia · ~3-4h · <strong>15 vagas por edição</strong>"
+    footNote="Não é palestra. É mesa de trabalho. Quando fecha, fecha."
+    heraldic={true}
+  />
+
+  <Section bg="navy-raised" ariaLabel="Para quem é o Conselho de Precificação">
+    <h2 class="section-title">Para quem é</h2>
+    <p class="section-lead">
+      Você que vende produto físico, presta serviço ou opera no varejo no Centro-Oeste — esta mesa é sua.
+    </p>
+    <BulletList items={paraQuemItems} ariaLabel="Perfil do empresário para o qual o evento é indicado" />
+  </Section>
+
+  <Section bg="navy" ariaLabel="O que você sai sabendo" heraldic={true} narrow={true}>
+    <h2 class="section-title">O que você sai sabendo</h2>
+    <p class="section-lead">
+      Ao final do encontro você terá aplicado ao seu negócio:
+    </p>
+    <BulletList items={entregaveisItems} ariaLabel="Entregáveis do Conselho de Precificação" />
+    <p class="section-note">
+      Bônus: todos os participantes recebem acesso ao <strong>Precifica Pro 4.0</strong> —
+      SaaS de precificação estratégica com IA, desenvolvido pelo HUB BUSINESS.
+    </p>
+  </Section>
+
+  <Section bg="dark" ariaLabel="Formato do evento" narrow={true}>
+    <h2 class="section-title">Formato</h2>
+    <BulletList items={formatoItems} ariaLabel="Detalhes de formato e local" />
+    <div class="cta-block">
+      <a
+        class="btn btn--primary btn--lg"
+        href={WA_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Reservar vaga no Café da Manhã via WhatsApp"
+      >
+        RESERVAR MINHA VAGA ↗
+      </a>
+      <p class="cta-note">
+        Valor sob consulta · R$ 500 a R$ 1.000 por empresário<br />
+        Vagas por ordem de confirmação no WhatsApp.
+      </p>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    color: var(--color-gold);
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-dim);
+    max-width: 56ch;
+    margin-bottom: var(--space-8);
+    line-height: var(--lh-body);
+  }
+
+  .section-note {
+    margin-top: var(--space-10);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    border-left: 2px solid var(--color-gold-dark);
+    padding-left: var(--space-6);
+    line-height: var(--lh-relaxed);
+  }
+
+  .cta-block {
+    margin-top: var(--space-12);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .cta-note {
+    font-family: var(--font-serif);
+    font-size: var(--text-caption);
+    color: var(--color-steel);
+    line-height: var(--lh-relaxed);
+  }
+</style>

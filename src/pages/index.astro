@@ -1,0 +1,604 @@
+---
+/**
+ * index.astro · HOME · HUB BUSINESS
+ * Estrutura: Hero · Espelho da Dor · Pirâmide de 7 Produtos · Prova Social · Diferenciação · CTA Final
+ * Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeroBlock from "@components/HeroBlock.astro";
+import Section from "@components/Section.astro";
+import PyramidProducts from "@components/PyramidProducts.astro";
+import TestimonialBlock from "@components/TestimonialBlock.astro";
+import Filete from "@components/Filete.astro";
+
+const title = "HUB BUSINESS · Mentoria Financeira Presencial em Goiânia";
+const description = "Em 16 semanas presenciais em Goiânia, instalamos o departamento financeiro do seu negócio: ERP, DRE e fluxo de caixa rodando. Centro-Oeste.";
+
+const whatsappHome = "https://wa.me/556296557262?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20HUB%20BUSINESS%20e%20entender%20qual%20produto%20faz%20sentido%20para%20o%20meu%20momento";
+const whatsappVaga = "https://wa.me/556296557262?text=Quero%20garantir%20minha%20vaga%20na%20pr%C3%B3xima%20turma%20do%20HUB%20BUSINESS%20%E2%80%94%2012%20de%20maio%20de%202026";
+
+const diferenciacaoCards = [
+  {
+    nome: "G4 EDUCAÇÃO",
+    origem: "Opera de São Paulo · Programa 3-4 dias",
+    corpo: "Programa presencial de 3-4 dias para fundadores acima de R$ 10M/ano. Quando você sai, a implementação é por sua conta.",
+    contraste: "O HUB acompanha por 16 semanas até o sistema estar rodando.",
+  },
+  {
+    nome: "ENDEAVOR",
+    origem: "Scale-up por comitê · Sem ancoragem regional",
+    corpo: "Processo seletivo rígido, foco em crescimento de alto impacto, sem ancoragem regional.",
+    contraste: "O HUB é para o empresário do Centro-Oeste que quer chão firme antes de qualquer escala.",
+  },
+  {
+    nome: "MENTOR CAPITAL GROUP",
+    origem: "Chegou ao mercado em 2026",
+    corpo: "Estrutura em formação, ainda sem método territorial consolidado.",
+    contraste: "O HUB opera há anos com método próprio, desenvolvido dentro de 6 negócios reais no Cerrado.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  currentPath="/"
+>
+  <Fragment slot="json-ld">
+    <script type="application/ld+json">{JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "HUB BUSINESS",
+      "legalName": "T & A Marketing Digital Ltda",
+      "taxID": "54.781.304/0001-62",
+      "url": "https://hubbusiness.com.br",
+      "logo": "https://hubbusiness.com.br/og-default.svg",
+      "description": description,
+      "foundingDate": "2019",
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Goiânia, Goiás, Brasil"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Jamel Cecilio, 2690 - Ed. Metropolitan Torre Tokyo, Sala 1107",
+        "addressLocality": "Goiânia",
+        "addressRegion": "GO",
+        "postalCode": "74810-100",
+        "addressCountry": "BR"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Thalles Sampaio",
+        "jobTitle": "Fundador e Mentor Principal"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+55-62-9655-7262",
+        "availableLanguage": "Portuguese"
+      },
+      "sameAs": [
+        "https://www.instagram.com/hubbusinessgyn",
+        "https://www.linkedin.com/company/hubbusiness"
+      ],
+      "areaServed": {
+        "@type": "GeoRegion",
+        "name": "Centro-Oeste, Brasil"
+      }
+    })}</script>
+  </Fragment>
+
+  <!-- ════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <HeroBlock
+    eyebrow="Mentoria presencial · Goiânia · Centro-Oeste"
+    heading="Você sabe faturar.<br><em>Agora precisa saber o que sobra.</em>"
+    sub="Em 16 semanas presenciais, o HUB BUSINESS instala o departamento financeiro do seu negócio — ERP configurado, DRE rodando, fluxo de caixa projetado. Não é teoria. É instalação."
+    ctaLabel="→ Falar com a equipe no WhatsApp"
+    ctaHref={whatsappHome}
+    ctaMeta="PRÓXIMA TURMA · <strong>12 DE MAIO DE 2026</strong>"
+    footNote="Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100 · Pelo Centro-Oeste"
+    heraldic={true}
+    mapBg={false}
+  />
+
+  <!-- ════════════════════════════════════════════
+       APRESENTAÇÃO THALLES — abaixo do hero
+  ════════════════════════════════════════════ -->
+  <Section
+    id="thalles-intro"
+    bg="navy"
+    ariaLabel="Apresentação do fundador Thalles Sampaio"
+  >
+    <div class="thalles-intro-grid">
+      <div class="thalles-intro-text">
+        <p class="eyebrow">Quem está do outro lado da mesa</p>
+        <h2 class="thalles-intro-heading">
+          <em>Thalles Sampaio.</em><br />
+          Quinze anos construindo. Quatro quebras. Seis negócios.
+        </h2>
+        <p class="thalles-intro-body">
+          Não é palestrante. É operador. Aprendeu errando — e ensina pelo que fez. Toda turma do HUB BUSINESS é conduzida por quem já sangrou na cadeira de empresário antes de virar mentor.
+        </p>
+        <a href="/sobre" class="thalles-intro-link">Conheça a história completa →</a>
+      </div>
+      <figure class="thalles-intro-figure">
+        <img
+          src="/images/thalles/thalles-oficial.png"
+          alt="Thalles Sampaio · Fundador do HUB BUSINESS"
+          width="1000"
+          height="667"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </Section>
+
+  <!-- ════════════════════════════════════════════
+       ESPELHO DA DOR — Rogério
+  ════════════════════════════════════════════ -->
+  <Section
+    id="espelho-da-dor"
+    bg="navy-raised"
+    ariaLabel="Identificação com o problema financeiro do empresário"
+  >
+    <Filete label="Você se reconhece?" />
+
+    <div class="prose-section">
+      <p class="body-lead">
+        Rogério chega às 7h30. Sai às 20h. Aprova pagamento no celular sem conferir o saldo porque já sabe: não vai dar conta de checar tudo. No fim do mês, alguém pergunta quanto ele lucrou. Ele muda de assunto.
+      </p>
+      <p class="body-secondary">
+        Não por falta de trabalho. Por falta de número.
+      </p>
+
+      <div class="pain-quotes">
+        <blockquote class="pain-quote">
+          <p>"Vendemos R$ 350 mil, mas a conta vive no vermelho."</p>
+        </blockquote>
+        <blockquote class="pain-quote">
+          <p>"Não sei quanto ganhei esse mês — e me dá vergonha admitir."</p>
+        </blockquote>
+        <blockquote class="pain-quote">
+          <p>"Eu não gerencio a empresa. Eu apago incêndios."</p>
+        </blockquote>
+      </div>
+
+      <p class="body-resolution">
+        Se você se reconheceu aqui, o problema não é você. É a ausência de sistema.
+      </p>
+    </div>
+
+    <Filete />
+  </Section>
+
+  <!-- ════════════════════════════════════════════
+       PIRÂMIDE DE 7 PRODUTOS
+  ════════════════════════════════════════════ -->
+  <Section
+    id="produtos"
+    bg="navy"
+    heraldic={true}
+    ariaLabel="Pirâmide de produtos HUB BUSINESS"
+  >
+    <div class="section-header">
+      <p class="eyebrow">Ecossistema de produtos</p>
+      <h2 class="section-heading">Existe uma entrada para cada momento do seu negócio.</h2>
+      <p class="section-sub">
+        Não importa onde você está hoje. Existe um ponto de entrada. O destino é o mesmo: saber, todo dia, quanto sobrou de verdade.
+      </p>
+    </div>
+
+    <PyramidProducts />
+  </Section>
+
+  <!-- ════════════════════════════════════════════
+       PROVA SOCIAL — 3 Cases
+  ════════════════════════════════════════════ -->
+  <Section
+    id="cases"
+    bg="dark"
+    ariaLabel="Depoimentos de clientes HUB BUSINESS"
+  >
+    <div class="section-header">
+      <p class="eyebrow">Prova social</p>
+      <h2 class="section-heading">60+ empresas implementadas no Centro-Oeste.</h2>
+      <p class="section-sub">
+        Comércio. Clínica. Distribuidora. O sistema funciona porque foi construído dentro de negócios reais — não em sala de aula.
+      </p>
+    </div>
+
+    <div class="testimonials-grid">
+      <TestimonialBlock
+        quote="Existem duas Bella Isa — uma antes e outra depois do HUB Business."
+        authorName="Rodrigo Marinho"
+        authorRole="Sócio"
+        authorCompany="Bella Isa Moda Íntima"
+      />
+      <TestimonialBlock
+        quote="Aprendi a ser gestor no HUB Business. Eu achava que sabia ser empresário."
+        authorName="Juliano"
+        authorRole="Aluno HUB Business"
+      />
+      <TestimonialBlock
+        quote="Mudou o patamar de tomada de decisão do nosso negócio."
+        authorName="Dr. Igor Marra"
+        authorRole="Sócio Proprietário"
+        authorCompany="Clínica Marra"
+      />
+    </div>
+  </Section>
+
+  <!-- ════════════════════════════════════════════
+       DIFERENCIAÇÃO
+  ════════════════════════════════════════════ -->
+  <Section
+    id="diferenciacao"
+    bg="navy-raised"
+    narrow={true}
+    ariaLabel="Por que o HUB Business é diferente"
+  >
+    <div class="section-header">
+      <p class="eyebrow">Diferenciação</p>
+      <h2 class="section-heading">Por que não é o G4, o Endeavor ou o Mentor Capital.</h2>
+    </div>
+
+    <div class="dif-grid" role="list" aria-label="Comparação com concorrentes">
+      {diferenciacaoCards.map((card) => (
+        <article class="dif-card" role="listitem">
+          <header class="dif-card__header">
+            <h3 class="dif-card__nome">{card.nome}</h3>
+            <p class="dif-card__origem">{card.origem}</p>
+          </header>
+          <div class="dif-card__filete" aria-hidden="true"></div>
+          <p class="dif-card__corpo">{card.corpo}</p>
+          <p class="dif-card__contraste"><strong>{card.contraste}</strong></p>
+          <p class="dif-card__tag">VS. HUB BUSINESS</p>
+        </article>
+      ))}
+    </div>
+
+    <Filete label="Pelo Centro-Oeste" spacing="lg" />
+
+    <p class="territorial-statement">
+      O HUB não é São Paulo explicando o que funciona em Goiás.<br />
+      <strong>É Goiás ensinando o que já funciona aqui.</strong>
+    </p>
+  </Section>
+
+  <!-- ════════════════════════════════════════════
+       CTA FINAL
+  ════════════════════════════════════════════ -->
+  <Section
+    id="cta-final"
+    bg="gold-lift"
+    heraldic={true}
+    ariaLabel="Chamada para ação — garantir vaga"
+  >
+    <div class="cta-final-wrap">
+      <p class="eyebrow">Próxima turma</p>
+      <h2 class="cta-final-heading">12 de maio de 2026 · 15 vagas</h2>
+
+      <p class="cta-final-body">
+        A primeira semana já para o sangramento. Diagnóstico, separação PF/PJ e inventário de dívidas acontecem antes do segundo encontro.
+      </p>
+      <p class="cta-final-body">
+        Se você está esperando o momento certo — ele não vem. O sistema começa a funcionar quando você decide instalá-lo.
+      </p>
+
+      <a
+        class="btn btn--primary btn--lg"
+        href={whatsappVaga}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar com a equipe HUB BUSINESS agora via WhatsApp"
+      >
+        → Falar com a equipe agora
+      </a>
+
+      <p class="cta-final-footnote">Pelo Centro-Oeste.</p>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ── Espelho da Dor ── */
+  .prose-section {
+    max-width: 56ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .body-lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .body-secondary {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-steel);
+    margin-bottom: var(--space-8);
+  }
+
+  .pain-quotes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-block: var(--space-10);
+    text-align: left;
+  }
+
+  .pain-quote {
+    border-left: 2px solid var(--color-gold-burnt);
+    padding-left: var(--space-6);
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+  }
+
+  .pain-quote p {
+    margin: 0;
+  }
+
+  .body-resolution {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    letter-spacing: var(--ls-body);
+  }
+
+  /* ── Seções genéricas ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-14);
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-subhead);
+    max-width: 32ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
+  }
+
+  .section-sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-steel);
+    line-height: var(--lh-relaxed);
+    max-width: 54ch;
+    margin-inline: auto;
+  }
+
+  /* ── Testimonials ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-6);
+  }
+
+  /* ── Thalles intro (home) ── */
+  .thalles-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-12);
+    align-items: center;
+    max-width: 1080px;
+    margin-inline: auto;
+  }
+
+  @media (max-width: 900px) {
+    .thalles-intro-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+  }
+
+  .thalles-intro-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    margin-block: var(--space-5) var(--space-6);
+    text-wrap: balance;
+  }
+
+  .thalles-intro-heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .thalles-intro-body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-warm);
+    margin-bottom: var(--space-6);
+    max-width: 52ch;
+  }
+
+  .thalles-intro-link {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-gold-burnt);
+    padding-bottom: var(--space-1);
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .thalles-intro-link:hover {
+    color: var(--color-ivory-bright);
+  }
+
+  .thalles-intro-figure {
+    margin: 0;
+    max-width: 480px;
+  }
+
+  .thalles-intro-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Diferenciação cards (home) ── */
+  .dif-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-block: var(--space-10);
+    list-style: none;
+    padding: 0;
+  }
+
+  @media (min-width: 900px) {
+    .dif-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .dif-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-gold);
+    background: rgba(212, 185, 136, 0.03);
+  }
+
+  .dif-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .dif-card__nome {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ivory-bright);
+    margin: 0;
+  }
+
+  .dif-card__origem {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    color: var(--color-steel);
+    margin: 0;
+  }
+
+  .dif-card__filete {
+    width: 32px;
+    height: 1px;
+    background: var(--color-gold-burnt);
+    margin-block: var(--space-2);
+  }
+
+  .dif-card__corpo {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-warm);
+    margin: 0;
+  }
+
+  .dif-card__contraste {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-bright);
+    margin: 0;
+  }
+
+  .dif-card__contraste strong {
+    color: var(--color-gold);
+    font-weight: 500;
+  }
+
+  .dif-card__tag {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-mono);
+    color: var(--color-gold-burnt);
+    text-transform: uppercase;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-gold);
+  }
+
+  /* ── Territorial statement ── */
+  .territorial-statement {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    color: var(--color-ivory-warm);
+    line-height: var(--lh-relaxed);
+    max-width: 42ch;
+    margin-inline: auto;
+  }
+
+  /* ── CTA Final ── */
+  .cta-final-wrap {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    max-width: 52ch;
+    margin-inline: auto;
+  }
+
+  .cta-final-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-subhead);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .cta-final-body {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    line-height: var(--lh-relaxed);
+    margin: 0;
+  }
+
+  .cta-final-footnote {
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-burnt);
+    margin-top: var(--space-2);
+  }
+
+  .btn--lg {
+    padding-inline: var(--space-10);
+    padding-block: var(--space-5);
+    font-size: var(--text-body);
+  }
+</style>

@@ -1,0 +1,310 @@
+---
+/**
+ * termos.astro
+ * Termos de Uso + sub-seção Garantia Art. 49 CDC
+ * T & A Marketing Digital Ltda · CNPJ 54.781.304/0001-62
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+
+const title = "Termos de Uso · HUB BUSINESS";
+const description =
+  "Termos de Uso do site HUB BUSINESS, operado por T & A Marketing Digital Ltda (CNPJ 54.781.304/0001-62). Inclui garantia legal de 7 dias conforme Art. 49 do Código de Defesa do Consumidor.";
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== CABEÇALHO LEGAL ===== -->
+  <section class="legal-hero" aria-labelledby="termos-heading">
+    <div class="container">
+      <p class="eyebrow">— HUB BUSINESS · LEGAL —</p>
+      <h1 id="termos-heading" class="legal-hero__heading">
+        Termos de Uso
+      </h1>
+      <p class="legal-hero__meta">Última atualização: abril de 2026</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTEÚDO TERMOS ===== -->
+  <Section id="termos-conteudo" bg="navy-raised" narrow ariaLabel="Conteúdo dos Termos de Uso">
+    <article class="legal-content" aria-label="Termos de Uso HUB BUSINESS">
+
+      <p class="legal-intro">
+        O acesso e uso deste site implicam concordância com os presentes Termos de Uso.
+        Operado por <strong>T &amp; A Marketing Digital Ltda</strong> (CNPJ 54.781.304/0001-62) —
+        marca HUB BUSINESS · Goiânia/GO.
+      </p>
+
+      <section aria-labelledby="termos-pi">
+        <h2 id="termos-pi" class="legal-h2">Propriedade intelectual</h2>
+        <p class="legal-p">
+          Todo o conteúdo deste site — textos, imagens, marca HUB BUSINESS, metodologia de
+          implementação financeira — é de propriedade exclusiva de T &amp; A Marketing Digital Ltda
+          (CNPJ 54.781.304/0001-62) ou de seus parceiros licenciados. É vedada a reprodução, total
+          ou parcial, sem autorização prévia por escrito.
+        </p>
+      </section>
+
+      <section aria-labelledby="termos-uso">
+        <h2 id="termos-uso" class="legal-h2">Uso permitido</h2>
+        <p class="legal-p">
+          O site destina-se exclusivamente à consulta de informações sobre os produtos e serviços
+          do HUB BUSINESS. Qualquer uso comercial não autorizado, scraping automatizado ou tentativa
+          de engenharia reversa do conteúdo é proibido.
+        </p>
+      </section>
+
+      <section aria-labelledby="termos-resp">
+        <h2 id="termos-resp" class="legal-h2">Limitação de responsabilidade</h2>
+        <p class="legal-p">
+          As informações deste site têm caráter informativo. Resultados de negócios dependem de
+          variáveis específicas de cada empresa. T &amp; A Marketing Digital Ltda não garante
+          resultados financeiros específicos pela leitura do conteúdo público do site.
+        </p>
+      </section>
+
+      <section aria-labelledby="termos-foro">
+        <h2 id="termos-foro" class="legal-h2">Foro</h2>
+        <p class="legal-p">
+          Fica eleito o foro da Comarca de Goiânia/GO para dirimir quaisquer controvérsias
+          decorrentes destes Termos, com renúncia a qualquer outro por mais privilegiado que seja.
+        </p>
+      </section>
+
+    </article>
+  </Section>
+
+  <!-- ===== GARANTIA ART. 49 CDC ===== -->
+  <Section id="garantia-cdc" bg="onix" heraldic ariaLabel="Garantia legal de 7 dias — Art. 49 do Código de Defesa do Consumidor">
+    <div class="garantia-wrap">
+      <p class="eyebrow u-text-center u-mb-8">— GARANTIA LEGAL —</p>
+      <h2 id="garantia-heading" class="garantia-heading">7 dias. Sem letra miúda.</h2>
+
+      <div class="garantia-content">
+        <p class="legal-p">
+          Em conformidade com o Art. 49 do Código de Defesa do Consumidor (Lei 8.078/1990), você
+          tem o direito de desistir de qualquer compra realizada fora do estabelecimento comercial —
+          inclusive pela internet — no prazo de <strong>7 (sete) dias corridos</strong> a contar
+          da data da contratação ou do recebimento do produto ou serviço, sem necessidade de
+          justificativa.
+        </p>
+
+        <h3 class="legal-h3">Como exercer o direito</h3>
+        <p class="legal-p">
+          Envie e-mail ou mensagem pelo WhatsApp informando sua intenção de desistência dentro
+          do prazo legal. T &amp; A Marketing Digital Ltda (CNPJ 54.781.304/0001-62) processará o
+          estorno integral do valor pago, no mesmo meio de pagamento utilizado, em até 10 dias
+          úteis após a confirmação da solicitação.
+        </p>
+
+        <p class="legal-p">
+          Esta garantia aplica-se a todos os produtos digitais e presenciais comercializados sob
+          a marca HUB BUSINESS, incluindo a Coletânea Gestão Financeira e o curso Gestão Financeira
+          PRO, desde que a solicitação ocorra dentro do prazo legal.
+        </p>
+
+        <div class="garantia-contatos">
+          <p class="garantia-contatos__label">DÚVIDAS</p>
+          <a
+            href="https://wa.me/556296557262"
+            class="garantia-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar via WhatsApp para exercer garantia"
+          >
+            WhatsApp →
+          </a>
+          <span class="garantia-sep" aria-hidden="true">·</span>
+          <a href="/contato" class="garantia-link">Formulário de contato →</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ===== NAVEGAÇÃO LEGAL ===== -->
+  <Section id="termos-rodape" bg="navy" narrow ariaLabel="Navegação entre páginas legais">
+    <div class="legal-nav-footer">
+      <a href="/privacidade" class="legal-nav__link">← Política de Privacidade</a>
+      <p class="razao-social">
+        T &amp; A Marketing Digital Ltda · CNPJ 54.781.304/0001-62 · Goiânia/GO
+      </p>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero legal ── */
+  .legal-hero {
+    padding-block: clamp(4rem, 6vw, 8rem);
+    padding-inline: var(--container-px);
+    background: var(--gradient-hero);
+    text-align: center;
+  }
+
+  .legal-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-4);
+    letter-spacing: 0.01em;
+  }
+
+  .legal-hero__meta {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  /* ── Conteúdo legal ── */
+  .legal-content {
+    max-width: 64ch;
+    margin-inline: auto;
+  }
+
+  .legal-intro {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    padding: var(--space-6) var(--space-8);
+    border-left: 2px solid var(--color-gold-dark);
+    margin-bottom: var(--space-10);
+    background: rgba(212, 185, 136, 0.04);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .legal-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    font-weight: 700;
+    color: var(--color-ivory-bright);
+    letter-spacing: 0.02em;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-gold);
+  }
+
+  .legal-h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-ivory-bright);
+    letter-spacing: 0.02em;
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    margin-bottom: var(--space-5);
+  }
+
+  /* ── Garantia CDC ── */
+  .u-text-center { text-align: center; }
+  .u-mb-8 { margin-bottom: var(--space-8); }
+
+  .garantia-wrap {
+    max-width: 64ch;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .garantia-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    line-height: var(--lh-heading);
+    color: var(--color-gold);
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-8);
+    text-align: center;
+  }
+
+  .garantia-content {
+    background: rgba(212, 185, 136, 0.04);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-md);
+    padding: var(--space-10);
+  }
+
+  .garantia-contatos {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border-gold);
+    flex-wrap: wrap;
+  }
+
+  .garantia-contatos__label {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  .garantia-link {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    letter-spacing: var(--ls-bullets);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .garantia-link:hover {
+    color: var(--color-gold);
+  }
+
+  .garantia-sep {
+    color: var(--color-steel);
+  }
+
+  /* ── Rodapé legal ── */
+  .legal-nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+    padding-block: var(--space-6);
+  }
+
+  .legal-nav__link {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    letter-spacing: var(--ls-bullets);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .legal-nav__link:hover {
+    color: var(--color-gold);
+  }
+
+  .razao-social {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-steel);
+    text-align: right;
+    line-height: var(--lh-relaxed);
+  }
+</style>

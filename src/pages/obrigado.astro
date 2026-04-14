@@ -1,0 +1,272 @@
+---
+/**
+ * obrigado.astro
+ * Página de confirmação pós-formulário de contato
+ * Destino do _redirect do Formspree
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+
+const title = "Mensagem recebida · HUB BUSINESS";
+const description =
+  "Obrigado pelo contato. Nossa equipe responde em até 24 horas úteis. Nenhum bot vai te ligar — a conversa será com a equipe do Thalles.";
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+
+  <!-- ===== HERO CURTO ===== -->
+  <section class="obrigado-hero" aria-labelledby="obrigado-heading">
+    <div class="container">
+      <p class="eyebrow">— HUB BUSINESS · PELO CENTRO-OESTE —</p>
+      <h1 id="obrigado-heading" class="obrigado-hero__heading">
+        Mensagem <em>recebida.</em>
+      </h1>
+      <p class="obrigado-hero__lead">
+        Obrigado pelo contato.<br>
+        Nossa equipe responde em até 24 horas úteis.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== CONFIRMAÇÃO ===== -->
+  <Section id="confirmacao" bg="navy-raised" ariaLabel="Confirmação de recebimento">
+    <div class="confirmacao-wrap">
+      <p class="confirmacao-text">
+        Seu nome e a situação da sua empresa chegaram até nós.
+        Nenhum bot vai te ligar. A conversa, quando acontecer, será com a equipe do Thalles.
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== PRÓXIMOS PASSOS ===== -->
+  <Section id="proximos-passos" bg="onix" ariaLabel="Próximos passos enquanto aguarda nosso retorno">
+    <p class="eyebrow u-text-center u-mb-8">— ENQUANTO ISSO —</p>
+    <h2 class="section-heading u-text-center u-mb-12">
+      Três lugares para você ir agora
+    </h2>
+
+    <div class="passos-grid">
+
+      <a href="/radio" class="passo-card" aria-label="Ouça o Conexão Hub — 11 episódios com empresários reais">
+        <p class="passo-card__num" aria-hidden="true">01</p>
+        <div class="passo-card__body">
+          <p class="passo-card__title">Ouça o Conexão Hub</p>
+          <p class="passo-card__desc">
+            11 episódios com empresários reais do Centro-Oeste. Gratuito.
+          </p>
+          <p class="passo-card__cta">Hub Talkshow →</p>
+        </div>
+      </a>
+
+      <a href="/produtos" class="passo-card" aria-label="Veja todos os produtos — da coletânea ao curso presencial">
+        <p class="passo-card__num" aria-hidden="true">02</p>
+        <div class="passo-card__body">
+          <p class="passo-card__title">Veja todos os nossos produtos</p>
+          <p class="passo-card__desc">
+            Da coletânea de entrada ao curso presencial de 16 semanas.
+          </p>
+          <p class="passo-card__cta">Produtos →</p>
+        </div>
+      </a>
+
+      <a
+        href="https://instagram.com/thallespsampaio"
+        class="passo-card"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Siga o Thalles no Instagram — conteúdo prático sem coach"
+      >
+        <p class="passo-card__num" aria-hidden="true">03</p>
+        <div class="passo-card__body">
+          <p class="passo-card__title">Siga o Thalles no Instagram</p>
+          <p class="passo-card__desc">
+            Conteúdo prático. Sem coach. Sem jargão.
+          </p>
+          {/* placeholder — confirmar @ correto com Thalles */}
+          <p class="passo-card__cta">@thallespsampaio →</p>
+        </div>
+      </a>
+
+    </div>
+  </Section>
+
+  <!-- ===== CTA VOLTAR ===== -->
+  <Section id="cta-home" bg="navy" heraldic ariaLabel="Voltar para a página inicial">
+    <div class="cta-home">
+      <a href="/" class="btn btn--secondary">
+        ← Voltar para a home
+      </a>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero ── */
+  .obrigado-hero {
+    min-height: 60svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    padding-inline: var(--container-px);
+    background: var(--gradient-hero);
+    position: relative;
+  }
+
+  .obrigado-hero::before,
+  .obrigado-hero::after {
+    content: "";
+    position: absolute;
+    width: var(--heraldic-size);
+    height: var(--heraldic-size);
+    border: 1px solid var(--color-gold-dark);
+    pointer-events: none;
+    z-index: var(--z-raised);
+  }
+
+  .obrigado-hero::before {
+    top: var(--heraldic-offset);
+    left: var(--heraldic-offset);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .obrigado-hero::after {
+    bottom: var(--heraldic-offset);
+    right: var(--heraldic-offset);
+    border-left: none;
+    border-top: none;
+  }
+
+  .obrigado-hero > .container {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
+  .obrigado-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-hero);
+    letter-spacing: 0.008em;
+    color: var(--color-ivory-bright);
+    max-width: 18ch;
+    margin-inline: auto;
+    margin-bottom: var(--space-5);
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .obrigado-hero__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .obrigado-hero__lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    max-width: 40ch;
+    margin-inline: auto;
+  }
+
+  /* ── Confirmação ── */
+  .confirmacao-wrap {
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+    text-align: center;
+    padding-block: var(--space-8);
+  }
+
+  .confirmacao-text {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+  }
+
+  /* ── Próximos passos ── */
+  .u-text-center { text-align: center; }
+  .u-mb-8 { margin-bottom: var(--space-8); }
+  .u-mb-12 { margin-bottom: var(--space-12); }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-8);
+    text-wrap: balance;
+  }
+
+  .passos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-6);
+  }
+
+  .passo-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-5);
+    padding: var(--space-8);
+    background: rgba(212, 185, 136, 0.04);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: var(--transition-default);
+  }
+
+  .passo-card:hover {
+    background: rgba(212, 185, 136, 0.08);
+    border-color: var(--color-gold-dark);
+    box-shadow: var(--shadow-gold-sm);
+    transform: translateY(-2px);
+  }
+
+  .passo-card__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--ls-mono);
+    color: var(--color-gold-dark);
+    padding-top: 2px;
+    min-width: 2ch;
+  }
+
+  .passo-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--color-ivory-bright);
+    margin-bottom: var(--space-3);
+    letter-spacing: 0.02em;
+  }
+
+  .passo-card__desc {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-sm);
+    line-height: var(--lh-relaxed);
+    color: var(--color-ivory-dim);
+    margin-bottom: var(--space-4);
+  }
+
+  .passo-card__cta {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    letter-spacing: var(--ls-bullets);
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  /* ── CTA home ── */
+  .cta-home {
+    text-align: center;
+    padding-block: var(--space-12);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+/**
+ * Button.astro
+ * CTA primário e secundário com variants
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "default" | "sm" | "lg";
+  label?: string;          // aria-label
+  target?: "_blank" | "_self";
+  rel?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "default",
+  label,
+  target,
+  rel = target === "_blank" ? "noopener noreferrer" : undefined,
+  type = "button",
+  disabled = false,
+  class: extraClass = "",
+} = Astro.props;
+
+const classes = [
+  "btn",
+  `btn--${variant}`,
+  size !== "default" ? `btn--${size}` : "",
+  extraClass,
+].filter(Boolean).join(" ");
+---
+
+{href ? (
+  <a
+    href={href}
+    class={classes}
+    aria-label={label}
+    target={target}
+    rel={rel}
+    aria-disabled={disabled ? "true" : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    class={classes}
+    aria-label={label}
+    disabled={disabled}
+  >
+    <slot />
+  </button>
+)}

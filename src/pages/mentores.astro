@@ -1,0 +1,421 @@
+---
+/**
+ * mentores.astro
+ * Time de mentores do ecossistema HUB BUSINESS — 7 core + 2 convidados eventuais
+ * HUB BUSINESS · Sprint 4
+ */
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import MentorCard from "@components/MentorCard.astro";
+import BulletList from "@components/BulletList.astro";
+
+const title = "Mentores HUB BUSINESS · Time Centro-Oeste";
+const description =
+  "7 mentores core em alternância intencional — empresários que construíram antes de ensinar. Acesso via ecossistema HUB BUSINESS, em Goiânia.";
+
+const mentoresCore = [
+  {
+    name: "Thalles Sampaio",
+    role: "Mentor Fundador · Presente em todas as turmas",
+    area: "Gestão financeira empresarial · Precificação estratégica · Instalação de processos",
+    bio: "Formado em Direito. Construiu e quebrou empresas por 15 anos antes de transformar o que aprendeu em método. Seis negócios próprios operados antes do HUB. Criador da TSM e do HUB BUSINESS — o único acelerador empresarial presencial feito pelo Centro-Oeste para o Centro-Oeste.",
+    photo: "/images/mentores/thalles-sampaio.jpeg",
+    photoAlt: "Thalles Sampaio — Mentor Fundador do HUB BUSINESS",
+    iataCode: "GYN",
+    featured: true,
+  },
+  {
+    name: "Adriano Rätsel",
+    role: "Mentor oficial · Alternância · R$ 18.000 no mercado",
+    area: "Psicanálise · Neuropsicologia · Oratória · Subjetividade contemporânea",
+    bio: "30 anos de experiência formando educadores, empresários e terapeutas. Formado em Letras, Psicanálise, Neuropsicologia e Teologia. Criador do Método Rätsel — abordagem multidisciplinar sobre os novos modos de sofrimento pós-moderno. Já formou mais de 20 mil médicos.",
+    photo: "/images/mentores/adriano-ratsel.jpeg",
+    photoAlt: "Adriano Rätsel — Mentor de Psicanálise e Neuropsicologia",
+  },
+  {
+    name: "Brenda Brandão",
+    role: "Mentor oficial · Alternância · R$ 25.000 no mercado",
+    area: "Vendas · Processos comerciais · Funil de vendas",
+    bio: "Biomédica. Mestre em Genética. MBA em Gestão Comercial e Liderança. 10+ anos em vendas. Sócia da Funil de Vendas — atendeu mais de 500 empresas. Convidada recorrente de conteúdo na rádio Podvinn FM ao lado de Thalles.",
+    photo: "/images/mentores/brenda-brandao.jpeg",
+    photoAlt: "Brenda Brandão — Mentora de Vendas e Processos Comerciais",
+  },
+  {
+    name: "Ana Carvalho",
+    role: "Mentor oficial · Alternância · R$ 30.000 no mercado",
+    area: "Branding · Posicionamento estratégico de marcas",
+    bio: "20+ anos em branding. Passou por Natura, Unilever, Outback, McDonald's. Criadora do Método GAIA — diagnóstico de percepção de marca, identidade, persona e posicionamento.",
+    photo: "/images/mentores/ana-carvalho.jpeg",
+    photoAlt: "Ana Carvalho — Mentora de Branding e Posicionamento",
+  },
+  {
+    name: "Jacque Gomes",
+    role: "Mentor oficial · Alternância · R$ 25.000 no mercado",
+    area: "Gestão empresarial · Liderança · Times de alta performance",
+    bio: "CEO do Grupo Persiflex — 35 anos de mercado, administra ~R$ 40 milhões/ano. Pós-graduada em Gestão Financeira, Processos e Pessoas. Master Coach. 18 anos em gestão e liderança. Conduz as imersões HUB como MC e mentora do ecossistema.",
+    photo: "/images/mentores/jacque-gomes.jpeg",
+    photoAlt: "Jacque Gomes — Mentora de Gestão e Liderança",
+  },
+  {
+    name: "Allan Cardoso",
+    role: "Mentor oficial · Alternância · CEO Alba Soluções",
+    area: "Liderança · Cultura organizacional · Intermediação de negócios",
+    bio: "CEO da Alba Soluções. Criador dos métodos CPF e GPS — ferramentas de liderança e construção de cultura. Também conhecido como Dr. Sorriso por sua atuação com dinâmicas e facilitação de times. Co-condutor das imersões HUB Business.",
+    photo: "/images/mentores/dr-sorriso.jpeg",
+    photoAlt: "Allan Cardoso — Mentor de Liderança e Cultura Organizacional",
+  },
+  {
+    name: "Leandro Moura",
+    role: "Mentor oficial · Alternância · R$ 25.000 no mercado",
+    area: "Vendas consultivas · Neurovendas · Treinamento comercial",
+    bio: "Economista pela UFG. Múltiplos MBAs. 19 anos no corporativo — Banco Santander, FGV, IPOG. Parcerias ativas com SICOOB e FGV. Especialista em fechamento, objeção e construção de cadência comercial.",
+    photoAlt: "Leandro Moura — Mentor de Vendas Consultivas e Neurovendas",
+  },
+];
+
+const convidados = [
+  {
+    name: "Bruno Cunha",
+    role: "Convidado eventual · R$ 20.000 no mercado",
+    area: "Oratória · Comunicação em vendas",
+    bio: "Dono da Vox. Treina empresários em comunicação aplicada à negociação e vendas. Participa em momentos específicos quando o tema é prioritário para o grupo.",
+    photo: "/images/mentores/bruno-cunha.jpeg",
+    photoAlt: "Bruno Cunha — Especialista em Oratória e Comunicação",
+  },
+  {
+    name: "Ana Paixão",
+    role: "Convidada eventual · bio pendente",
+    area: "A confirmar",
+    bio: "Bio e especialidade em validação com Thalles Sampaio.",
+    photoAlt: "Ana Paixão — Mentora convidada do ecossistema HUB BUSINESS",
+  },
+];
+
+const valoresItems = [
+  "<strong>Adriano Rätsel</strong> · Psicanálise aplicada ao empresário · <em>R$ 18.000</em>",
+  "<strong>Brenda Brandão</strong> · Vendas e funil comercial · <em>R$ 25.000</em>",
+  "<strong>Ana Carvalho</strong> · Branding e posicionamento · <em>R$ 30.000</em>",
+  "<strong>Jacque Gomes</strong> · Gestão e liderança · <em>R$ 25.000</em>",
+  "<strong>Leandro Moura</strong> · Vendas consultivas · <em>R$ 25.000</em>",
+  "<strong>Bruno Cunha</strong> · Oratória e comunicação · <em>R$ 20.000</em>",
+];
+---
+
+<BaseLayout title={title} description={description}>
+
+  <!-- ===== HERO ===== -->
+  <Section id="hero-mentores" bg="navy" heraldic ariaLabel="Time de mentores HUB BUSINESS">
+    <div class="mentores-hero">
+      <p class="eyebrow">— HUB BUSINESS · ECOSSISTEMA DE MENTORES · GYN —</p>
+      <h1 class="mentores-hero__heading">
+        Aqui não vai ter mentor com<br>
+        <em>três CNPJ e quatro diplomas.</em>
+      </h1>
+      <div class="dash" aria-hidden="true">◆</div>
+      <p class="mentores-hero__sub">
+        Os mentores do HUB BUSINESS têm quatro CNPJ e dois diplomas.
+        Empresários que construíram antes de ensinar — e que entram em alternância
+        no ecossistema pra você ter acesso a quem está mais relevante pro seu momento.
+      </p>
+    </div>
+  </Section>
+
+  <!-- ===== ECOSSISTEMA ROTATIVO ===== -->
+  <Section id="ecossistema" bg="navy-raised" heraldic ariaLabel="Conceito de ecossistema rotativo">
+    <div class="ecossistema-wrap">
+      <p class="eyebrow u-text-center">— POR QUE "ECOSSISTEMA" E NÃO "TIME FIXO" —</p>
+      <h2 class="section-heading u-text-center">
+        Você não compra acesso a uma pessoa.<br>
+        <em>Você entra num ecossistema.</em>
+      </h2>
+      <div class="ecossistema-body">
+        <p>
+          O HUB BUSINESS não trava um mentor por trimestre como se fosse grade de faculdade.
+          O ecossistema funciona com <strong>alternância intencional</strong>: cada turma, cada imersão,
+          cada etapa do programa recebe os mentores mais alinhados ao que os empresários
+          daquele grupo precisam resolver.
+        </p>
+        <blockquote class="ecossistema-quote">
+          <p>
+            "Ele não comanda somente pessoas, ele não comanda somente produtos.
+            É uma organização, é um ecossistema. E para um ecossistema funcionar
+            tem que ter regra, tem que ter processo."
+          </p>
+          <footer>— <cite>Thalles Sampaio</cite> · Mentor Fundador</footer>
+        </blockquote>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ===== MENTORES CORE ===== -->
+  <Section id="mentores-core" bg="navy" ariaLabel="Mentores oficiais do ecossistema HUB BUSINESS — 7 mentores core">
+    <p class="eyebrow u-text-center u-mb-12">— ECOSSISTEMA OFICIAL · 7 MENTORES CORE —</p>
+    <h2 class="section-heading u-text-center u-mb-16">
+      Os mentores que entram<br>
+      <em>no seu negócio</em>
+    </h2>
+    <div class="mentores-grid">
+      {mentoresCore.map((mentor) => (
+        <MentorCard
+          name={mentor.name}
+          role={mentor.role}
+          area={mentor.area}
+          bio={mentor.bio}
+          photo={mentor.photo}
+          photoAlt={mentor.photoAlt}
+          iataCode={mentor.iataCode}
+          featured={mentor.featured ?? false}
+        />
+      ))}
+    </div>
+  </Section>
+
+  <!-- ===== CONVIDADOS EVENTUAIS ===== -->
+  <Section id="convidados" bg="navy-raised" ariaLabel="Mentores convidados eventuais do ecossistema">
+    <p class="eyebrow u-text-center u-mb-12">— PARTICIPAÇÃO EVENTUAL · TEMAS ESPECÍFICOS —</p>
+    <h2 class="section-heading u-text-center u-mb-8">Especialistas convidados</h2>
+    <p class="section-sub u-text-center u-mb-16">
+      Não são mentores fixos do ecossistema. Participam em momentos específicos
+      quando o tema é prioritário para o grupo.
+    </p>
+    <div class="convidados-grid">
+      {convidados.map((mentor) => (
+        <MentorCard
+          name={mentor.name}
+          role={mentor.role}
+          area={mentor.area}
+          bio={mentor.bio}
+          photo={mentor.photo}
+          photoAlt={mentor.photoAlt}
+        />
+      ))}
+    </div>
+  </Section>
+
+  <!-- ===== ARGUMENTO DE VALOR ===== -->
+  <Section id="valor" bg="dark" heraldic ariaLabel="Argumento de valor — o que custaria contratar cada mentor por fora">
+    <div class="valor-wrap">
+      <p class="eyebrow u-text-center">— O QUE CUSTARIA CONTRATAR POR FORA —</p>
+      <h2 class="section-heading u-text-center">
+        Soma de mercado:<br>
+        <em>R$ 143.000+</em>
+      </h2>
+      <p class="section-sub u-text-center u-mb-12">
+        Valores referentes às entregas individuais de mercado de cada mentor.
+        Contratados separadamente, estes especialistas custam:
+      </p>
+      <BulletList
+        items={valoresItems}
+        ariaLabel="Valores de mercado individuais dos mentores"
+        align="center"
+      />
+      <div class="valor-cta-block">
+        <p class="valor-cta-block__headline">
+          Acesso integrado via ecossistema HUB BUSINESS:
+          <strong>a partir de R$ 12.000 na Mentoria Anual</strong>
+        </p>
+        <p class="valor-cta-block__sub">
+          Com todos entregando dentro do seu negócio — não em palco de evento.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- ===== CTA ===== -->
+  <Section id="cta-mentores" bg="navy" heraldic ariaLabel="Chamada para conhecer o ecossistema">
+    <div class="cta-block">
+      <p class="eyebrow u-text-center">— PRÓXIMO PASSO —</p>
+      <h2 class="cta-block__heading">
+        Quer entender como o ecossistema funciona<br>
+        <em>e qual mentor entra na sua etapa?</em>
+      </h2>
+      <a
+        class="btn btn--primary"
+        href="https://wa.me/556296557262?text=Quero%20entender%20como%20funciona%20o%20ecossistema%20de%20mentores"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp com a equipe HUB BUSINESS sobre o ecossistema de mentores"
+      >
+        FALAR NO WHATSAPP →
+      </a>
+    </div>
+  </Section>
+
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .mentores-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-block: clamp(5rem, 8vw, 10rem);
+    gap: var(--space-6);
+  }
+
+  .mentores-hero__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-hero);
+    line-height: var(--lh-hero);
+    color: var(--color-ivory-bright);
+    max-width: 22ch;
+    text-wrap: balance;
+    text-shadow: var(--shadow-text);
+  }
+
+  .mentores-hero__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .mentores-hero__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+
+  /* Section headings */
+  .section-heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    text-wrap: balance;
+  }
+
+  .section-heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  .section-sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory-dim);
+    max-width: 52ch;
+    margin-inline: auto;
+  }
+
+  /* Ecossistema */
+  .ecossistema-wrap {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .ecossistema-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin-top: var(--space-10);
+  }
+
+  .ecossistema-body p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body-lg);
+    line-height: var(--lh-body);
+    color: var(--color-ivory);
+  }
+
+  .ecossistema-quote {
+    border-left: 2px solid var(--color-gold-dark);
+    padding-left: var(--space-6);
+    margin: 0;
+  }
+
+  .ecossistema-quote p {
+    font-style: italic;
+    color: var(--color-ivory-warm);
+  }
+
+  .ecossistema-quote footer {
+    margin-top: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: var(--ls-meta);
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
+
+  /* Grids */
+  .mentores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .convidados-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-6);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  /* Valor */
+  .valor-wrap {
+    max-width: 640px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .valor-cta-block {
+    margin-top: var(--space-12);
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-gold);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .valor-cta-block__headline {
+    font-family: var(--font-display);
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    line-height: var(--lh-heading);
+  }
+
+  .valor-cta-block__sub {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory-dim);
+    font-style: italic;
+  }
+
+  /* CTA */
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+  }
+
+  .cta-block__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-display);
+    line-height: var(--lh-heading);
+    color: var(--color-ivory-bright);
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+
+  .cta-block__heading em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+
+  /* Utilities */
+  .u-text-center { text-align: center; }
+  .u-mb-8  { margin-bottom: var(--space-8);  }
+  .u-mb-12 { margin-bottom: var(--space-12); }
+  .u-mb-16 { margin-bottom: var(--space-16); }
+</style>

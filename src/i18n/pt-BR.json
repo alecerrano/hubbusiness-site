@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "lang": "pt-BR",
+    "status": "production",
+    "version": "1.0.0"
+  },
+  "site": {
+    "name": "HUB BUSINESS",
+    "tagline": "PELO CENTRO-OESTE",
+    "description": "Mentoria empresarial presencial na Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO.",
+    "established": "ESTABELECIDA EM 2019"
+  },
+  "nav": {
+    "sobre": "SOBRE",
+    "metodo": "MÉTODO",
+    "produtos": "PRODUTOS",
+    "mentores": "MENTORES",
+    "radio": "RÁDIO",
+    "cta": "QUERO MINHA VAGA →",
+    "iata": "GYN ·"
+  },
+  "hero": {
+    "eyebrow": "— HUB BUSINESS · PELO CENTRO-OESTE · ESTABELECIDA EM 2019 —",
+    "cta": "QUERO MINHA VAGA ↗",
+    "cta_aria": "Quero minha vaga · conversar com a equipe do HUB BUSINESS via WhatsApp"
+  },
+  "footer": {
+    "columns": {
+      "hub": "HUB BUSINESS",
+      "produtos": "PRODUTOS",
+      "conteudo": "CONTEÚDO",
+      "legal": "LEGAL"
+    },
+    "address": "Av. Jamel Cecilio, 2690 · Ed. Metropolitan Torre Tokyo · Sala 1107 · Jardim Goiás · Goiânia/GO · CEP 74810-100",
+    "territorial": "PELO CENTRO-OESTE",
+    "copyright": "© 2026 HUB BUSINESS · PELO CENTRO-OESTE",
+    "cnpj": "CNPJ 54.781.304/0001-62",
+    "razao_social": "T & A Marketing Digital Ltda"
+  },
+  "produtos": {
+    "gfp": {
+      "nome": "Gestão Financeira PRO",
+      "descricao": "Seu departamento financeiro instalado em 16 semanas.",
+      "preco": "R$ 12.000",
+      "duracao": "16 semanas presenciais",
+      "tag": "PREMIUM"
+    },
+    "imersao": {
+      "nome": "Imersão Hub Business",
+      "descricao": "2 dias presenciais. Onde acontece o Hub Shark.",
+      "preco": "~R$ 497",
+      "duracao": "2 dias"
+    },
+    "cafe": {
+      "nome": "Café Precificação",
+      "descricao": "Conselho de Precificação. 15 vagas. Presencial · Ed. Metropolitan Torre Tokyo.",
+      "duracao": "Evento presencial"
+    },
+    "coletanea": {
+      "nome": "Coletânea Gestão Financeira",
+      "descricao": "E-book Hotmart. Primeiro contato com a metodologia.",
+      "tag": "HOTMART"
+    },
+    "precifica_pro": {
+      "nome": "Precifica Pro 4.0",
+      "descricao": "SaaS de precificação com IA.",
+      "tag": "SaaS"
+    },
+    "consultoria": {
+      "nome": "Consultoria Individual",
+      "descricao": "Mentor 1:1 com Thalles. Via Hub Shark.",
+      "preco": "até R$ 38k",
+      "tag": "HUB SHARK"
+    }
+  },
+  "accessibility": {
+    "skip_link": "Pular para o conteúdo principal",
+    "open_menu": "Abrir menu de navegação",
+    "close_menu": "Fechar menu de navegação",
+    "whatsapp": "Contato via WhatsApp",
+    "main_nav": "Navegação principal",
+    "footer_nav": "Navegação do rodapé"
+  }
+}

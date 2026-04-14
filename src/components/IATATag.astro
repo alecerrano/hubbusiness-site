@@ -1,0 +1,29 @@
+---
+/**
+ * IATATag.astro
+ * Tag de cidade no formato IATA (linguagem de executivo que viaja)
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  code: string;     /* ex: "GYN" */
+  city?: string;    /* ex: "Goiânia" — usado no aria-label */
+  inline?: boolean; /* renderiza como span inline vs. div */
+}
+
+const {
+  code,
+  city,
+  inline = false,
+} = Astro.props;
+
+const Tag = inline ? "span" : "div";
+const ariaLabel = city ? `${code} · ${city}` : code;
+---
+
+<Tag
+  class="iata-tag"
+  aria-label={ariaLabel}
+>
+  {code.toUpperCase()} ·
+</Tag>

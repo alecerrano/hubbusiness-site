@@ -1,0 +1,176 @@
+---
+/**
+ * ProductCard.astro
+ * Card de produto da pirâmide HUB BUSINESS
+ * HUB BUSINESS · Sprint 4
+ */
+
+interface Props {
+  title: string;
+  eyebrow?: string;       /* ex: "PRODUTO 01" */
+  description: string;
+  price?: string;         /* ex: "R$ 12.000" */
+  priceLabel?: string;    /* ex: "16 semanas presenciais" */
+  audience?: string;      /* público-alvo */
+  href: string;
+  ctaLabel?: string;
+  featured?: boolean;     /* destaque dourado */
+  tag?: string;           /* ex: "PREMIUM" */
+}
+
+const {
+  title,
+  eyebrow,
+  description,
+  price,
+  priceLabel,
+  audience,
+  href,
+  ctaLabel = "SAIBA MAIS →",
+  featured = false,
+  tag,
+} = Astro.props;
+---
+
+<article
+  class:list={["product-card", { "product-card--featured": featured }]}
+  aria-label={`Produto: ${title}`}
+>
+  {tag && (
+    <span class="product-card__tag" aria-label={`Tag: ${tag}`}>{tag}</span>
+  )}
+
+  {eyebrow && (
+    <p class="eyebrow product-card__eyebrow">{eyebrow}</p>
+  )}
+
+  <h3 class="product-card__title">{title}</h3>
+
+  <p class="product-card__description">{description}</p>
+
+  {audience && (
+    <p class="product-card__audience">
+      <span class="sr-only">Para: </span>{audience}
+    </p>
+  )}
+
+  {price && (
+    <div class="product-card__price-wrap">
+      <span class="product-card__price">{price}</span>
+      {priceLabel && (
+        <span class="product-card__price-label">{priceLabel}</span>
+      )}
+    </div>
+  )}
+
+  <div class="product-card__footer">
+    <a href={href} class:list={["btn", featured ? "btn--primary" : "btn--secondary", "btn--sm"]}>
+      {ctaLabel}
+    </a>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-border-gold);
+    padding: var(--space-8);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    transition:
+      border-color var(--duration-normal) var(--ease-out-expo),
+      box-shadow var(--duration-normal) var(--ease-out-expo),
+      transform var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .product-card:hover {
+    border-color: var(--color-gold-burnt);
+    box-shadow: var(--shadow-gold-sm);
+    transform: translateY(-3px);
+  }
+
+  .product-card--featured {
+    border-color: var(--color-gold-burnt);
+    background: rgba(212, 185, 136, 0.04);
+  }
+
+  .product-card--featured:hover {
+    border-color: var(--color-gold);
+    box-shadow: var(--shadow-gold-md);
+  }
+
+  .product-card__tag {
+    position: absolute;
+    top: -1px;
+    right: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--color-navy);
+    background: var(--color-gold);
+    padding: 0.25rem 0.625rem;
+    line-height: 1;
+  }
+
+  .product-card__eyebrow {
+    font-size: 0.875rem;
+    color: var(--color-gold-burnt);
+  }
+
+  .product-card__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-subhead);
+    color: var(--color-ivory-bright);
+    letter-spacing: 0.01em;
+    line-height: var(--lh-heading);
+  }
+
+  .product-card__description {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    color: var(--color-ivory);
+    line-height: var(--lh-body);
+    flex: 1;
+  }
+
+  .product-card__audience {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-steel);
+  }
+
+  .product-card__price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-gold);
+  }
+
+  .product-card__price {
+    font-family: var(--font-mono);
+    font-size: var(--text-heading);
+    font-weight: 500;
+    color: var(--color-gold);
+    letter-spacing: var(--ls-mono);
+  }
+
+  .product-card__price-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--color-steel-dim);
+  }
+
+  .product-card__footer {
+    margin-top: auto;
+    padding-top: var(--space-4);
+  }
+</style>
